@@ -12,5 +12,7 @@ abstract class Routes {
   static const String workoutScreen = '/workoutScreen';
   static const String progressScreen = '/progressScreen';
   static const String settingScreen = '/settingScreen';
+  static const String workoutReminders = '/workoutReminders';
+  static const String subscriptionScreen = '/subscriptionScreen';
    
 }

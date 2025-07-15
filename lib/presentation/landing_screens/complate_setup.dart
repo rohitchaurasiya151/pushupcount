@@ -18,8 +18,7 @@ class ComplateSetupScreen extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 24.h),
           child: Column(
             children: [
-              /// Center content takes available space
-              Expanded(
+               Expanded(
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

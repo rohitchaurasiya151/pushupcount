@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
-import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
+  import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
 import 'package:parag_s_application/routes/pages.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 import '../../core/app_export.dart';
@@ -21,8 +19,7 @@ class FirstLandingScreen extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 16.h),
           child: Column(
             children: [
-              /// Main content scrollable
-              Expanded(
+               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
                     children: [

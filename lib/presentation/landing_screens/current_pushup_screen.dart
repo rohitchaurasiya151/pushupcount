@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:parag_s_application/widgets/custom_main_button.dart';
+ import 'package:parag_s_application/widgets/custom_main_button.dart';
 import 'package:parag_s_application/widgets/custom_text_field.dart';
 import '../../core/app_export.dart';
 import 'controller/landing_screen_controller.dart';

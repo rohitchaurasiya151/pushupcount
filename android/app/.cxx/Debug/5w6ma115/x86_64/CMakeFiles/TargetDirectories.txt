@@ -1,0 +1,2 @@
+D:/MyWork/project/pushup_app/pushuppal/android/app/.cxx/Debug/5w6ma115/x86_64/CMakeFiles/edit_cache.dir
+D:/MyWork/project/pushup_app/pushuppal/android/app/.cxx/Debug/5w6ma115/x86_64/CMakeFiles/rebuild_cache.dir

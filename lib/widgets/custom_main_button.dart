@@ -20,7 +20,7 @@ class CustomMainButton extends StatelessWidget {
     this.height,
     this.width,
     this.isEnabled = true,
-    this.forceTap = false, // NEW: allow tap even if visually disabled
+    this.forceTap = false,  
     this.showTrailingArrows = false,
     this.buttonColor,
     this.textColor, this.textSize,

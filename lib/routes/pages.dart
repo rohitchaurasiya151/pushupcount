@@ -8,6 +8,8 @@ import 'package:parag_s_application/presentation/landing_screens/goal_screen.dar
 import 'package:parag_s_application/presentation/progress_screen/progress_screen.dart';
 import 'package:parag_s_application/presentation/setting/setting_screen.dart';
 import 'package:parag_s_application/presentation/splash_screen/splash_screen.dart';
+import 'package:parag_s_application/presentation/subscription/subscription_screen.dart';
+import 'package:parag_s_application/presentation/workout_reminder/workout_reminder_screen.dart';
  import 'package:parag_s_application/presentation/workout_screen/workout_screen.dart';
  
 part 'routes.dart';
@@ -36,6 +38,12 @@ class AppPages {
           GetPage<dynamic>(
         name: Routes.settingScreen,
         page: () => SettingsScreen(),
+        ),  GetPage<dynamic>(
+        name: Routes.workoutReminders,
+        page: () => WorkoutReminderScreen(),
+        ),GetPage<dynamic>(
+        name: Routes.subscriptionScreen,
+        page: () => SubscriptionScreen(),
         ),
   ];
 }
