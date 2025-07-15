@@ -2,6 +2,10 @@
 class ImageConstant {
   // Base path for all assets
   static String _basePath = 'assets/images/';
+  static String _lottiebasePath = 'assets/images/lottie/';
+  static String _bottomNavBarPath = 'assets/images/bottom_navbar/';
+
+  static String pushUplottie = '${_lottiebasePath}pushup.json';
 
   // Placeholder image for fallback
   static String imgPlaceholder = '${_basePath}placeholder.png';
@@ -21,4 +25,18 @@ class ImageConstant {
   static String imgGroup = '${_basePath}img_group.svg';
   static String imgIconlyLightSetting =
       '${_basePath}img_iconly_light_setting.svg';
+
+  // Landing Screen
+  static String imgpushUpCartoon = '${_basePath}pushup_cartoon.png';
+  static String complateSetup = '${_basePath}complate_setup.svg';
+
+  //Bottom Navbar
+  static String dumbleBlue = '${_bottomNavBarPath}dumble_blue.svg';
+  static String dumbleGrey = '${_bottomNavBarPath}dumble_grey.svg';
+  static String analysisBlue = '${_bottomNavBarPath}analysis_blue.svg';
+  static String analysisGrey = '${_bottomNavBarPath}analysis_grey.svg';
+  static String settingBlue = '${_bottomNavBarPath}setting_blue.svg';
+  static String settingGrey = '${_bottomNavBarPath}setting_grey.svg';
+
+
 }

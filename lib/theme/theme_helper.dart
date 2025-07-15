@@ -1,83 +1,87 @@
-import 'package:flutter/material.dart';
-import '../core/app_export.dart';
-import '../core/utils/pref_utils.dart';
+  import 'package:flutter/material.dart';
+  import '../core/app_export.dart';
+  import '../core/utils/pref_utils.dart';
 
-LightCodeColors get appTheme => ThemeHelper().themeColor();
-ThemeData get theme => ThemeHelper().themeData();
+  LightCodeColors get appTheme => ThemeHelper().themeColor();
+  ThemeData get theme => ThemeHelper().themeData();
 
-/// Helper class for managing themes and colors.
+  /// Helper class for managing themes and colors.
 
-// ignore_for_file: must_be_immutable
-class ThemeHelper {
-  // The current app theme
-  var _appTheme = PrefUtils().getThemeData();
+  // ignore_for_file: must_be_immutable
+  class ThemeHelper {
+    // The current app theme
+    var _appTheme = PrefUtils().getThemeData();
 
-  // A map of custom color themes supported by the app
-  Map<String, LightCodeColors> _supportedCustomColor = {
-    'lightCode': LightCodeColors()
-  };
+    // A map of custom color themes supported by the app
+    Map<String, LightCodeColors> _supportedCustomColor = {
+      'lightCode': LightCodeColors()
+    };
 
-  // A map of color schemes supported by the app
-  Map<String, ColorScheme> _supportedColorScheme = {
-    'lightCode': ColorSchemes.lightCodeColorScheme
-  };
+    // A map of color schemes supported by the app
+    Map<String, ColorScheme> _supportedColorScheme = {
+      'lightCode': ColorSchemes.lightCodeColorScheme
+    };
 
-  /// Returns the lightCode colors for the current theme.
-  LightCodeColors _getThemeColors() {
-    return _supportedCustomColor[_appTheme] ?? LightCodeColors();
+    /// Returns the lightCode colors for the current theme.
+    LightCodeColors _getThemeColors() {
+      return _supportedCustomColor[_appTheme] ?? LightCodeColors();
+    }
+
+    /// Returns the current theme data.
+    ThemeData _getThemeData() {
+      var colorScheme =
+          _supportedColorScheme[_appTheme] ?? ColorSchemes.lightCodeColorScheme;
+      return ThemeData(useMaterial3: false,
+        fontFamily: 'Rubik',
+        visualDensity: VisualDensity.standard,
+        colorScheme: colorScheme,
+      );
+    }
+
+    /// Returns the lightCode colors for the current theme.
+    LightCodeColors themeColor() => _getThemeColors();
+
+    /// Returns the current theme data.
+    ThemeData themeData() => _getThemeData();
   }
 
-  /// Returns the current theme data.
-  ThemeData _getThemeData() {
-    var colorScheme =
-        _supportedColorScheme[_appTheme] ?? ColorSchemes.lightCodeColorScheme;
-    return ThemeData(
-      visualDensity: VisualDensity.standard,
-      colorScheme: colorScheme,
-    );
+  class ColorSchemes {
+    static final lightCodeColorScheme = ColorScheme.light();
   }
 
-  /// Returns the lightCode colors for the current theme.
-  LightCodeColors themeColor() => _getThemeColors();
+  class LightCodeColors {
+    // App Colors
+    Color get black => Color(0xFF1E1E1E);
+    Color get white => Color(0xFFFFFFFF);
+    Color get gray50 => Color(0xFFF9FAFB);
+    Color get gray200 => Color(0xFFE5E7EB);
+    Color get gray500 => Color(0xFF6B7280);
+    Color get blue600 => Color(0xFF2563EB);
+    Color get gray300 => Color(0xFFD1D5DB);
 
-  /// Returns the current theme data.
-  ThemeData themeData() => _getThemeData();
-}
+    // Additional Colors
+    Color get whiteCustom => Colors.white;
+    Color get blackCustom => Colors.black;
+    Color get transparentCustom => Colors.transparent;
+    Color get greyCustom => Colors.grey;
+    Color get colorFFF9FA => Color(0xFFF9FAFB);
+    Color get colorFFE4EC => Color(0xFFE4ECFB);
+    Color get colorFFD9D9 => Color(0xFFD9D9D9);
+    Color get colorFF1E2E => Color(0xFF1E2E67);
+    Color get colorFF6670 => Color(0xFF667085);
+    Color get colorFF2563 => Color(0xFF2563EB);
+    Color get colorFF10B9 => Color(0xFF10B981);
+    Color get colorFFE5E7 => Color(0xFFE5E7EB);
+    Color get colorFF6B72 => Color(0xFF6B7280);
+    Color get color2D759C => Color(0x2D759CFF);
+    Color get color2DA7D2 => Color(0x2DA7D2FD);
+    Color get colorFFD1D5 => Color(0xFFD1D5DB);
+    Color get colorFF3B82 => Color(0xFF3B82F6);
+    Color get color051859 => Color(0xFF051859);
+    Color get color7C7C7C => Color(0xFF7C7C7C);
+    Color get color1F2F67 => Color(0xFF1F2F67);
 
-class ColorSchemes {
-  static final lightCodeColorScheme = ColorScheme.light();
-}
-
-class LightCodeColors {
-  // App Colors
-  Color get black => Color(0xFF1E1E1E);
-  Color get white => Color(0xFFFFFFFF);
-  Color get gray50 => Color(0xFFF9FAFB);
-  Color get gray200 => Color(0xFFE5E7EB);
-  Color get gray500 => Color(0xFF6B7280);
-  Color get blue600 => Color(0xFF2563EB);
-  Color get gray300 => Color(0xFFD1D5DB);
-
-  // Additional Colors
-  Color get whiteCustom => Colors.white;
-  Color get blackCustom => Colors.black;
-  Color get transparentCustom => Colors.transparent;
-  Color get greyCustom => Colors.grey;
-  Color get colorFFF9FA => Color(0xFFF9FAFB);
-  Color get colorFFE4EC => Color(0xFFE4ECFB);
-  Color get colorFFD9D9 => Color(0xFFD9D9D9);
-  Color get colorFF1E2E => Color(0xFF1E2E67);
-  Color get colorFF6670 => Color(0xFF667085);
-  Color get colorFF2563 => Color(0xFF2563EB);
-  Color get colorFF10B9 => Color(0xFF10B981);
-  Color get colorFFE5E7 => Color(0xFFE5E7EB);
-  Color get colorFF6B72 => Color(0xFF6B7280);
-  Color get color2D759C => Color(0x2D759CFF);
-  Color get color2DA7D2 => Color(0x2DA7D2FD);
-  Color get colorFFD1D5 => Color(0xFFD1D5DB);
-  Color get colorFF3B82 => Color(0xFF3B82F6);
-
-  // Color Shades - Each shade has its own dedicated constant
-  Color get grey200 => Colors.grey.shade200;
-  Color get grey100 => Colors.grey.shade100;
-}
+    // Color Shades - Each shade has its own dedicated constant
+    Color get grey200 => Colors.grey.shade200;
+    Color get grey100 => Colors.grey.shade100;
+  } 

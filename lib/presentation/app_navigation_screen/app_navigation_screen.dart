@@ -24,14 +24,14 @@ class AppNavigationScreen extends GetWidget<AppNavigationController> {
                       _buildScreenTitle(
                         context,
                         screenTitle: "Workout ",
-                        onTapScreenTitle: () => onTapScreenTitle(
-                            context, AppRoutes.workoutTrackerScreen),
+                        // onTapScreenTitle: () => onTapScreenTitle(
+                        //     context, AppRoutes.workoutTrackerScreen),
                       ),
                       _buildScreenTitle(
                         context,
                         screenTitle: "Paywall screen",
-                        onTapScreenTitle: () => onTapScreenTitle(
-                            context, AppRoutes.premiumSubscriptionScreen),
+                        // onTapScreenTitle: () => onTapScreenTitle(
+                        //     context, AppRoutes.premiumSubscriptionScreen),
                       ),
                     ],
                   ),
