@@ -1,9 +1,12 @@
- 
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:parag_s_application/core/app_export.dart';
+import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
 import 'package:parag_s_application/routes/pages.dart';
+import 'package:parag_s_application/widgets/custom_appBar.dart';
 import 'package:parag_s_application/widgets/custom_dailog.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 
@@ -15,147 +18,116 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  void showResetProgressDailog(BuildContext context) {
+    CustomDialog.show(
+      isExtraText: false,
+      btn1textColor: appTheme.white,
+      btn1Color: appTheme.colorD3160F,
+      context: context,
+      title: AppStrings.reset_progress,
+      subTitle: AppStrings.reset_your_progress,
+      semiSubTitle: AppStrings.this_will_permanently_erase,
+      buttonOneText: AppStrings.yes_reset_everything,
+      buttonTwoText: AppStrings.cancel,
+      customButtonOne: CustomMainButton(
+        onTap: () {
+          Get.back();
+        },
+        text: AppStrings.yes_reset_everything,
+        textColor: appTheme.white,
+        forceTap: true,
+      ),
+    );
+  }
 
+  void showContactSupportDailog(BuildContext context) {
+    CustomDialog.show(
+      isExtraText: true,
+      btn1textColor: appTheme.blue600,
+      btn1Color: appTheme.colorFFE4EC,
+      context: context,
+      title: AppStrings.contact_support,
+      subTitle: AppStrings.need_help_we_are_here,
+      semiSubTitle: AppStrings.if_you_are_facing_any_issues,
+      buttonOneText: AppStrings.support_email,
+      buttonTwoText: AppStrings.cancel,
+      customButtonOne: CustomMainButton(
+        onTap: () {
+          Get.back();
+        },
+        text: AppStrings.support_email,
+        textColor: appTheme.white,
+        forceTap: true,
+      ),
+    );
+  }
 
-void _showResetProgress(BuildContext context) {
-  CustomDialog.show(
-    context: context,
-    title: "Reset progress",
-    subTitle: "Reset Your Progress?",
-    semiSubTitle: "This will permanently erase all your current progress...",
-    buttonOneText: "Yes, Reset Everything",  
-    buttonTwoText: "Cancel",
-    customButtonOne: CustomMainButton(
-      onTap: () {
-        Get.back();
-       },
-      text: "Yes, Reset Everything",
-      buttonColor: Colors.red,  
-      textColor: Colors.white, 
-      forceTap: true, 
-    ),
-  );
-} 
-void _showContactSupport(BuildContext context) {
-  CustomDialog.show(
-    context: context,
-    title: "Contact Support",
-    subTitle: "Need Help? We’re Here for You.",
-    semiSubTitle: "If you're facing any issues, feel free to contact us at:",
-    buttonOneText: "support@example.com", 
-    buttonTwoText: "Cancel",
-    customButtonOne: CustomMainButton(
-      onTap: () {
-        Get.back();
-       },
-      text: "support@example.com",
-      buttonColor: Colors.red,  
-      textColor: Colors.white, 
-      forceTap: true,  
-    ),
-  );
-}
   final SettingsController controller = Get.put(SettingsController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9FAFB),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 1,
-        centerTitle: false,
-        title: Text(
-          "Settings",
-          style: TextStyle(
-            fontSize: 24.fSize,
-            color: const Color(0xFF1F2F67),
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+      backgroundColor: appTheme.colorF9FAFB,
+      appBar: CustomAppBar(
+        title: AppStrings.setting,
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSectionTitle("CURRENT"),
+            sectionTitles(AppStrings.CURRENT),
             SizedBox(height: 8.h),
-            _buildSettingItem(
-              title: "Current Pushup Max",
-              value: "15 Reps",
+            settingSectionItems(
+              title: AppStrings.current_pushup_max,
+              value: AppStrings.fifteen_reps,
               isButton: true,
             ),
             SizedBox(height: 24.h),
-            _buildSectionTitle("GOAL"),
+            sectionTitles(AppStrings.GOAL),
             SizedBox(height: 8.h),
-            _buildSettingItem(
-              title: "Current Goal",
-              value: "30 Reps",
+            settingSectionItems(
+              title: AppStrings.current_goal,
+              value: AppStrings.thirty_reps,
               isButton: true,
             ),
             SizedBox(height: 24.h),
-            _buildSectionTitle("TRAINING DAYS"),
+            sectionTitles(AppStrings.training_days),
             SizedBox(height: 8.h),
+            DayCirclefullContainer(),
+            SizedBox(height: 24.h),
+            sectionTitles(AppStrings.setting),
+            SizedBox(height: 16.h),
             Container(
-              padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
               decoration: BoxDecoration(
-                color: Color(0xFFFFFFFF),
-                borderRadius: BorderRadius.circular(12.w),
+                color: appTheme.white,
+                borderRadius: BorderRadius.circular(10.r),
               ),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  _buildWeekDaysRow(),
-                  SizedBox(height: 12.h),
-                  Text(
-                    "Choose 2-5 training Days",
-                    style: TextStyle(
-                      fontSize: 14.fSize,
-                      color: controller.selectedDays.length >= 2 &&
-                              controller.selectedDays.length <= 5
-                          ? const Color(0xFF6B7280)
-                          : const Color(0xFFEF4444),
-                    ),
+                  settingListTile(
+                    text: AppStrings.reset_progress,
+                    textColor: appTheme.colorDC262D,
+                    onTap: () => showResetProgressDailog(context),
+                    isTop: true,
                   ),
-                  SizedBox(
-                    height: 12.h,
+                  appDivider(),
+                  settingListTile(
+                    text: AppStrings.manage_subscription,
+                    textColor: appTheme.color2C68EC,
+                    onTap: () => Get.toNamed(Routes.subscriptionScreen),
                   ),
-                  Divider(
-                    color: Color(0xff0000000).withOpacity(0.1),
-                  ),
-                  SettingsListTile(
-                    text: "Set Reminder",
-                    color: const Color(0xFF2563EB),
-                    onTap: () {Get.toNamed(Routes.workoutReminders);},
-                    centerText: true,
+                  appDivider(),
+                  settingListTile(
+                    text: AppStrings.contact_support,
+                    textColor: appTheme.color2C68EC,
+                    onTap: () => showContactSupportDailog(context),
+                    isBottom: true,
                     showDivider: false,
-                    showChevron: true,
                   ),
                 ],
               ),
-            ),
-            SizedBox(height: 24.h),
-            _buildSectionTitle("ACCOUNT"),
-            SizedBox(height: 16.h),
-            SettingsListTile(
-              text: "Reset Progress",
-              color: const Color(0xFFEF4444),
-              onTap: () {
-                _showResetProgress(
-                  context,
-                );
-              },
-            ),
-            SettingsListTile(
-              text: "Manage Subscription",
-              color: const Color(0xFF2563EB),
-              onTap: () {Get.toNamed(Routes.subscriptionScreen);},
-            ),
-            SettingsListTile(
-              text: "Contact Support",
-              color: const Color(0xFF2563EB),
-              onTap: () {_showContactSupport(context);},
-              showDivider: false,
             ),
           ],
         ),
@@ -163,18 +135,18 @@ void _showContactSupport(BuildContext context) {
     );
   }
 
-  Widget _buildSectionTitle(String title) {
+  Widget sectionTitles(String title) {
     return Text(
       title,
       style: TextStyle(
-        fontSize: 14.fSize,
-        color: const Color(0xFF667085),
+        fontSize: 14,
+        color: appTheme.gray500,
         fontWeight: FontWeight.w500,
       ),
     );
   }
 
-  Widget _buildSettingItem({
+  Widget settingSectionItems({
     required String title,
     required String value,
     bool isButton = false,
@@ -182,18 +154,21 @@ void _showContactSupport(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: appTheme.white,
         borderRadius: BorderRadius.circular(12.w),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 16.fSize,
-              color: const Color(0xFF3B414D),
-              fontWeight: FontWeight.w500,
+          Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: Text(
+              title,
+              style: TextStyle(
+                fontSize: 16,
+                color: appTheme.color3B414D,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
           Row(
@@ -201,18 +176,20 @@ void _showContactSupport(BuildContext context) {
               Text(
                 value,
                 style: TextStyle(
-                  fontSize: 16.fSize,
+                  fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFF2C68EC),
+                  color: appTheme.color2C68EC,
                 ),
               ),
               if (isButton) SizedBox(width: 4.w),
               if (isButton)
-                Icon(
-                  Icons.chevron_right,
-                  color: const Color(0xFF2C68EC),
-                  size: 20.w,
-                ),
+                Padding(
+                  padding: EdgeInsets.only(left: 4.w),
+                  child: SvgPicture.asset(
+                    ImageConstant.rightArrow,
+                    color: appTheme.color2C68EC,
+                  ),
+                )
             ],
           ),
         ],
@@ -220,7 +197,47 @@ void _showContactSupport(BuildContext context) {
     );
   }
 
-  Widget _buildWeekDaysRow() {
+  Widget DayCirclefullContainer() {
+    return Container(
+        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+        decoration: BoxDecoration(
+          color: appTheme.white,
+          borderRadius: BorderRadius.circular(12.w),
+        ),
+        child: Column(
+          children: [
+            generateWeekdayRow(),
+            SizedBox(
+              height: 12.h,
+            ),
+            Text(
+              AppStrings.choose_2_5_training_days,
+              style: TextStyle(
+                fontSize: 14,
+                color: appTheme.gray500,
+              ),
+            ),
+            SizedBox(
+              height: 12.h,
+            ),
+            Divider(
+              color: appTheme.color6B7280.withOpacity(0.5),
+            ),
+            SettingsListTile(
+              text: AppStrings.set_reminder,
+              color: appTheme.color2C68EC,
+              onTap: () {
+                Get.toNamed(Routes.workoutReminders);
+              },
+              centerText: true,
+              showDivider: false,
+              showChevron: true,
+            ),
+          ],
+        ));
+  }
+
+  Widget generateWeekdayRow() {
     final days = [
       {'key': 'Mon', 'label': 'M'},
       {'key': 'Tue', 'label': 'T'},
@@ -234,24 +251,24 @@ void _showContactSupport(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: days
-          .map((day) => _buildDayCircle(day['key']!, day['label']!))
+          .map((day) => showSelectDayCircle(day['key']!, day['label']!))
           .toList(),
     );
   }
 
-  Widget _buildDayCircle(String key, String label) {
+  Widget showSelectDayCircle(String key, String label) {
     return GetX<SettingsController>(builder: (controller) {
       final isSelected = controller.selectedDays.contains(key);
       return GestureDetector(
         onTap: () => controller.toggleDay(key),
         child: Container(
-          width: 32.w,
-          height: 32.w,
+          width: 40.w,
+          height: 40.h,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: isSelected ? const Color(0xFF3B82F6) : Colors.transparent,
+            color: isSelected ? appTheme.color2C68EC : appTheme.colorFFE4EC,
             border: Border.all(
-              color: isSelected ? Colors.transparent : const Color(0xFFE5E7EB),
+              color: isSelected ? Colors.transparent : appTheme.colorD2E1FF,
               width: 1.5,
             ),
           ),
@@ -259,8 +276,8 @@ void _showContactSupport(BuildContext context) {
             child: Text(
               label,
               style: TextStyle(
-                fontSize: 14.fSize,
-                color: isSelected ? Colors.white : const Color(0xFF6B7280),
+                fontSize: 14,
+                color: isSelected ? appTheme.white : appTheme.colorFF6670,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -294,14 +311,8 @@ class SettingsListTile extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(
-          vertical: 16.h,
-          horizontal: centerText ? 0 : 16.w,
-        ),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12.w),
-        ),
+        color: appTheme.white,
+        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
         child: Column(
           crossAxisAlignment:
               centerText ? CrossAxisAlignment.center : CrossAxisAlignment.start,
@@ -314,7 +325,7 @@ class SettingsListTile extends StatelessWidget {
                 Text(
                   text,
                   style: TextStyle(
-                    fontSize: 16.fSize,
+                    fontSize: 16.sp,
                     color: color,
                     fontWeight: FontWeight.w500,
                   ),
@@ -329,11 +340,52 @@ class SettingsListTile extends StatelessWidget {
             ),
             if (showDivider) ...[
               SizedBox(height: 12.h),
-              Divider(color: const Color(0xFFE5E7EB), thickness: 1),
+              Divider(
+                color: appTheme.gray200,
+                thickness: 1,
+                height: 0,
+              ),
             ],
           ],
         ),
       ),
     );
   }
+}
+
+Widget settingListTile({
+  required String text,
+  required Color textColor,
+  required VoidCallback onTap,
+  bool isTop = false,
+  bool isBottom = false,
+  bool showDivider = true,
+}) {
+  return ClipRRect(
+    borderRadius: BorderRadius.vertical(
+      top: isTop ? Radius.circular(10.r) : Radius.zero,
+      bottom: isBottom ? Radius.circular(10.r) : Radius.zero,
+    ),
+    child: ListTile(
+      title: Text(
+        text,
+        style: TextStyle(
+          color: textColor,
+          fontWeight: FontWeight.w500,
+          fontSize: 16.sp,
+        ),
+      ),
+      onTap: onTap,
+      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
+      tileColor: appTheme.white,
+    ),
+  );
+}
+
+Widget appDivider() {
+  return Divider(
+    color: appTheme.gray200,
+    height: 0,
+    thickness: 1,
+  );
 }

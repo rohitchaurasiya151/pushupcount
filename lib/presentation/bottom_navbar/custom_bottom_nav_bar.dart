@@ -1,10 +1,7 @@
-// widgets/custom_bottom_nav_bar.dart
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
 import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/presentation/bottom_navbar/controller/bottom_nav_controller.dart';
- 
+
 class CustomBottomNavBar extends StatelessWidget {
   final List<BottomNavItem> items;
 
@@ -15,45 +12,35 @@ class CustomBottomNavBar extends StatelessWidget {
     final controller = Get.find<BottomNavController>();
 
     return Obx(() {
-      return Container(
-        height: 70,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: List.generate(items.length, (index) {
-            final item = items[index];
-            bool isSelected = controller.selectedIndex.value == index;
-
-            return GestureDetector(
-              onTap: () => controller.changeTab(index),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SvgPicture.asset(
-                    isSelected ? item.selectedIconPath : item.unselectedIconPath,
-                    height: 30.h,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    item.label,
-                    style: TextStyle(
-                      color: isSelected ? appTheme.colorFF2563 : Colors.grey,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                    ),
-                  ),
-                ],
+      return SizedBox(
+        height: 65.h,
+        child: BottomNavigationBar(
+          currentIndex: controller.selectedIndex.value,
+          onTap: controller.changeTab,
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Colors.white,
+          selectedItemColor: const Color(0xff2563EB),
+          unselectedItemColor: Colors.grey,
+          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
+          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal),
+          items: items.map((item) {
+            return BottomNavigationBarItem(
+              icon: Image.asset(
+                item.unselectedIconPath,
+                height: 24.h,
               ),
+              activeIcon: Image.asset(
+                item.selectedIconPath,
+                height: 24.h,
+              ),
+              label: item.label,
             );
-          }),
+          }).toList(),
         ),
       );
     });
   }
 }
-
 
 class BottomNavItem {
   final String label;
@@ -65,4 +52,4 @@ class BottomNavItem {
     required this.selectedIconPath,
     required this.unselectedIconPath,
   });
-} 
+}

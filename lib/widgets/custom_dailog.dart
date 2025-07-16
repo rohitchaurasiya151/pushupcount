@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 import '../core/app_export.dart';
 
@@ -16,6 +15,9 @@ class CustomDialog extends StatelessWidget {
 
   final Widget? customButtonOne;
   final Widget? customButtonTwo;
+  final Color btn1Color;
+  final Color btn1textColor;
+  final bool? isExtraText;
 
   const CustomDialog({
     Key? key,
@@ -28,6 +30,9 @@ class CustomDialog extends StatelessWidget {
     this.onButtonTwoTap,
     this.customButtonOne,
     this.customButtonTwo,
+    required this.btn1Color,
+    required this.btn1textColor,
+    this.isExtraText = false,
   }) : super(key: key);
 
   static void show({
@@ -37,6 +42,9 @@ class CustomDialog extends StatelessWidget {
     required String semiSubTitle,
     required String buttonOneText,
     required String buttonTwoText,
+    required Color btn1Color,
+    required Color btn1textColor,
+    required bool isExtraText,
     VoidCallback? onButtonOneTap,
     VoidCallback? onButtonTwoTap,
     Widget? customButtonOne,
@@ -54,6 +62,9 @@ class CustomDialog extends StatelessWidget {
         onButtonTwoTap: onButtonTwoTap,
         customButtonOne: customButtonOne,
         customButtonTwo: customButtonTwo,
+        isExtraText: isExtraText,
+        btn1Color: btn1Color,
+        btn1textColor: btn1textColor,
       ),
     );
   }
@@ -61,6 +72,7 @@ class CustomDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
+      backgroundColor: Color(0xFFF9FAFB),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
       ),
@@ -81,54 +93,77 @@ class CustomDialog extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
-            const Divider(color: Color(0xFFE5E7EB)),
-            const SizedBox(height: 16),
+            SizedBox(height: 8.h),
+            Divider(
+              color: Color(0XffE5E7EB),
+              thickness: 1.5,
+            ),
+            SizedBox(height: 16.h),
             Text(
               subTitle,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 20,
-                color: const Color(0xFF1F2F67),
+                color: const Color(0xff1F2F67),
                 fontWeight: FontWeight.w600,
                 height: 1.5,
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 6.h),
             Text(
               semiSubTitle,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 14,fontWeight: FontWeight.w400,
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
                 color: const Color(0xFF818DA6),
               ),
             ),
-            const SizedBox(height: 24),
-          Column(
+            SizedBox(height: 16.h),
+            Column(
               children: [
-                customButtonOne ??
-                    CustomMainButton(
-                      onTap: () {
-                        Get.back();
-                        onButtonOneTap?.call();
-                      },
-                      text: buttonOneText,
-                      buttonColor: Theme.of(context).primaryColor, 
-                      textColor: Colors.white,  
-                    ),
-                const SizedBox(height: 8),
-                customButtonTwo ??
-                    CustomMainButton(
-                      forceTap: true,
-                      isEnabled: false,
-                      buttonColor: Colors.white,
-                      textColor: const Color(0xFF667085),
-                      onTap: () {
-                        Get.back();
-                        onButtonTwoTap?.call();
-                      },
-                      text: buttonTwoText,
-                    ),
+                CustomMainButton(
+                  btnBorderColor: Colors.transparent,
+                  height: 57.h,
+                  textSize: 15.sp,
+                  onTap: () {
+                    Get.back();
+                    onButtonOneTap?.call();
+                  },
+                  isEnabled: false,
+                  borderRadies: 12.r,
+                  forceTap: true,
+                  text: buttonOneText,
+                  buttonColor: btn1Color,
+                  textColor: btn1textColor,
+                ),
+                isExtraText == true
+                    ? Padding(
+                        padding: EdgeInsets.only(top: 8.h, bottom: 24.h),
+                        child: Text(
+                          "We’ll get back to you as soon as possible.",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              color: Color(0xff818DA6),
+                              fontWeight: FontWeight.w500,
+                              fontSize: 14.sp),
+                        ),
+                      )
+                    : SizedBox(height: 8.h),
+                CustomMainButton(
+                  height: 57.h,
+                  forceTap: true,
+                  borderRadies: 12.r,
+                  isEnabled: false,
+                  textSize: 16.sp,
+                  buttonColor: Colors.white,
+                  textColor: const Color(0xFF667085),
+                  onTap: () {
+                    Get.back();
+                    onButtonTwoTap?.call();
+                  },
+                  text: buttonTwoText,
+                ),
               ],
             ),
           ],

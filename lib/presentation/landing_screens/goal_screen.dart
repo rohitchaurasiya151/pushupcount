@@ -1,5 +1,9 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
- import 'package:parag_s_application/routes/pages.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:parag_s_application/core/utils/app_string.dart';
+import 'package:parag_s_application/routes/pages.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 import 'package:parag_s_application/widgets/custom_text_field.dart';
 import '../../core/app_export.dart';
@@ -7,91 +11,106 @@ import 'controller/landing_screen_controller.dart';
 
 class GoalScreen extends StatelessWidget {
   final controller = Get.find<LandingScreenController>();
-  final _formKey = GlobalKey<FormState>();
   final TextEditingController _goalController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.h, vertical: 48.h),
-            child: Column(
-              children: [
-                _buildProgressBar(2),
-                SizedBox(height: 40.h),
-                Text(
-                  "What's Your Goal?",
-                  style: TextStyleHelper.instance.headline24SemiBold.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.indigo[900],
-                    fontSize: 28.fSize,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                SizedBox(height: 100.h),
-                CustomInputField(
-                  controller: _goalController,
-                  hintText: 'Your Goal*',
-                  keyboardType: TextInputType.number,
-                  validator: (val) => controller.validateGoal(val!),
-                ),
-                Divider(),
-                SizedBox(height: 8.h),
-                Text(
-                  'Goal Must Be Greater Than Current Max',
-                  style: TextStyleHelper.instance.body14Medium,
-                ),
-                Spacer(),
-                Row(
-                  children: [
-                    IconButton(
-                      onPressed: () => Get.back(),
-                      icon: Icon(Icons.arrow_back_ios),
+      backgroundColor: appTheme.colorF9FAFB,
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 24.h, vertical: 48.h),
+              child: Column(
+                children: [
+                  SizedBox(height: 10.h),
+                  progressBar(2),
+                  SizedBox(height: 40.h),
+                  Text(
+                    AppStrings.whatsYourGoal,
+                    style: TextStyleHelper.instance.headline24SemiBold.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: appTheme.color051859,
+                      fontSize: 28,
                     ),
-                    Expanded(
-                      child: CustomMainButton(
-                        text: "Continue",
-                        height: 60.h,showTrailingArrows: true,
-                        onTap: () {
-                          if (_formKey.currentState!.validate()) {
-                            controller.goalPushup.value = _goalController.text;
-                            Get.toNamed(Routes.complateSetup);
-                          }
-                        },
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 190.h),
+                  Column(
+                    children: [
+                      CustomInputField(
+                        fontSize: 30.sp,
+                        textColor: appTheme.color09092F,
+                        controller: _goalController,
+                        hintText: AppStrings.yourGoalHint,
+                        keyboardType: TextInputType.number,
+                        validator: (val) => controller.validateGoal(val!),
                       ),
-                    )
-                  ],
-                )
+                      Divider(),
+                      SizedBox(height: 8.h),
+                      Text(
+                        AppStrings.goalValidationMessage,
+                        style: TextStyleHelper.instance.body14Medium,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.h, vertical: 16.h),
+            child: Row(
+              children: [
+                GestureDetector(
+                  onTap: () => Get.back(),
+                  child: SvgPicture.asset(
+                    ImageConstant.roundedBackArrow,
+                    height: 65.h,
+                    width: 65.w,
+                  ),
+                ),
+                SizedBox(
+                  width: 9.w,
+                ),
+                Expanded(
+                  child: CustomMainButton(
+                    text: AppStrings.continueText,
+                    height: 65.h,
+                    showTrailingArrows: true,
+                    onTap: () {
+                      controller.goalPushup.value = _goalController.text;
+                      Get.toNamed(Routes.complateSetup);
+                    },
+                  ),
+                ),
               ],
             ),
           ),
-        ),
+        ],
       ),
     );
   }
 
-  Widget _buildProgressBar(int step) {
+  Widget progressBar(int step) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _circle(step == 1),
+        circle(step == 1),
         SizedBox(width: 10.h),
-        _circle(step == 2),
+        circle(step == 2),
       ],
     );
   }
 
-  Widget _circle(bool active) {
+  Widget circle(bool active) {
     return Container(
       height: 8.h,
       width: 40.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4.h),
-        color: active ? Colors.indigo : Colors.indigo.shade100,
+        color: active ? appTheme.color2D4DCC : appTheme.colorC4D3F0,
       ),
     );
   }

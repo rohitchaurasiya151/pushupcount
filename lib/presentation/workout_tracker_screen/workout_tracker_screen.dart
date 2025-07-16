@@ -11,7 +11,7 @@ class WorkoutTrackerScreen extends GetWidget<WorkoutTrackerController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appTheme.colorFFF9FA,
+      backgroundColor: appTheme.colorF9FAFB,
       appBar: _buildAppBar(),
       body: _buildBody(),
       bottomNavigationBar: _buildBottomNavigation(),

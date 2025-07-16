@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../core/app_export.dart';
 
 class CustomInputField extends StatelessWidget {
   final TextEditingController controller;
@@ -10,6 +9,7 @@ class CustomInputField extends StatelessWidget {
   final FontWeight fontWeight;
   final TextAlign textAlign;
   final Color textColor;
+  final Color enterdTextColor;
 
   const CustomInputField({
     super.key,
@@ -20,26 +20,27 @@ class CustomInputField extends StatelessWidget {
     this.fontSize = 24,
     this.fontWeight = FontWeight.bold,
     this.textAlign = TextAlign.center,
-    this.textColor = Colors.black38,
+    required this.textColor,
+    this.enterdTextColor = const Color(0xff051859),
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      
       controller: controller,
       textAlign: textAlign,
       keyboardType: keyboardType,
       style: TextStyle(
         fontWeight: fontWeight,
-        fontSize: fontSize.fSize,
-        color: textColor,
+        fontSize: fontSize,
+        color: enterdTextColor,
       ),
       decoration: InputDecoration(
-        hintText: hintText,hintStyle: TextStyle(
-        fontWeight: fontWeight,
-        color: textColor,
-      ), 
+        hintText: hintText,
+        hintStyle: TextStyle(
+          fontWeight: fontWeight,
+          color: textColor,
+        ),
         border: InputBorder.none,
       ),
       validator: validator,

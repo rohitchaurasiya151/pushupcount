@@ -11,7 +11,7 @@ class PremiumSubscriptionScreen
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appTheme.colorFFF9FA,
+      backgroundColor: appTheme.colorF9FAFB,
       body: SizedBox(
         height: 884.h,
         width: 430.h,

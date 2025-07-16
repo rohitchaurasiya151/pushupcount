@@ -10,36 +10,34 @@ class AppNavigationScreen extends GetWidget<AppNavigationController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Color(0XFFFFFFFF),
-        body: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Container(
-                  padding: EdgeInsets.only(top: 10.h),
-                  child: Column(
-                    children: [
-                      _buildScreenTitle(
-                        context,
-                        screenTitle: "Workout ",
-                        // onTapScreenTitle: () => onTapScreenTitle(
-                        //     context, AppRoutes.workoutTrackerScreen),
-                      ),
-                      _buildScreenTitle(
-                        context,
-                        screenTitle: "Paywall screen",
-                        // onTapScreenTitle: () => onTapScreenTitle(
-                        //     context, AppRoutes.premiumSubscriptionScreen),
-                      ),
-                    ],
-                  ),
+    return Scaffold(
+      backgroundColor: appTheme.colorF9FAFB,
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Container(
+                padding: EdgeInsets.only(top: 10.h),
+                child: Column(
+                  children: [
+                    _buildScreenTitle(
+                      context,
+                      screenTitle: "Workout ",
+                      // onTapScreenTitle: () => onTapScreenTitle(
+                      //     context, AppRoutes.workoutTrackerScreen),
+                    ),
+                    _buildScreenTitle(
+                      context,
+                      screenTitle: "Paywall screen",
+                      // onTapScreenTitle: () => onTapScreenTitle(
+                      //     context, AppRoutes.premiumSubscriptionScreen),
+                    ),
+                  ],
                 ),
               ),
-            )
-          ],
-        ),
+            ),
+          )
+        ],
       ),
     );
   }

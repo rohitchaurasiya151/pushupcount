@@ -1,4 +1,6 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first, deprecated_member_use
 import 'package:flutter/material.dart';
+
 import '../core/app_export.dart';
 
 class CustomMainButton extends StatelessWidget {
@@ -12,19 +14,24 @@ class CustomMainButton extends StatelessWidget {
   final Color? buttonColor;
   final Color? textColor;
   final double? textSize;
+  final Color? btnBorderColor;
+  final double? borderRadies;
 
-  const CustomMainButton({
-    super.key,
+  CustomMainButton({
+    Key? key,
     required this.onTap,
     required this.text,
     this.height,
     this.width,
     this.isEnabled = true,
-    this.forceTap = false,  
+    this.forceTap = false,
     this.showTrailingArrows = false,
     this.buttonColor,
-    this.textColor, this.textSize,
-  });
+    this.textColor,
+    this.textSize,
+    this.btnBorderColor,
+    this.borderRadies = 18,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -40,9 +47,11 @@ class CustomMainButton extends StatelessWidget {
           color: isEnabled
               ? appTheme.colorFF2563
               : (buttonColor ?? const Color(0xFFF2F4F7)),
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(borderRadies ?? 18),
           border: Border.all(
-            color: isEnabled ? Colors.transparent : const Color(0xFFDBDCDF),
+            color: isEnabled
+                ? Colors.transparent
+                : btnBorderColor ?? Color(0xFFDBDCDF),
           ),
         ),
         child: Row(
@@ -52,8 +61,10 @@ class CustomMainButton extends StatelessWidget {
               text,
               style: TextStyleHelper.instance.title20SemiBold.copyWith(
                 fontWeight: FontWeight.w600,
-                fontSize:isEnabled ? 18.fSize : textSize,
-                color: isEnabled ? Colors.white : (textColor ?? const Color(0xFF667085)),
+                fontSize: isEnabled ? 18 : textSize,
+                color: isEnabled
+                    ? Colors.white
+                    : (textColor ?? const Color(0xFF667085)),
               ),
             ),
             if (showTrailingArrows) ...[
@@ -65,7 +76,7 @@ class CustomMainButton extends StatelessWidget {
                     child: Icon(
                       Icons.arrow_forward_ios,
                       color: Colors.white.withOpacity(0.6),
-                      size: 14.fSize,
+                      size: 14,
                     ),
                   );
                 }),

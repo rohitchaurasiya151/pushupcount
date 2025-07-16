@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:parag_s_application/routes/pages.dart';
-  import 'core/app_export.dart';
+import 'core/app_export.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,12 +22,13 @@ class MyApp extends StatelessWidget {
           theme: theme,
           locale: const Locale('en', ''),
           fallbackLocale: const Locale('en', ''),
-          title: 'parag_s_application',
+          title: 'Push-Up Pal',
           initialRoute: Routes.initial,
           getPages: AppPages().pages,
           builder: (context, child) {
             return MediaQuery(
-              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.0)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(1.0)),
               child: child!,
             );
           },
@@ -37,13 +38,12 @@ class MyApp extends StatelessWidget {
   }
 }
 
-
 // import 'package:device_preview/device_preview.dart';
 // import 'package:flutter/material.dart';
 // import 'package:flutter/services.dart';
-//  import 'package:parag_s_application/core/app_export.dart';
+// import 'package:parag_s_application/core/app_export.dart';
 // import 'package:parag_s_application/routes/pages.dart';
- 
+
 // void main() async {
 //   WidgetsFlutterBinding.ensureInitialized();
 //   await PrefUtils().init();
@@ -54,8 +54,8 @@ class MyApp extends StatelessWidget {
 //       enabled: true,
 //       tools: const [
 //         ...DevicePreview.defaultTools,
-//        ],
-//       builder: (context) => const MyApp(),  
+//       ],
+//       builder: (context) => const MyApp(),
 //     ),
 //   );
 // }
@@ -69,14 +69,12 @@ class MyApp extends StatelessWidget {
 //       builder: (context, orientation, deviceType) {
 //         return GetMaterialApp(
 //           useInheritedMediaQuery: true,
-//           // locale: DevicePreview.locale(context),
 //           builder: DevicePreview.appBuilder,
 //           debugShowCheckedModeBanner: false,
 //           theme: theme,
-//                 locale: const Locale('en', ''),
- 
+//           locale: const Locale('en', ''),
 //           fallbackLocale: const Locale('en', ''),
-//           title: 'parag_s_application',
+//           title: 'Push-Up Pal',
 //           initialRoute: Routes.initial,
 //           getPages: AppPages().pages,
 //         );

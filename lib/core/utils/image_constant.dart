@@ -31,12 +31,19 @@ class ImageConstant {
   static String complateSetup = '${_basePath}complate_setup.svg';
 
   //Bottom Navbar
-  static String dumbleBlue = '${_bottomNavBarPath}dumble_blue.svg';
-  static String dumbleGrey = '${_bottomNavBarPath}dumble_grey.svg';
-  static String analysisBlue = '${_bottomNavBarPath}analysis_blue.svg';
-  static String analysisGrey = '${_bottomNavBarPath}analysis_grey.svg';
-  static String settingBlue = '${_bottomNavBarPath}setting_blue.svg';
-  static String settingGrey = '${_bottomNavBarPath}setting_grey.svg';
+  static String dumbleBlue = '${_bottomNavBarPath}blue_workout.png';
+  static String dumbleGrey = '${_bottomNavBarPath}gray_workout.png';
+  static String analysisBlue = '${_bottomNavBarPath}blue_progress.png';
+  static String analysisGrey = '${_bottomNavBarPath}gray_progress.png';
+  static String settingBlue = '${_bottomNavBarPath}blue_setting.png';
+  static String settingGrey = '${_bottomNavBarPath}gray_setting.png';
+  static String backArrow = '${_basePath}back_arrow.svg';
+  static String roundedBackArrow = '${_basePath}round_back_arrow.svg';
+  static String closeIcon = '${_basePath}close_icon.svg';
+  static String doneSvg = '${_basePath}done_svg.svg';
+  static String notificationSvg = '${_basePath}notification_svg.svg';
+  static String starSvg = '${_basePath}star_svg.svg';
+  static String rightArrow = '${_basePath}right_arrow.svg';
 
-
+  //
 }
