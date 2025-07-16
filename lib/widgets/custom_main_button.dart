@@ -46,12 +46,12 @@ class CustomMainButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: isEnabled
               ? appTheme.colorFF2563
-              : (buttonColor ?? const Color(0xFFF2F4F7)),
-          borderRadius: BorderRadius.circular(borderRadies ?? 18),
+              : (buttonColor ?? appTheme.colorF2F4F7),
+          borderRadius: BorderRadius.circular(borderRadies ?? 18.r),
           border: Border.all(
             color: isEnabled
                 ? Colors.transparent
-                : btnBorderColor ?? Color(0xFFDBDCDF),
+                : btnBorderColor ?? appTheme.colorDBDCDF,
           ),
         ),
         child: Row(
@@ -63,19 +63,20 @@ class CustomMainButton extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 fontSize: isEnabled ? 18 : textSize,
                 color: isEnabled
-                    ? Colors.white
-                    : (textColor ?? const Color(0xFF667085)),
+                    ? appTheme.white
+                    : (textColor ?? appTheme.colorFF6670),
               ),
             ),
             if (showTrailingArrows) ...[
               SizedBox(width: 12.w),
               Row(
                 children: List.generate(3, (index) {
+                  final opacities = [0.4, 0.7, 1.0];
                   return Padding(
                     padding: EdgeInsets.only(left: index == 0 ? 0 : 4.w),
                     child: Icon(
                       Icons.arrow_forward_ios,
-                      color: Colors.white.withOpacity(0.6),
+                      color: appTheme.white.withOpacity(opacities[index]),
                       size: 14,
                     ),
                   );

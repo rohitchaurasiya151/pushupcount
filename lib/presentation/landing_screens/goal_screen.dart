@@ -1,9 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
+ import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/routes/pages.dart';
+import 'package:parag_s_application/widgets/custom_image_view.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 import 'package:parag_s_application/widgets/custom_text_field.dart';
 import '../../core/app_export.dart';
@@ -24,13 +24,13 @@ class GoalScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 24.h, vertical: 48.h),
               child: Column(
                 children: [
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 30.h),
                   progressBar(2),
                   SizedBox(height: 40.h),
                   Text(
                     AppStrings.whatsYourGoal,
                     style: TextStyleHelper.instance.headline24SemiBold.copyWith(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w800,
                       color: appTheme.color051859,
                       fontSize: 28,
                     ),
@@ -41,7 +41,7 @@ class GoalScreen extends StatelessWidget {
                     children: [
                       CustomInputField(
                         fontSize: 30.sp,
-                        textColor: appTheme.color09092F,
+                        textColor: appTheme.color09092F.withOpacity(0.1),
                         controller: _goalController,
                         hintText: AppStrings.yourGoalHint,
                         keyboardType: TextInputType.number,
@@ -51,7 +51,7 @@ class GoalScreen extends StatelessWidget {
                       SizedBox(height: 8.h),
                       Text(
                         AppStrings.goalValidationMessage,
-                        style: TextStyleHelper.instance.body14Medium,
+                        style: TextStyleHelper.instance.body14Medium.copyWith(color: appTheme.color7C7C7C),
                       ),
                     ],
                   ),
@@ -65,24 +65,28 @@ class GoalScreen extends StatelessWidget {
               children: [
                 GestureDetector(
                   onTap: () => Get.back(),
-                  child: SvgPicture.asset(
-                    ImageConstant.roundedBackArrow,
-                    height: 65.h,
-                    width: 65.w,
-                  ),
+                  child:
+                  CustomImageView(imagePath: ImageConstant.roundedBackArrow,  height: 55.h,
+                    width: 53.w,),
+                    
                 ),
                 SizedBox(
-                  width: 9.w,
+                  width: 8.w,
                 ),
                 Expanded(
                   child: CustomMainButton(
                     text: AppStrings.continueText,
-                    height: 65.h,
+                    height: 55.h,
                     showTrailingArrows: true,
                     onTap: () {
-                      controller.goalPushup.value = _goalController.text;
-                      Get.toNamed(Routes.complateSetup);
-                    },
+                      final input = _goalController.text.trim();
+                      final error = controller.validateGoal(input);
+                      if (error == null) {
+                        controller.goalPushup.value = input;
+                        Get.toNamed(Routes.complateSetup);
+                      }
+                     },
+                     
                   ),
                 ),
               ],
@@ -106,8 +110,8 @@ class GoalScreen extends StatelessWidget {
 
   Widget circle(bool active) {
     return Container(
-      height: 8.h,
-      width: 40.h,
+      height: 5.h,
+      width: 52.w,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4.h),
         color: active ? appTheme.color2D4DCC : appTheme.colorC4D3F0,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/presentation/bottom_navbar/controller/bottom_nav_controller.dart';
+import 'package:parag_s_application/widgets/custom_image_view.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final List<BottomNavItem> items;
@@ -25,12 +26,12 @@ class CustomBottomNavBar extends StatelessWidget {
           unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal),
           items: items.map((item) {
             return BottomNavigationBarItem(
-              icon: Image.asset(
-                item.unselectedIconPath,
+              icon: CustomImageView(
+                imagePath: item.unselectedIconPath,
                 height: 24.h,
               ),
-              activeIcon: Image.asset(
-                item.selectedIconPath,
+              activeIcon: CustomImageView(
+                imagePath: item.selectedIconPath,
                 height: 24.h,
               ),
               label: item.label,

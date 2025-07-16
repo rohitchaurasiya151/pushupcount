@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
+ import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/routes/pages.dart';
+import 'package:parag_s_application/widgets/custom_image_view.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 import '../../core/app_export.dart';
 import 'controller/landing_screen_controller.dart';
@@ -23,10 +23,8 @@ class ComplateSetupScreen extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SvgPicture.asset(
-                      ImageConstant.complateSetup,
-                      height: 200.h,
-                    ),
+                    CustomImageView(imagePath: ImageConstant.complateSetup,  height: 200.h,),
+                     
                     SizedBox(height: 25.h),
                     Text(
                       AppStrings.youAreAllSet,
@@ -34,8 +32,8 @@ class ComplateSetupScreen extends StatelessWidget {
                       style:
                           TextStyleHelper.instance.headline24SemiBold.copyWith(
                         color: appTheme.color1F2F67,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 38.sp,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 34.sp,
                       ),
                     ),
                     SizedBox(height: 10.h),
@@ -55,7 +53,7 @@ class ComplateSetupScreen extends StatelessWidget {
               padding: EdgeInsets.only(bottom: 24.h),
               child: CustomMainButton(
                 text: AppStrings.finish,
-                height: 65.h,
+                height: 55.h,
                 showTrailingArrows: true,
                 onTap: () {
                   Get.offAllNamed(Routes.mainWrapper);

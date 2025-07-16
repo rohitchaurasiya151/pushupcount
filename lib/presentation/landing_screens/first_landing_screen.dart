@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
 import 'package:parag_s_application/routes/pages.dart';
+import 'package:parag_s_application/widgets/custom_image_view.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 import '../../core/app_export.dart';
 
@@ -24,8 +25,11 @@ class FirstLandingScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     SizedBox(height: MediaQuery.of(context).size.height / 7.5),
-                    Image.asset(
-                      ImageConstant.imgpushUpCartoon,
+                    Padding(
+                      padding:   EdgeInsets.symmetric(horizontal: 8.w),
+                      child:
+                      CustomImageView(imagePath: ImageConstant.imgpushUpCartoon,),
+                       
                     ),
                     SizedBox(height: 20.h),
                     Text(
@@ -35,16 +39,16 @@ class FirstLandingScreen extends StatelessWidget {
                           TextStyleHelper.instance.headline34SemiBold.copyWith(
                         color: appTheme.color051859,
                         fontWeight: FontWeight.bold,
-                        fontSize: 36,
+                        fontSize: 38.sp,
                       ),
                     ),
-                    SizedBox(height: 16.h),
+                    SizedBox(height: 15.h),
                     Text(
                       AppStrings.buildStrengthAndTrack,
                       textAlign: TextAlign.center,
                       style: TextStyleHelper.instance.title20SemiBold.copyWith(
                         color: appTheme.color7C7C7C,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         fontSize: 16,
                       ),
                     ),
@@ -60,7 +64,7 @@ class FirstLandingScreen extends StatelessWidget {
                 },
                 showTrailingArrows: true,
                 text: AppStrings.getStarted,
-                height: 60.h,
+                height: 55.h,
               ),
             ),
           ],

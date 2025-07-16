@@ -1,33 +1,35 @@
-// ignore_for_file: deprecated_member_use
-
+ 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
+import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/presentation/workout_screen/controller/workout_controller.dart';
 
-import '../../../core/app_export.dart';
-
-class SetCard extends StatelessWidget {
+class CustomWorkoutSetCard extends StatelessWidget {
   final int setNumber;
   final int reps;
   final bool isExpanded;
   final bool isSelected;
   final VoidCallback onTap;
+  final VoidCallback onRadioTap;
 
-  const SetCard({
+  const CustomWorkoutSetCard({
     Key? key,
     required this.setNumber,
     required this.reps,
     required this.isExpanded,
     required this.isSelected,
     required this.onTap,
+    required this.onRadioTap,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<WorkoutController>();
     final isCompleted = controller.isCompleted(setNumber - 1);
-
-    return Card(
+return Obx(() {
+        final isCompleted = controller.isCompleted(setNumber - 1);
+return Card(
       elevation: 0,
       color:
           isExpanded ? appTheme.colorA7D2FE.withOpacity(0.3) : appTheme.white,
@@ -67,14 +69,17 @@ class SetCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Icon(
-                    isCompleted
-                        ? Icons.check_circle
-                        : Icons.radio_button_unchecked,
-                    color: isCompleted
-                        ? appTheme.blue600
-                        : appTheme.color7C7C7C.withOpacity(0.5),
-                    size: 24.sp,
+                  GestureDetector(
+                    onTap: onRadioTap,
+                    child: Icon(
+                      isCompleted
+                          ? Icons.check_circle
+                          : Icons.radio_button_unchecked,
+                      color: isCompleted
+                          ? appTheme.blue600
+                          : appTheme.color7C7C7C.withOpacity(0.5),
+                      size: 24.sp,
+                    ),
                   ),
                 ],
               ),
@@ -94,5 +99,7 @@ class SetCard extends StatelessWidget {
         ),
       ),
     );
+},);
+    
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 import '../core/app_export.dart';
 
@@ -72,13 +73,13 @@ class CustomDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: Color(0xFFF9FAFB),
+      backgroundColor: appTheme.gray50,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(12.sp),
       ),
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+      insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
       child: Padding(
-        padding: const EdgeInsets.all(18),
+        padding: EdgeInsets.all(17.sp),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -87,16 +88,16 @@ class CustomDialog extends StatelessWidget {
               child: Text(
                 title,
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFF3B414D),
+                  color: appTheme.color3B414D,
                 ),
               ),
             ),
             SizedBox(height: 8.h),
             Divider(
-              color: Color(0XffE5E7EB),
-              thickness: 1.5,
+              color: appTheme.gray200,
+              thickness: 1,
             ),
             SizedBox(height: 16.h),
             Text(
@@ -104,7 +105,7 @@ class CustomDialog extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 20,
-                color: const Color(0xff1F2F67),
+                color: appTheme.color1F2F67,
                 fontWeight: FontWeight.w600,
                 height: 1.5,
               ),
@@ -114,9 +115,9 @@ class CustomDialog extends StatelessWidget {
               semiSubTitle,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 13.sp,
                 fontWeight: FontWeight.w400,
-                color: const Color(0xFF818DA6),
+                color: appTheme.color818DA6,
               ),
             ),
             SizedBox(height: 16.h),
@@ -124,7 +125,7 @@ class CustomDialog extends StatelessWidget {
               children: [
                 CustomMainButton(
                   btnBorderColor: Colors.transparent,
-                  height: 57.h,
+                  height: 50.h,
                   textSize: 15.sp,
                   onTap: () {
                     Get.back();
@@ -141,23 +142,21 @@ class CustomDialog extends StatelessWidget {
                     ? Padding(
                         padding: EdgeInsets.only(top: 8.h, bottom: 24.h),
                         child: Text(
-                          "We’ll get back to you as soon as possible.",
+                          AppStrings.wellGetBackToYou,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                              color: Color(0xff818DA6),
-                              fontWeight: FontWeight.w500,
-                              fontSize: 14.sp),
+                              color: appTheme.color818DA6, fontSize: 14.sp),
                         ),
                       )
                     : SizedBox(height: 8.h),
                 CustomMainButton(
-                  height: 57.h,
+                  height: 50.h,
                   forceTap: true,
                   borderRadies: 12.r,
                   isEnabled: false,
                   textSize: 16.sp,
                   buttonColor: Colors.white,
-                  textColor: const Color(0xFF667085),
+                  textColor: appTheme.colorFF6670,
                   onTap: () {
                     Get.back();
                     onButtonTwoTap?.call();

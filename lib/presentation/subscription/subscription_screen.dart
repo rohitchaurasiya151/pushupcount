@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
+import 'package:parag_s_application/widgets/custom_image_view.dart';
 
 class SubscriptionScreen extends StatelessWidget {
   const SubscriptionScreen({super.key});
@@ -19,13 +20,17 @@ class SubscriptionScreen extends StatelessWidget {
               children: [
                 GestureDetector(
                     onTap: () => Navigator.of(context).pop(),
-                    child: SvgPicture.asset(ImageConstant.closeIcon)),
+                    child: Padding(
+                      padding:   EdgeInsets.only(right: 4.w,top: 2.h),
+                      child:
+                      CustomImageView(imagePath: ImageConstant.closeIcon,),
+                     )),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 12.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      SizedBox(height: 32.h),
+                      SizedBox(height: 19.h),
                       Text(
                         AppStrings.subscriptionTitle,
                         textAlign: TextAlign.center,
@@ -44,7 +49,7 @@ class SubscriptionScreen extends StatelessWidget {
                           color: const Color(0xFF667085),
                         ),
                       ),
-                      SizedBox(height: 32.h),
+                      SizedBox(height: 34.h),
                       Align(alignment: Alignment.center, child: featureList()),
                       SizedBox(height: 32.h),
                       subscribeButton(),
@@ -82,82 +87,90 @@ class SubscriptionScreen extends StatelessWidget {
   }
 
   Widget featureList() {
-    final features = [
-      {
-        "icon": ImageConstant.doneSvg,
-        "title": AppStrings.personalizedPlans,
-        "desc": AppStrings.personalizedPlansDesc,
-        "active": true,
-      },
-      {
-        "icon": ImageConstant.notificationSvg,
-        "title": AppStrings.workoutReminders,
-        "desc": AppStrings.workoutRemindersDesc,
-        "active": false,
-      },
-      {
-        "icon": ImageConstant.starSvg,
-        "title": AppStrings.progressTracking,
-        "desc": AppStrings.progressTrackingDesc,
-        "active": true,
-      },
-    ];
+  final features = [
+    {
+      "icon": ImageConstant.doneSvg,
+      "title": AppStrings.personalizedPlans,
+      "desc": AppStrings.personalizedPlansDesc,
+      "active": true,
+    },
+    {
+      "icon": ImageConstant.notificationSvg,
+      "title": AppStrings.workoutReminders,
+      "desc": AppStrings.workoutRemindersDesc,
+      "active": true,
+    },
+    {
+      "icon": ImageConstant.starSvg,
+      "title": AppStrings.progressTracking,
+      "desc": AppStrings.progressTrackingDesc,
+      "active": true,
+    },
+  ];
 
-    return Column(
-      children: List.generate(features.length, (index) {
-        final item = features[index];
-        final isLast = index == features.length - 1;
+  return Column(
+    children: List.generate(features.length, (index) {
+      final item = features[index];
+      const double iconSize = 40;
+      const double lineWidth = 3;
+      final double lineOffset = (iconSize / 2) - (lineWidth / 2);
 
-        return Stack(
-          children: [
-            if (!isLast)
-              Positioned(
-                top: 0,
-                bottom: -12.h,
-                left: 20.w,
-                child: Container(
-                  width: 3.w,
-                  color: const Color(0xffC5DDFF),
-                ),
-              ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SvgPicture.asset("${item['icon']}"),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(bottom: 24.h, top: 8.h),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "${item['title']!}",
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFF1F2F67),
-                          ),
+      return Stack(
+        children: [
+          Positioned(
+            top: 0,
+            bottom: index == features.length - 1 ? 24.h : 0,
+            left: lineOffset.w,
+            child: Container(
+              width: lineWidth.w,
+              color: index == features.length - 1 
+                  ? appTheme.colorC5DDFF.withOpacity(0.4) 
+                  : appTheme.colorC5DDFF, 
+            ),
+          ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: iconSize.w,
+                height: iconSize.h,
+                child:
+                CustomImageView(imagePath: "${item['icon']}",),
+               ),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: 24.h, top: 12.h),
+                  child: Column(  
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${item['title']!}",
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w600,
+                          color: appTheme.color1F2F67,
                         ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          "${item['desc']!}",
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            color: const Color(0xFF667085),
-                          ),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        "${item['desc']!}",
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          color: appTheme.colorFF6670,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
-          ],
-        );
-      }),
-    );
-  }
+              ),
+            ],
+          ),
+        ],
+      );
+    }),
+  );
+}
 
   Widget subscribeButton() {
     return GestureDetector(

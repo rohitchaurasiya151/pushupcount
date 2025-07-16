@@ -1,13 +1,14 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:parag_s_application/core/app_export.dart';
+ import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
+import 'package:parag_s_application/presentation/setting/widget/settings_list_tile.dart';
 import 'package:parag_s_application/routes/pages.dart';
 import 'package:parag_s_application/widgets/custom_appBar.dart';
 import 'package:parag_s_application/widgets/custom_dailog.dart';
+import 'package:parag_s_application/widgets/custom_image_view.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -77,7 +78,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionTitles(AppStrings.CURRENT),
-            SizedBox(height: 8.h),
+            SizedBox(height: 9.h),
             settingSectionItems(
               title: AppStrings.current_pushup_max,
               value: AppStrings.fifteen_reps,
@@ -85,7 +86,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             SizedBox(height: 24.h),
             sectionTitles(AppStrings.GOAL),
-            SizedBox(height: 8.h),
+            SizedBox(height: 9.h),
             settingSectionItems(
               title: AppStrings.current_goal,
               value: AppStrings.thirty_reps,
@@ -93,16 +94,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             SizedBox(height: 24.h),
             sectionTitles(AppStrings.training_days),
-            SizedBox(height: 8.h),
+            SizedBox(height: 12.h),
             DayCirclefullContainer(),
             SizedBox(height: 24.h),
             sectionTitles(AppStrings.setting),
-            SizedBox(height: 16.h),
+            SizedBox(height: 11.h),
+           
             Container(
               decoration: BoxDecoration(
                 color: appTheme.white,
                 borderRadius: BorderRadius.circular(10.r),
               ),
+              clipBehavior:
+                  Clip.antiAlias,  
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -110,20 +114,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     text: AppStrings.reset_progress,
                     textColor: appTheme.colorDC262D,
                     onTap: () => showResetProgressDailog(context),
-                    isTop: true,
                   ),
-                  appDivider(),
                   settingListTile(
                     text: AppStrings.manage_subscription,
                     textColor: appTheme.color2C68EC,
                     onTap: () => Get.toNamed(Routes.subscriptionScreen),
                   ),
-                  appDivider(),
                   settingListTile(
                     text: AppStrings.contact_support,
                     textColor: appTheme.color2C68EC,
                     onTap: () => showContactSupportDailog(context),
-                    isBottom: true,
                     showDivider: false,
                   ),
                 ],
@@ -152,23 +152,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
     bool isButton = false,
   }) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+      padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 18.w),
       decoration: BoxDecoration(
         color: appTheme.white,
         borderRadius: BorderRadius.circular(12.w),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 8.0),
-            child: Text(
-              title,
-              style: TextStyle(
-                fontSize: 16,
-                color: appTheme.color3B414D,
-                fontWeight: FontWeight.w500,
-              ),
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 16.sp,
+              color: appTheme.color3B414D,
+              fontWeight: FontWeight.w500,
             ),
           ),
           Row(
@@ -176,17 +174,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Text(
                 value,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.w500,
                   color: appTheme.color2C68EC,
                 ),
               ),
-              if (isButton) SizedBox(width: 4.w),
               if (isButton)
                 Padding(
-                  padding: EdgeInsets.only(left: 4.w),
-                  child: SvgPicture.asset(
-                    ImageConstant.rightArrow,
+                  padding: EdgeInsets.only(left: 9.w),
+                  child: CustomImageView(
+                    imagePath: ImageConstant.rightArrow,
                     color: appTheme.color2C68EC,
                   ),
                 )
@@ -199,29 +196,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget DayCirclefullContainer() {
     return Container(
-        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+        padding:
+            EdgeInsets.only(top: 26.h, left: 18.w, right: 18.w, bottom: 8.h),
         decoration: BoxDecoration(
           color: appTheme.white,
-          borderRadius: BorderRadius.circular(12.w),
+          borderRadius: BorderRadius.circular(13.w),
         ),
         child: Column(
           children: [
             generateWeekdayRow(),
             SizedBox(
-              height: 12.h,
+              height: 18.h,
             ),
             Text(
               AppStrings.choose_2_5_training_days,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 14.sp,
                 color: appTheme.gray500,
               ),
             ),
             SizedBox(
-              height: 12.h,
+              height: 18.h,
             ),
             Divider(
-              color: appTheme.color6B7280.withOpacity(0.5),
+              color: appTheme.gray200,
             ),
             SettingsListTile(
               text: AppStrings.set_reminder,
@@ -288,97 +286,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 }
 
-class SettingsListTile extends StatelessWidget {
-  final String text;
-  final Color color;
-  final VoidCallback? onTap;
-  final bool centerText;
-  final bool showChevron;
-  final bool showDivider;
-
-  const SettingsListTile({
-    super.key,
-    required this.text,
-    required this.color,
-    this.onTap,
-    this.centerText = false,
-    this.showChevron = false,
-    this.showDivider = true,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        color: appTheme.white,
-        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
-        child: Column(
-          crossAxisAlignment:
-              centerText ? CrossAxisAlignment.center : CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: centerText
-                  ? MainAxisAlignment.center
-                  : MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  text,
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    color: color,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                if (showChevron)
-                  Icon(
-                    Icons.chevron_right,
-                    color: color,
-                    size: 20.w,
-                  ),
-              ],
-            ),
-            if (showDivider) ...[
-              SizedBox(height: 12.h),
-              Divider(
-                color: appTheme.gray200,
-                thickness: 1,
-                height: 0,
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 Widget settingListTile({
   required String text,
   required Color textColor,
   required VoidCallback onTap,
-  bool isTop = false,
-  bool isBottom = false,
   bool showDivider = true,
 }) {
-  return ClipRRect(
-    borderRadius: BorderRadius.vertical(
-      top: isTop ? Radius.circular(10.r) : Radius.zero,
-      bottom: isBottom ? Radius.circular(10.r) : Radius.zero,
-    ),
-    child: ListTile(
-      title: Text(
-        text,
-        style: TextStyle(
-          color: textColor,
-          fontWeight: FontWeight.w500,
-          fontSize: 16.sp,
+  return Column(
+    children: [
+      ListTile(
+        title: Text(
+          text,
+          style: TextStyle(
+            color: textColor,
+            fontWeight: FontWeight.w400,
+            fontSize: 16.sp,
+          ),
         ),
+        onTap: onTap,
+        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 2.h),
       ),
-      onTap: onTap,
-      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
-      tileColor: appTheme.white,
-    ),
+      if (showDivider)
+        Divider(
+          height: 1,
+        ),
+    ],
   );
 }
 

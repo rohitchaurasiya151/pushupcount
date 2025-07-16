@@ -10,8 +10,7 @@ import 'goal_screen.dart';
 
 class CurrentPushupScreen extends StatelessWidget {
   final controller = Get.find<LandingScreenController>();
-  final _formKey = GlobalKey<FormState>();
-  final TextEditingController _pushupController = TextEditingController();
+   final TextEditingController _pushupController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -24,40 +23,32 @@ class CurrentPushupScreen extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 24.h, vertical: 48.h),
               child: Column(
                 children: [
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 30.h),
                   progressBar(1),
-                  SizedBox(height: 40.h),
+                  SizedBox(height: 37.h),
                   Text(
                     AppStrings.howManyPushups,
                     style: TextStyleHelper.instance.headline24SemiBold.copyWith(
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w800,
                       color: appTheme.color051859,
                       fontSize: 28.sp,
                     ),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 190.h),
-                  Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        CustomInputField(
-                          fontSize: 30.sp,
-                          textColor: appTheme.color09092F.withOpacity(0.3),
-                          controller: _pushupController,
-                          hintText: AppStrings.currentPushupHint,
-                          keyboardType: TextInputType.number,
-                          validator: (val) =>
-                              controller.validateCurrentPushup(val!),
-                        ),
-                        Divider(),
-                        SizedBox(height: 8.h),
-                        Text(
-                          AppStrings.pushupValidationMessage,
-                          style: TextStyleHelper.instance.body14Medium,
-                        ),
-                      ],
-                    ),
+                 
+                  CustomInputField(
+                    fontSize: 30.sp,
+                    textColor: appTheme.color09092F.withOpacity(0.1),
+                    controller: _pushupController,
+                    hintText: AppStrings.currentPushupHint,
+                    keyboardType: TextInputType.number,
+                  ),
+                  Divider(),
+                  SizedBox(height: 8.h),
+                  Text(
+                    AppStrings.pushupValidationMessage,
+                    style: TextStyleHelper.instance.body14Medium.copyWith(color: appTheme.color7C7C7C),
                   ),
                 ],
               ),
@@ -67,13 +58,17 @@ class CurrentPushupScreen extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 16.h, vertical: 16.h),
             child: CustomMainButton(
               text: AppStrings.next,
-              height: 65.h,
+              height: 55.h,
               showTrailingArrows: true,
               onTap: () {
-                controller.currentPushup.value = _pushupController.text;
-
-                Get.to(() => GoalScreen());
-              },
+                final input = _pushupController.text.trim();
+                final error = controller.validateCurrentPushup(input);
+                if (error == null) {
+                  controller.currentPushup.value = input;
+                  Get.to(() => GoalScreen());
+                }
+               },
+               
             ),
           ),
         ],
@@ -94,8 +89,8 @@ class CurrentPushupScreen extends StatelessWidget {
 
   Widget circle(bool active) {
     return Container(
-      height: 8.h,
-      width: 40.h,
+      height: 5.h,
+      width: 52.w,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4.h),
         color: active ? appTheme.color2D4DCC : appTheme.colorC4D3F0,

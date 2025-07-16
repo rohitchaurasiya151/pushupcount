@@ -2,7 +2,7 @@ class AppStrings {
   // Splash Screen
   static const String splashTitle = "PushUp Pal";
   // First Landing Screen
-  static const String welcomeToPushUpPal = "Welcome to PushUp Pal!";
+  static const String welcomeToPushUpPal = "Welcome to\nPushUp Pal!";
   static const String buildStrengthAndTrack =
       "Build strength and track your progress,\none push-up at a time.";
   static const String getStarted = "Get Started";
@@ -46,6 +46,8 @@ class AppStrings {
       "You've unlocked the first step toward building strength and discipline.";
   static String startNextSet(int nextSet) => "Start Set  ${nextSet + 1}";
   static const String finishWorkout = "Finish Workout";
+    static const String wellGetBackToYou = "We’ll get back to you as soon as possible.";
+
 
   // ProgressScreen
   static const String yourProgress = "Your Progress";
@@ -67,7 +69,7 @@ class AppStrings {
   static const String fifteen_reps = "15 Reps";
   static const String GOAL = "GOAL";
   static const String if_you_are_facing_any_issues =
-      "If you're facing any issues, feel free to contact us at:";
+      "If you're facing any issues, feel free to\ncontact us at:";
   static const String manage_subscription = "Manage Subscription";
   static const String need_help_we_are_here = "Need Help? We’re Here for You.";
   static const String reset_progress = "Reset Progress";

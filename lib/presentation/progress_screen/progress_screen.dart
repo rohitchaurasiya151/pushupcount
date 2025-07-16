@@ -19,7 +19,7 @@ class ProgressScreen extends StatelessWidget {
         child: Column(
           children: [
             CircularPercentIndicator(
-              reverse: true,
+              
               radius: 120.0.w,
               lineWidth: 25.0.w,
               percent: 0.6,
@@ -74,7 +74,7 @@ class ProgressScreen extends StatelessWidget {
 
   Widget statisticCard(String value, String label, Color textColor) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 8.w),
+       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 8.w),
       decoration: BoxDecoration(
         color: appTheme.white,
         borderRadius: BorderRadius.circular(20.w),

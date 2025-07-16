@@ -55,7 +55,7 @@ class LightCodeColors {
   Color get black => Color(0xFF1E1E1E);
   Color get white => Color(0xFFFFFFFF);
   Color get gray50 => Color(0xFFF9FAFB);
-  Color get gray200 => Color(0xFFE5E7EB);
+  Color get gray200 => Color(0xFFE5E7EB); // strocke color
   Color get gray500 => Color(0xFF6B7280);
   Color get blue600 => Color(0xFF2563EB);
   Color get gray300 => Color(0xFFD1D5DB);
@@ -73,6 +73,7 @@ class LightCodeColors {
   Color get colorFF2563 => Color(0xFF2563EB);
   Color get colorFF10B9 => Color(0xFF10B981);
   Color get colorFFE5E7 => Color(0xFFE5E7EB);
+  Color get colorF2F4F7 => Color(0xFFF2F4F7);
   Color get colorFF6B72 => Color(0xFF6B7280);
   Color get color2D759C => Color(0x2D759CFF);
   Color get color2DA7D2 => Color(0x2DA7D2FD);
@@ -80,6 +81,9 @@ class LightCodeColors {
   Color get colorFF3B82 => Color(0xFF3B82F6);
   Color get color051859 => Color(0xFF051859);
   Color get color7C7C7C => Color(0xFF7C7C7C);
+  Color get colorDBDCDF => Color(0xFFDBDCDF);
+  Color get color818DA6 => Color(0xFF818DA6);
+  Color get color9398A3 => Color(0xFF9398A3);
   Color get color3B414D => Color(0xFF3B414D);
   Color get color1F2F67 => Color(0xFF1F2F67);
   Color get colorF9FAFB => Color(0xFFF9FAFB); // background
@@ -89,8 +93,11 @@ class LightCodeColors {
   Color get colorD2E1FF => Color(0xFFD2E1FF);
   Color get colorC4D3F0 => Color(0xFFC4D3F0);
   Color get colorA7D2FE => Color(0xFFA7D2FE);
+  Color get colorC5DDFF => Color(0xffC5DDFF);
+
   Color get colorD3160F => Color(0xFFD3160F);
   Color get colorDC262D => Color(0xFFDC262D);
+  Color get color16A34A => Color(0xFF16A34A);
   Color get color6B7280 => Color(0xFF6B7280); // divider
 
   // Color Shades - Each shade has its own dedicated constant

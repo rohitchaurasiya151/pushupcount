@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/widgets/custom_appBar.dart';
+import 'package:parag_s_application/widgets/custom_image_view.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 
 class WorkoutReminderScreen extends StatefulWidget {
@@ -44,7 +45,7 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
             Container(
               padding: EdgeInsets.symmetric(vertical: 17.h, horizontal: 18.w),
               decoration: BoxDecoration(
-                  color: Color(0xFFFFFFFF),
+                  color: appTheme.white,
                   borderRadius: BorderRadius.circular(10.r)),
               child: Column(
                 children: [
@@ -56,11 +57,11 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
                         style: TextStyle(
                             fontSize: 18.sp,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF3B414D)),
+                            color: appTheme.color3B414D),
                       ),
                       CupertinoSwitch(
                         value: isSwitched,
-                        activeTrackColor: const Color(0xFF2563EB),
+                        activeTrackColor: appTheme.colorFF2563,
                         onChanged: (value) {
                           setState(() {
                             isSwitched = value;
@@ -74,7 +75,7 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
                     AppStrings.reminderSubText,
                     style: TextStyle(
                       fontSize: 16.sp,
-                      color: Color(0xFF9398A3),
+                      color: appTheme.color9398A3,
                     ),
                   ),
                 ],
@@ -82,24 +83,37 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
             ),
             SizedBox(height: 24.h),
             Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10.r),
-              ),
-              child: Column(
-                children: [
-                  _buildDayTimeCard(AppStrings.monday),
-                  Divider(
-                    color: Color(0xffE5E7EB),
-                  ),
-                  _buildDayTimeCard(AppStrings.wednesday),
-                  Divider(
-                    color: Color(0xffE5E7EB),
-                  ),
-                  _buildDayTimeCard(AppStrings.friday),
-                ],
-              ),
-            ),
+  padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 4.h),
+  decoration: BoxDecoration(
+    color: appTheme.white,
+    borderRadius: BorderRadius.circular(10.r),
+  ),
+  clipBehavior: Clip.antiAlias,  
+  child: Column(
+    children: [
+      Padding(
+        padding: EdgeInsets.only(bottom: 2.h,left: 8.w,right: 8.w),
+        child: _buildDayTimeCard(AppStrings.monday),
+      ),
+      Divider(
+        color: appTheme.gray200,
+        height: 1,  
+       ),
+      Padding(
+        padding: EdgeInsets.symmetric(vertical: 3.h,horizontal: 8.w),
+        child: _buildDayTimeCard(AppStrings.wednesday),
+      ),
+      Divider(
+        color: appTheme.gray200,
+        height: 1,
+       ),
+      Padding(
+        padding: EdgeInsets.only(top: 2.h,left: 8.w,right: 8.w),
+        child: _buildDayTimeCard(AppStrings.friday),
+      ),
+    ],
+  ),
+)
           ],
         ),
       ),
@@ -111,24 +125,26 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
 
     return GestureDetector(
       onTap: () {
-        _showTimePickerDialog(context, day);
+        showTimePickerDialog(context, day);
       },
       child: ListTile(
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
+          contentPadding:  EdgeInsets.symmetric(
+            horizontal: 16.w,
           ),
           title: Text(
             "$day, $time",
             style: TextStyle(
-              fontSize: 18.sp,
-              color: Color(0xFF667085),
+              fontSize: 17.sp,
+              color: appTheme.colorFF6670,
             ),
           ),
-          trailing: SvgPicture.asset(ImageConstant.rightArrow)),
+          trailing:
+          CustomImageView(imagePath: ImageConstant.rightArrow,),
+           ),
     );
   }
 
-  void _showTimePickerDialog(BuildContext context, String day) {
+  void showTimePickerDialog(BuildContext context, String day) {
     TimeOfDay initialTime = selectedTimes[day]!;
     DateTime selectedDateTime = DateTime(
       2022,
@@ -143,8 +159,8 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
       context: context,
       builder: (_) {
         return AlertDialog(
-          backgroundColor: Color(0xFFF9FAFB),
-          contentPadding: const EdgeInsets.only(top: 16),
+          backgroundColor: appTheme.gray50,
+          contentPadding:  EdgeInsets.only(top: 0.h),
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12.sp)),
           content: SizedBox(
@@ -155,13 +171,17 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    AppStrings.setTime,
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  Padding(
+                    padding:   EdgeInsets.only(bottom:0.h),
+                    child:   Text(
+                      AppStrings.setTime,
+                      style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w500),
+                    ),
                   ),
                   Divider(
-                    color: Color(0xFFE5E7EB),
+                    color: appTheme.gray200,
                   ),
+                  SizedBox(height: 8.h,),
                   Expanded(
                     child: CupertinoDatePicker(
                       mode: CupertinoDatePickerMode.time,
@@ -177,8 +197,8 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
                   ),
                   CustomMainButton(
                     borderRadies: 12.r,
-                    buttonColor: Color(0xFF2563EB),
-                    textColor: Color(0xFFFFFFFF),
+                    buttonColor: appTheme.blue600,
+                    textColor: appTheme.white,
                     textSize: 16.sp,
                     onTap: () {
                       setState(() {
@@ -188,10 +208,10 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
                       Get.back();
                     },
                     text: AppStrings.apply,
-                    height: 57.h,
+                    height: 50.h,
                   ),
                   SizedBox(
-                    height: 11.h,
+                    height: 10.h,
                   ),
                   CustomMainButton(
                     borderRadies: 12.r,
@@ -199,13 +219,12 @@ class _WorkoutReminderScreenState extends State<WorkoutReminderScreen> {
                       Get.back();
                     },
                     text: AppStrings.cancel,
-                    textColor: Color(0xFF667085),
+                    textColor: appTheme.colorFF6670,
                     isEnabled: false,
                     forceTap: true,
-                    textSize: 16.sp,
+                    textSize: 16.sp,height: 50.h,
                   ),
-                  const SizedBox(height: 12),
-                ],
+                 ],
               ),
             ),
           ),
