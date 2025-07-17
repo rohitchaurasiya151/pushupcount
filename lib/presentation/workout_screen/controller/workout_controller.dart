@@ -1,6 +1,5 @@
- 
-
 import '../../../core/app_export.dart';
+
 class WorkoutController extends GetxController {
   RxInt selectedSetIndex = 0.obs;
   RxList<bool> completedSets = <bool>[false, false, false].obs;
@@ -18,14 +17,14 @@ class WorkoutController extends GetxController {
   }
 
   Future<void> completeSet(int index) async {
-  if (index >= 0 && index < totalSets) {
-    completedSets[index] = true;
-    if (index == totalSets - 1) {
-      selectedSetIndex.value = index;
+    if (index >= 0 && index < totalSets) {
+      completedSets[index] = true;
+      if (index == totalSets - 1) {
+        selectedSetIndex.value = index;
+      }
+      update();
     }
-    update();
   }
-}
 
   bool isSelected(int index) => selectedSetIndex.value == index;
   bool isExpanded(int index) => selectedSetIndex.value == index;

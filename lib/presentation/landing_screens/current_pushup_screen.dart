@@ -10,7 +10,7 @@ import 'goal_screen.dart';
 
 class CurrentPushupScreen extends StatelessWidget {
   final controller = Get.find<LandingScreenController>();
-   final TextEditingController _pushupController = TextEditingController();
+  final TextEditingController _pushupController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +36,6 @@ class CurrentPushupScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 190.h),
-                 
                   CustomInputField(
                     fontSize: 30.sp,
                     textColor: appTheme.color09092F.withOpacity(0.1),
@@ -48,7 +47,8 @@ class CurrentPushupScreen extends StatelessWidget {
                   SizedBox(height: 8.h),
                   Text(
                     AppStrings.pushupValidationMessage,
-                    style: TextStyleHelper.instance.body14Medium.copyWith(color: appTheme.color7C7C7C),
+                    style: TextStyleHelper.instance.body14Medium
+                        .copyWith(color: appTheme.color7C7C7C),
                   ),
                 ],
               ),
@@ -57,18 +57,43 @@ class CurrentPushupScreen extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.h, vertical: 16.h),
             child: CustomMainButton(
-              text: AppStrings.next,
+              text: controller.isFromSettings.value
+                  ? AppStrings.back
+                  : AppStrings.next,
               height: 55.h,
               showTrailingArrows: true,
-              onTap: () {
+
+              onTap: () async {
                 final input = _pushupController.text.trim();
                 final error = controller.validateCurrentPushup(input);
                 if (error == null) {
-                  controller.currentPushup.value = input;
-                  Get.to(() => GoalScreen());
+                  await controller.saveCurrentPushup(input);
+
+                  if (controller.isFromSettings.value) {
+                    Get.back(result: true); // Return to settings with success
+                  } else {
+                    Get.to(() => GoalScreen()); // Continue to goal screen
+                  }
                 }
-               },
-               
+              },
+
+              // onTap: () async {
+              //   final input = _pushupController.text.trim();
+              //   final error = controller.validateCurrentPushup(input);
+              //   if (error == null) {
+              //     await controller.saveCurrentPushup(input);
+              //     Get.to(() => GoalScreen());
+              //   }
+              // }
+
+              // onTap: () {
+              //   final input = _pushupController.text.trim();
+              //   final error = controller.validateCurrentPushup(input);
+              //   if (error == null) {
+              //     controller.currentPushup.value = input;
+              //     Get.to(() => GoalScreen());
+              //   }
+              //  },
             ),
           ),
         ],

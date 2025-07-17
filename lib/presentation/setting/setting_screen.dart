@@ -1,8 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
- import 'package:parag_s_application/core/app_export.dart';
+import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
+import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
 import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
 import 'package:parag_s_application/presentation/setting/widget/settings_list_tile.dart';
 import 'package:parag_s_application/routes/pages.dart';
@@ -64,6 +65,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   final SettingsController controller = Get.put(SettingsController());
+  final LandingScreenController landingScreencontroller =
+      Get.find<LandingScreenController>();
 
   @override
   Widget build(BuildContext context) {
@@ -79,18 +82,52 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             sectionTitles(AppStrings.CURRENT),
             SizedBox(height: 9.h),
-            settingSectionItems(
-              title: AppStrings.current_pushup_max,
-              value: AppStrings.fifteen_reps,
-              isButton: true,
+            Obx(
+              () => settingSectionItems(
+                // onTap: () {
+                //   landingScreencontroller.isFromSettings.value = true;
+                //   Get.toNamed(Routes.currentPushUpScreen)?.then((_) {
+                //     landingScreencontroller.isFromSettings.value = false;
+                //   });
+                // },
+                onTap: () async {
+                  landingScreencontroller.isFromSettings.value = true;
+                  final updated = await Get.toNamed(Routes.currentPushUpScreen);
+                  if (updated == true) {
+                    landingScreencontroller.loadInitialValues();
+                  }
+                  landingScreencontroller.isFromSettings.value = false;
+                },
+                title: AppStrings.current_pushup_max,
+                value:
+                    "${landingScreencontroller.currentPushup.value} ${AppStrings.reps}",
+                isButton: true,
+              ),
             ),
             SizedBox(height: 24.h),
             sectionTitles(AppStrings.GOAL),
             SizedBox(height: 9.h),
-            settingSectionItems(
-              title: AppStrings.current_goal,
-              value: AppStrings.thirty_reps,
-              isButton: true,
+            Obx(
+              () => settingSectionItems(
+                // onTap: () {
+                //   landingScreencontroller.isFromSettings.value = true;
+                //   Get.toNamed(Routes.goalScreen)?.then((_) {
+                //     landingScreencontroller.isFromSettings.value = false;
+                //   });
+                // },
+                onTap: () async {
+                  landingScreencontroller.isFromSettings.value = true;
+                  final updated = await Get.toNamed(Routes.goalScreen);
+                  if (updated == true) {
+                    landingScreencontroller.loadInitialValues();
+                  }
+                  landingScreencontroller.isFromSettings.value = false;
+                },
+                title: AppStrings.current_goal,
+                value:
+                    "${landingScreencontroller.goalPushup.value} ${AppStrings.reps}",
+                isButton: true,
+              ),
             ),
             SizedBox(height: 24.h),
             sectionTitles(AppStrings.training_days),
@@ -99,14 +136,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SizedBox(height: 24.h),
             sectionTitles(AppStrings.setting),
             SizedBox(height: 11.h),
-           
             Container(
               decoration: BoxDecoration(
                 color: appTheme.white,
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              clipBehavior:
-                  Clip.antiAlias,  
+              clipBehavior: Clip.antiAlias,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -149,47 +184,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget settingSectionItems({
     required String title,
     required String value,
+    void Function()? onTap,
     bool isButton = false,
   }) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 18.w),
-      decoration: BoxDecoration(
-        color: appTheme.white,
-        borderRadius: BorderRadius.circular(12.w),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 16.sp,
-              color: appTheme.color3B414D,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          Row(
-            children: [
-              Text(
-                value,
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w500,
-                  color: appTheme.color2C68EC,
-                ),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 18.w),
+        decoration: BoxDecoration(
+          color: appTheme.white,
+          borderRadius: BorderRadius.circular(12.w),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 16.sp,
+                color: appTheme.color3B414D,
+                fontWeight: FontWeight.w500,
               ),
-              if (isButton)
-                Padding(
-                  padding: EdgeInsets.only(left: 9.w),
-                  child: CustomImageView(
-                    imagePath: ImageConstant.rightArrow,
+            ),
+            Row(
+              children: [
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w500,
                     color: appTheme.color2C68EC,
                   ),
-                )
-            ],
-          ),
-        ],
+                ),
+                if (isButton)
+                  Padding(
+                    padding: EdgeInsets.only(left: 9.w),
+                    child: CustomImageView(
+                      imagePath: ImageConstant.rightArrow,
+                      color: appTheme.color2C68EC,
+                    ),
+                  )
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -285,7 +324,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
   }
 }
-
 
 Widget settingListTile({
   required String text,

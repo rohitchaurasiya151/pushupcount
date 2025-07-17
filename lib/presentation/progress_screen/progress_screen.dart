@@ -1,80 +1,103 @@
 import 'package:flutter/material.dart';
+import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
+import 'package:percent_indicator/percent_indicator.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/widgets/custom_appBar.dart';
-import 'package:percent_indicator/percent_indicator.dart';
 import 'package:parag_s_application/core/app_export.dart';
+import 'controller/progress_controller.dart';
 
 class ProgressScreen extends StatelessWidget {
   const ProgressScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ProgressController());
+    final landingScreenController = Get.put(LandingScreenController());
+
     return Scaffold(
       backgroundColor: appTheme.colorF9FAFB,
-      appBar: CustomAppBar(
-        title: AppStrings.yourProgress,
-      ),
+      appBar: CustomAppBar(title: AppStrings.yourProgress),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-        child: Column(
-          children: [
-            CircularPercentIndicator(
-              
-              radius: 120.0.w,
-              lineWidth: 25.0.w,
-              percent: 0.6,
-              center: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "60%",
-                    style: TextStyle(
-                      fontSize: 46,
-                      fontWeight: FontWeight.w500,
-                      color: appTheme.color2D4DCC,
+        child: Obx(() {
+          final percent = controller.progressPercent;
+          final percentLabel = controller.progressLabel;
+
+          return Column(
+            children: [
+              CircularPercentIndicator(
+                radius: 120.0.w,
+                lineWidth: 25.0.w,
+                percent: percent,
+                center: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      percentLabel,
+                      style: TextStyle(
+                        fontSize: 46,
+                        fontWeight: FontWeight.w500,
+                        color: appTheme.color2D4DCC,
+                      ),
                     ),
-                  ),
-                  Text(
-                    AppStrings.toGoal,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: appTheme.color7C7C7C,
+                    Text(
+                      AppStrings.toGoal,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: appTheme.color7C7C7C,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
+                circularStrokeCap: CircularStrokeCap.round,
+                progressColor: appTheme.blue600,
+                backgroundColor: appTheme.colorFFE5E7,
               ),
-              circularStrokeCap: CircularStrokeCap.round,
-              progressColor: appTheme.blue600,
-              backgroundColor: appTheme.colorFFE5E7,
-            ),
-            SizedBox(height: 32.h),
-            Expanded(
-              child: GridView.count(
-                crossAxisCount: 2,
-                mainAxisSpacing: 16.h,
-                crossAxisSpacing: 16.w,
-                childAspectRatio: 1.2,
-                padding: EdgeInsets.zero,
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                children: [
-                  statisticCard("12", AppStrings.startingMax, appTheme.black),
-                  statisticCard("18", AppStrings.currentMax, appTheme.black),
-                  statisticCard("30", AppStrings.GOAL, appTheme.blue600),
-                  statisticCard("3", AppStrings.weeksDone, appTheme.black),
-                ],
+              SizedBox(height: 32.h),
+              Expanded(
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 16.h,
+                  crossAxisSpacing: 16.w,
+                  childAspectRatio: 1.45,
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    statisticCard(
+                      landingScreenController.currentPushup.value.toString(),
+                      AppStrings.startingMax,
+                      appTheme.black,
+                    ),
+                    statisticCard(
+                      landingScreenController.currentPushup.value.toString(),
+                      AppStrings.currentMax,
+                      appTheme.black,
+                    ),
+                    statisticCard(
+                      controller.goalMax.value.toString(),
+                      AppStrings.GOAL,
+                      appTheme.blue600,
+                    ),
+                    statisticCard(
+                      controller.weeksDone.value.toString(),
+                      AppStrings.weeksDone,
+                      appTheme.black,
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          );
+        }),
       ),
     );
   }
 
   Widget statisticCard(String value, String label, Color textColor) {
     return Container(
-       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 8.w),
+      padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 8.w),
       decoration: BoxDecoration(
         color: appTheme.white,
         borderRadius: BorderRadius.circular(20.w),
@@ -85,16 +108,16 @@ class ProgressScreen extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 15.sp,
               fontWeight: FontWeight.w400,
               color: appTheme.color7C7C7C,
             ),
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: 3.h),
           Text(
             value,
             style: TextStyle(
-              fontSize: 38,
+              fontSize: 36.sp,
               fontWeight: FontWeight.w500,
               color: textColor,
             ),

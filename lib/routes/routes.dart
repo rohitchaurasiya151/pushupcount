@@ -5,7 +5,7 @@ abstract class Routes {
   static const String internetConnection = '/internetConnection';
   static const String firstlandingScreen = '/firstlandingScreen';
   static const String currentPushUpScreen = '/currentPushUpScreen';
-  static const String goalScreen = '/currentPushUpScreen';
+  static const String goalScreen = '/goalScreen';
   static const String complateSetup = '/complateSetup';
   static const String mainWrapper = '/mainWrapper';
  

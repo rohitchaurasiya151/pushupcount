@@ -19,6 +19,7 @@ class AppStrings {
   static const String currentPushupHint = "Current Pushup*";
   static const String pushupValidationMessage = "Value Must Be Greater Than 0";
   static const String next = "Next";
+  static const String back = "Back";
 
   // Bottom NavBar Lable
   static const String navWorkout = "Workout";
@@ -46,8 +47,9 @@ class AppStrings {
       "You've unlocked the first step toward building strength and discipline.";
   static String startNextSet(int nextSet) => "Start Set  ${nextSet + 1}";
   static const String finishWorkout = "Finish Workout";
-    static const String wellGetBackToYou = "We’ll get back to you as soon as possible.";
-
+  static const String reps = "Reps";
+  static const String wellGetBackToYou =
+      "We’ll get back to you as soon as possible.";
 
   // ProgressScreen
   static const String yourProgress = "Your Progress";

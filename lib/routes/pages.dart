@@ -5,13 +5,14 @@ import 'package:parag_s_application/presentation/landing_screens/complate_setup.
 import 'package:parag_s_application/presentation/landing_screens/current_pushup_screen.dart';
 import 'package:parag_s_application/presentation/landing_screens/first_landing_screen.dart';
 import 'package:parag_s_application/presentation/landing_screens/goal_screen.dart';
+import 'package:parag_s_application/presentation/progress_screen/binding/progress_binding.dart';
 import 'package:parag_s_application/presentation/progress_screen/progress_screen.dart';
 import 'package:parag_s_application/presentation/setting/setting_screen.dart';
 import 'package:parag_s_application/presentation/splash_screen/splash_screen.dart';
 import 'package:parag_s_application/presentation/subscription/subscription_screen.dart';
 import 'package:parag_s_application/presentation/workout_reminder/workout_reminder_screen.dart';
- import 'package:parag_s_application/presentation/workout_screen/workout_screen.dart';
- 
+import 'package:parag_s_application/presentation/workout_screen/workout_screen.dart';
+
 part 'routes.dart';
 
 class AppPages {
@@ -29,21 +30,25 @@ class AppPages {
         page: () => MainWrapper(),
         binding: BottomNavBinding()),
     GetPage<dynamic>(
-        name: Routes.workoutScreen,
-        page: () => WorkoutScreen(),
-        ),GetPage<dynamic>(
-        name: Routes.progressScreen,
-        page: () => ProgressScreen(),
-        ),
-          GetPage<dynamic>(
-        name: Routes.settingScreen,
-        page: () => SettingsScreen(),
-        ),  GetPage<dynamic>(
-        name: Routes.workoutReminders,
-        page: () => WorkoutReminderScreen(),
-        ),GetPage<dynamic>(
-        name: Routes.subscriptionScreen,
-        page: () => SubscriptionScreen(),
-        ),
+      name: Routes.workoutScreen,
+      page: () => WorkoutScreen(),
+    ),
+    GetPage(
+      name: '/progress',
+      page: () => ProgressScreen(),
+      binding: ProgressBinding(),
+    ),
+    GetPage<dynamic>(
+      name: Routes.settingScreen,
+      page: () => SettingsScreen(),
+    ),
+    GetPage<dynamic>(
+      name: Routes.workoutReminders,
+      page: () => WorkoutReminderScreen(),
+    ),
+    GetPage<dynamic>(
+      name: Routes.subscriptionScreen,
+      page: () => SubscriptionScreen(),
+    ),
   ];
 }

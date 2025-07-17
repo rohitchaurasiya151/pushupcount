@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
  import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/routes/pages.dart';
+import 'package:parag_s_application/service/hive_service.dart';
 import 'package:parag_s_application/widgets/custom_image_view.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
 import '../../core/app_export.dart';
@@ -55,7 +56,9 @@ class ComplateSetupScreen extends StatelessWidget {
                 text: AppStrings.finish,
                 height: 55.h,
                 showTrailingArrows: true,
-                onTap: () {
+                onTap: () async {
+                  // Get.offAllNamed(Routes.mainWrapper); 
+                  await HiveService.instance.setOnboardingCompleted(true);
                   Get.offAllNamed(Routes.mainWrapper);
                 },
               ),

@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
- import 'package:parag_s_application/core/utils/app_string.dart';
+import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/routes/pages.dart';
 import 'package:parag_s_application/widgets/custom_image_view.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
@@ -51,7 +51,8 @@ class GoalScreen extends StatelessWidget {
                       SizedBox(height: 8.h),
                       Text(
                         AppStrings.goalValidationMessage,
-                        style: TextStyleHelper.instance.body14Medium.copyWith(color: appTheme.color7C7C7C),
+                        style: TextStyleHelper.instance.body14Medium
+                            .copyWith(color: appTheme.color7C7C7C),
                       ),
                     ],
                   ),
@@ -65,28 +66,55 @@ class GoalScreen extends StatelessWidget {
               children: [
                 GestureDetector(
                   onTap: () => Get.back(),
-                  child:
-                  CustomImageView(imagePath: ImageConstant.roundedBackArrow,  height: 55.h,
-                    width: 53.w,),
-                    
+                  child: CustomImageView(
+                    imagePath: ImageConstant.roundedBackArrow,
+                    height: 55.h,
+                    width: 53.w,
+                  ),
                 ),
                 SizedBox(
                   width: 8.w,
                 ),
                 Expanded(
                   child: CustomMainButton(
-                    text: AppStrings.continueText,
+                    text: controller.isFromSettings.value
+                        ? AppStrings.back
+                        : AppStrings.continueText,
+
                     height: 55.h,
                     showTrailingArrows: true,
-                    onTap: () {
+                    // onTap: () {
+                    //   final input = _goalController.text.trim();
+                    //   final error = controller.validateGoal(input);
+                    //   if (error == null) {
+                    //     controller.goalPushup.value = input;
+                    //     Get.toNamed(Routes.complateSetup);
+                    //   }
+                    //  },
+                    // onTap: () async {
+                    //   final input = _goalController.text.trim();
+                    //   final error = controller.validateGoal(input);
+                    //   if (error == null) {
+                    //     await controller.saveGoalPushup(input);
+                    //     Get.toNamed(Routes.complateSetup);
+                    //   }
+                    // }
+                    // ..
+                    onTap: () async {
                       final input = _goalController.text.trim();
                       final error = controller.validateGoal(input);
                       if (error == null) {
-                        controller.goalPushup.value = input;
-                        Get.toNamed(Routes.complateSetup);
+                        await controller.saveGoalPushup(input);
+
+                        if (controller.isFromSettings.value) {
+                          Get.back(
+                              result: true); // Return to settings with success
+                        } else {
+                          Get.toNamed(Routes
+                              .complateSetup); // Continue to complete setup
+                        }
                       }
-                     },
-                     
+                    },
                   ),
                 ),
               ],

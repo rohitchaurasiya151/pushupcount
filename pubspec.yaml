@@ -1,12 +1,12 @@
 name: parag_s_application
 description: A new Flutter project.
 version: 1.0.0+1
-environment: 
+environment:
   sdk: ^3.6.0
-dependencies: 
-  flutter: 
+dependencies:
+  flutter:
     sdk: flutter
-  flutter_localizations: 
+  flutter_localizations:
     sdk: flutter
   cached_network_image: ^3.3.0
   flutter_svg: ^2.0.9
@@ -17,19 +17,25 @@ dependencies:
   lottie: ^3.3.1
   device_preview: ^1.2.0
   percent_indicator: ^4.2.5
-dev_dependencies: 
-  flutter_test: 
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.5
+  flutter_local_notifications: ^19.3.1
+  timezone: ^0.10.1
+
+dev_dependencies:
+  flutter_test:
     sdk: flutter
-flutter: 
+flutter:
   uses-material-design: true
-  assets: 
+  assets:
     - assets/
     - assets/images/
     - assets/images/lottie/
     - assets/images/bottom_navbar/
-  fonts: 
+  fonts:
     - family: Rubik
-      fonts: 
+      fonts:
         - asset: assets/fonts/Rubik-Black.ttf
         - asset: assets/fonts/Rubik-Bold.ttf
         - asset: assets/fonts/Rubik-ExtraBold.ttf
@@ -37,7 +43,7 @@ flutter:
         - asset: assets/fonts/Rubik-Medium.ttf
         - asset: assets/fonts/Rubik-Regular.ttf
         - asset: assets/fonts/Rubik-Light.ttf
-      
+
         # - asset: assets/fonts/RubikSemiBold.ttf
         #   weight: 600
         # - asset: assets/fonts/RubikMedium.ttf

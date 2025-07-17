@@ -1,7 +1,6 @@
- 
+// ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/workout_screen/widgets/custom_workout_set_card.dart';
@@ -14,39 +13,39 @@ class WorkoutScreen extends StatelessWidget {
   final WorkoutController controller = Get.put(WorkoutController());
 
   WorkoutScreen({super.key}) {
-    controller.selectSet(0);  
+    controller.selectSet(0);
   }
 
-   
-void showSetCompletionDialog(BuildContext context, int setNumber) {
-  CustomDialog.show(
-    isExtraText: false,
-    btn1textColor: appTheme.white,
-    btn1Color: appTheme.blue600,
-    context: context,
-    title: AppStrings.setCompleteTitle(setNumber),
-    subTitle: AppStrings.setCompleteSubtitle,
-    semiSubTitle: AppStrings.setCompleteSemiSubtitle,
-    buttonOneText: setNumber < controller.totalSets
-        ? 'Start Set ${setNumber + 1}'  
-        : AppStrings.finishWorkout,
-    buttonTwoText: AppStrings.cancel,
-    onButtonOneTap: () {
-      if (setNumber < controller.totalSets) {
-        controller.selectSet(setNumber); 
-      } else {
+  void showSetCompletionDialog(BuildContext context, int setNumber) {
+    CustomDialog.show(
+      isExtraText: false,
+      btn1textColor: appTheme.white,
+      btn1Color: appTheme.blue600,
+      context: context,
+      title: AppStrings.setCompleteTitle(setNumber),
+      subTitle: AppStrings.setCompleteSubtitle,
+      semiSubTitle: AppStrings.setCompleteSemiSubtitle,
+      buttonOneText: setNumber < controller.totalSets
+          ? 'Start Set ${setNumber + 1}'
+          : AppStrings.finishWorkout,
+      buttonTwoText: AppStrings.cancel,
+      onButtonOneTap: () {
+        if (setNumber < controller.totalSets) {
+          controller.selectSet(setNumber);
+        } else {
+          Get.back();
+        }
+      },
+      onButtonTwoTap: () {
+        if (setNumber == controller.totalSets) {
+          controller.completedSets[setNumber - 1] = true;
+          controller.update();
+        }
         Get.back();
-      }
-    },
-    onButtonTwoTap: () {
-      if (setNumber == controller.totalSets) {
-        controller.completedSets[setNumber - 1] = true;
-        controller.update();
-      }
-      Get.back();
-    },
-  );
-}
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,13 +84,13 @@ void showSetCompletionDialog(BuildContext context, int setNumber) {
                         onTap: () {
                           controller.selectSet(index);
                         },
-                     onRadioTap: () {
-  if (!controller.isCompleted(index)) {
-    controller.completeSet(index).then((_) {
-      showSetCompletionDialog(context, index + 1);
-    });
-  }
-},
+                        onRadioTap: () {
+                          if (!controller.isCompleted(index)) {
+                            controller.completeSet(index).then((_) {
+                              showSetCompletionDialog(context, index + 1);
+                            });
+                          }
+                        },
                       ));
                 },
               ),
