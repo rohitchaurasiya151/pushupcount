@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/notification/controller/notification_controller.dart';
+import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
 import 'package:parag_s_application/widgets/custom_appBar.dart';
 import 'package:parag_s_application/widgets/custom_image_view.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
@@ -10,7 +12,9 @@ import 'package:parag_s_application/widgets/custom_main_button.dart';
 class WorkoutReminderScreen extends StatelessWidget {
   WorkoutReminderScreen({super.key});
 
-  final NotificationController controller = Get.put(NotificationController());
+  final NotificationController notificationController =
+      Get.put(NotificationController());
+  final SettingsController settingsController = Get.find<SettingsController>();
 
   String _formatTimeOfDay(TimeOfDay time) {
     final now = DateTime.now();
@@ -49,10 +53,10 @@ class WorkoutReminderScreen extends StatelessWidget {
                             color: appTheme.color3B414D),
                       ),
                       Obx(() => CupertinoSwitch(
-                            value: controller.notificationEnabled,
+                            value: notificationController.notificationEnabled,
                             activeTrackColor: appTheme.colorFF2563,
                             onChanged: (value) {
-                              controller.toggleNotification(value);
+                              notificationController.toggleNotification(value);
                             },
                           )),
                     ],
@@ -77,7 +81,7 @@ class WorkoutReminderScreen extends StatelessWidget {
               ),
               clipBehavior: Clip.antiAlias,
               child: Obx(() {
-                final days = controller.reminderTimes.keys.toList();
+                final days = settingsController.getFullDayNames();
                 return Column(
                   children: [
                     for (int i = 0; i < days.length; i++) ...[
@@ -108,8 +112,8 @@ class WorkoutReminderScreen extends StatelessWidget {
 
   Widget _buildDayTimeCard(String day) {
     return Obx(() {
-      final time =
-          controller.reminderTimes[day] ?? TimeOfDay(hour: 8, minute: 0);
+      final time = notificationController.reminderTimes[day] ??
+          TimeOfDay(hour: 8, minute: 0);
       String timeStr = _formatTimeOfDay(time);
 
       return GestureDetector(
@@ -190,7 +194,7 @@ class WorkoutReminderScreen extends StatelessWidget {
                     onTap: () {
                       final newTime =
                           TimeOfDay.fromDateTime(tempPickedDateTime);
-                      controller.updateReminderTime(day, newTime);
+                      notificationController.updateReminderTime(day, newTime);
                       Get.back();
                     },
                     text: AppStrings.apply,
