@@ -1,20 +1,18 @@
 import 'package:get/get.dart';
 import 'package:parag_s_application/core/utils/app_snackbar.dart';
+import 'package:parag_s_application/routes/pages.dart';
 import 'package:parag_s_application/service/hive_service.dart';
 import '../../../core/app_export.dart';
 
 class SettingsController extends GetxController {
   final selectedDays = <String>[].obs;
   final HiveService _hiveService = HiveService.instance;
+  RxBool isLoading = false.obs;
 
   @override
   void onInit() {
     super.onInit();
     _loadSelectedDays();
-    if (selectedDays.isEmpty) {
-      selectedDays.value = ['Mon', 'Wed', 'Fri'];
-      _saveSelectedDays();
-    }
   }
 
   void _loadSelectedDays() {
@@ -24,8 +22,9 @@ class SettingsController extends GetxController {
   void toggleDay(String dayKey) {
     if (selectedDays.contains(dayKey)) {
       if (selectedDays.length <= 2) {
-        showCustomSnackbar(
-            "Select at least 2 training days", SnackbarType.error);
+        AppSnackbar().showError(
+          "Select at least 2 training days",
+        );
 
         return;
       }
@@ -40,7 +39,6 @@ class SettingsController extends GetxController {
     await _hiveService.saveSelectedDays(selectedDays);
   }
 
-  // Helper method to get full day names
   List<String> getFullDayNames() {
     return selectedDays.map((abbrev) {
       switch (abbrev) {
@@ -62,5 +60,19 @@ class SettingsController extends GetxController {
           return abbrev;
       }
     }).toList();
+  }
+
+  Future<void> clearAllData() async {
+    try {
+      isLoading.value = true;
+      await _hiveService.clearAllDataAndResetStorage();
+      // Additional cleanup if needed
+      Get.offAllNamed(Routes.firstlandingScreen);
+    } catch (e) {
+      isLoading.value = false;
+      rethrow; // Let the caller handle the error
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

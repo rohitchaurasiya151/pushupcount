@@ -1,10 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/notification/controller/notification_controller.dart';
 import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
+import 'package:parag_s_application/service/notification_service.dart';
 import 'package:parag_s_application/widgets/custom_appBar.dart';
 import 'package:parag_s_application/widgets/custom_image_view.dart';
 import 'package:parag_s_application/widgets/custom_main_button.dart';
@@ -55,10 +57,38 @@ class WorkoutReminderScreen extends StatelessWidget {
                       Obx(() => CupertinoSwitch(
                             value: notificationController.notificationEnabled,
                             activeTrackColor: appTheme.colorFF2563,
-                            onChanged: (value) {
-                              notificationController.toggleNotification(value);
+                            onChanged: (value) async {
+                              if (value) {
+                                // Request permissions if enabling
+                                final result = await notificationController
+                                    .notificationsPlugin
+                                    .resolvePlatformSpecificImplementation<
+                                        AndroidFlutterLocalNotificationsPlugin>()
+                                    ?.requestNotificationsPermission();
+
+                                if (result ?? false) {
+                                  notificationController
+                                      .toggleNotification(value);
+                                } else {
+                                  Get.snackbar(
+                                    'Permission Required',
+                                    'Please enable notifications in app settings',
+                                    snackPosition: SnackPosition.BOTTOM,
+                                  );
+                                }
+                              } else {
+                                notificationController
+                                    .toggleNotification(value);
+                              }
                             },
                           )),
+                      // Obx(() => CupertinoSwitch(
+                      //       value: notificationController.notificationEnabled,
+                      //       activeTrackColor: appTheme.colorFF2563,
+                      //       onChanged: (value) {
+                      //         notificationController.toggleNotification(value);
+                      //       },
+                      //     )),
                     ],
                   ),
                   SizedBox(height: 8.h),
@@ -80,21 +110,23 @@ class WorkoutReminderScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10.r),
               ),
               clipBehavior: Clip.antiAlias,
-              child: Obx(() {
-                final days = settingsController.getFullDayNames();
+              child:
+                  // In your WorkoutReminderScreen build method, update the Obx section:
+                  Obx(() {
+                final selectedDays = settingsController.getFullDayNames();
                 return Column(
                   children: [
-                    for (int i = 0; i < days.length; i++) ...[
+                    for (final day in selectedDays) ...[
                       Padding(
                         padding: EdgeInsets.only(
-                          bottom: i == days.length - 1 ? 0 : 2.h,
+                          bottom: day == selectedDays.last ? 0 : 2.h,
                           left: 8.w,
                           right: 8.w,
-                          top: i == 0 ? 0 : 3.h,
+                          top: day == selectedDays.first ? 0 : 3.h,
                         ),
-                        child: _buildDayTimeCard(days[i]),
+                        child: _buildDayTimeCard(day),
                       ),
-                      if (i != days.length - 1)
+                      if (day != selectedDays.last)
                         Divider(
                           color: appTheme.gray200,
                           height: 1,
@@ -103,6 +135,29 @@ class WorkoutReminderScreen extends StatelessWidget {
                   ],
                 );
               }),
+              //  Obx(() {
+              //   final days = settingsController.getFullDayNames();
+              //   return Column(
+              //     children: [
+              //       for (int i = 0; i < days.length; i++) ...[
+              //         Padding(
+              //           padding: EdgeInsets.only(
+              //             bottom: i == days.length - 1 ? 0 : 2.h,
+              //             left: 8.w,
+              //             right: 8.w,
+              //             top: i == 0 ? 0 : 3.h,
+              //           ),
+              //           child: _buildDayTimeCard(days[i]),
+              //         ),
+              //         if (i != days.length - 1)
+              //           Divider(
+              //             color: appTheme.gray200,
+              //             height: 1,
+              //           ),
+              //       ],
+              //     ],
+              //   );
+              // }),
             ),
           ],
         ),

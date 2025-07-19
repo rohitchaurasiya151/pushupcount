@@ -13,6 +13,9 @@ class HiveService {
   static const String _reminderTimesKey = 'reminderTimes';
   static const String _reminderTimesKeyForNotification = 'reminderTimes';
   static const String _notificationEnabledKey = 'notificationEnabled';
+  static const String _completedWorkoutSetsKey = 'completedWorkoutSets';
+  static const String _currentWeekKey = 'currentWeek';
+  static const String _currentWorkoutInWeekKey = 'currentWorkoutInWeek';
 
   late Box _box;
   Box get box => _box;
@@ -105,5 +108,68 @@ class HiveService {
           key, TimeOfDay(hour: value['hour'], minute: value['minute'])));
     }
     return {};
+  }
+
+  Future<void> saveCompletedWorkoutSets(List<bool> completedSets) async {
+    await _box.put(_completedWorkoutSetsKey, completedSets);
+  }
+
+  List<bool> getCompletedWorkoutSets() {
+    return List<bool>.from(_box
+        .get(_completedWorkoutSetsKey, defaultValue: [false, false, false]));
+  }
+
+  Future<void> saveCurrentWeek(int week) async {
+    await _box.put(_currentWeekKey, week);
+  }
+
+  int getCurrentWeek() {
+    return _box.get(_currentWeekKey, defaultValue: 1);
+  }
+
+  Future<void> saveCurrentWorkoutInWeek(int workoutNumber) async {
+    await _box.put(_currentWorkoutInWeekKey, workoutNumber);
+  }
+
+  int getCurrentWorkoutInWeek() {
+    return _box.get(_currentWorkoutInWeekKey, defaultValue: 1);
+  }
+
+  Future<void> incrementWeek() async {
+    final currentWeek = getCurrentWeek();
+    await saveCurrentWeek(currentWeek + 1);
+    await saveCurrentWorkoutInWeek(1);
+  }
+
+  Future<void> clearAllDataAndResetStorage() async {
+    try {
+      // Clear all data from the box
+      await _box.clear();
+
+      // Reset all default values
+      await saveCurrentPushup(0);
+      await saveGoalPushup(0);
+      await setOnboardingCompleted(false);
+      await saveSelectedDays(['Mon', 'Wed', 'Fri']);
+      await saveReminderTimes({
+        'Monday': '8:00 AM',
+        'Wednesday': '8:00 AM',
+        'Friday': '8:00 AM',
+      });
+      await saveReminderTimesForNotification({
+        'Monday': TimeOfDay(hour: 8, minute: 0),
+        'Wednesday': TimeOfDay(hour: 8, minute: 0),
+        'Friday': TimeOfDay(hour: 8, minute: 0),
+      });
+      await setNotificationEnabled(false);
+      await saveCompletedWorkoutSets([false, false, false]);
+      await saveCurrentWeek(1);
+      await saveCurrentWorkoutInWeek(1);
+
+      debugPrint('All Hive data cleared and reset to defaults');
+    } catch (e) {
+      debugPrint('Error clearing Hive data: $e');
+      throw Exception('Failed to clear Hive storage: $e');
+    }
   }
 }

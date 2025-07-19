@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -10,7 +11,72 @@ import 'package:parag_s_application/routes/pages.dart';
 import 'package:parag_s_application/service/hive_service.dart';
 import 'package:parag_s_application/service/notification_service.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:timezone/data/latest.dart' as tz;
 import 'core/app_export.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  await HiveService.instance.init();
+
+  final notificationService = NotificationService();
+  // await notificationService.initialize();
+
+  final initialRoute = await AppHelperFunctions().getInitialRoute();
+  tz.initializeTimeZones();
+
+  // await AppHelperFunctions().requestNotificationPermission();
+  await requestNotificationPermission();
+  // await AppHelperFunctions().getNotificationPermissionStatus();
+  await PrefUtils().init();
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
+  Get.put(LandingScreenController());
+  Get.put(SplashScreenController());
+  Get.put(SettingsController());
+  Get.put(notificationService);
+  Get.put(NotificationController());
+
+  runApp(MyApp(initialRoute: initialRoute));
+}
+
+class MyApp extends StatefulWidget {
+  final String initialRoute;
+
+  const MyApp({super.key, required this.initialRoute});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final NotificationController notificationController =
+      Get.put(NotificationController());
+
+  @override
+  Widget build(BuildContext context) {
+    return Sizer(
+      builder: (context, orientation, deviceType) {
+        return GetMaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: theme,
+          locale: const Locale('en', ''),
+          fallbackLocale: const Locale('en', ''),
+          title: 'Push-Up Pal',
+          initialRoute: widget.initialRoute,
+          getPages: AppPages().pages,
+          builder: (context, child) {
+            return MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(1.0)),
+              child: child!,
+            );
+          },
+        );
+      },
+    );
+  }
+}
 
 Future<bool> requestNotificationPermission() async {
   try {
@@ -28,61 +94,26 @@ Future<bool> requestNotificationPermission() async {
   }
 }
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Hive.initFlutter();
-  await HiveService.instance.init();
+class LifecycleEventHandler extends WidgetsBindingObserver {
+  final AsyncCallback? resumeCallBack;
 
-  final notificationService = NotificationService();
-  await notificationService.initialize();
-
-  final initialRoute = await AppHelperFunctions().getInitialRoute();
-
-  // await AppHelperFunctions().requestNotificationPermission();
-  await requestNotificationPermission();
-  await AppHelperFunctions().getNotificationPermissionStatus();
-  await PrefUtils().init();
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-
-  Get.put(LandingScreenController());
-  Get.put(SplashScreenController());
-  Get.put(SettingsController());
-  Get.put(notificationService);
-  Get.put(NotificationController());
-
-  runApp(MyApp(initialRoute: initialRoute));
-}
-
-class MyApp extends StatelessWidget {
-  final String initialRoute;
-
-  const MyApp({super.key, required this.initialRoute});
+  LifecycleEventHandler({
+    this.resumeCallBack,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    return Sizer(
-      builder: (context, orientation, deviceType) {
-        return GetMaterialApp(
-          debugShowCheckedModeBanner: false,
-          theme: theme,
-          locale: const Locale('en', ''),
-          fallbackLocale: const Locale('en', ''),
-          title: 'Push-Up Pal',
-          initialRoute: initialRoute,
-          getPages: AppPages().pages,
-          builder: (context, child) {
-            return MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(1.0)),
-              child: child!,
-            );
-          },
-        );
-      },
-    );
+  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        if (resumeCallBack != null) {
+          await resumeCallBack!();
+        }
+        break;
+      default:
+        break;
+    }
   }
 }
-
 // import 'package:device_preview/device_preview.dart';
 // import 'package:flutter/material.dart';
 // import 'package:flutter/services.dart';

@@ -16,7 +16,8 @@ class ProgressController extends GetxController {
     return (currentMax.value / g).clamp(0.0, 1.0);
   }
 
-  String get progressLabel => "${(progressPercent * 100).round()}%";
+  // String get progressLabel => "${(progressPercent * 100).round()}%";
+  String get progressLabel => "${(progressPercent * 100).toStringAsFixed(0)}%";
 
   @override
   void onInit() {

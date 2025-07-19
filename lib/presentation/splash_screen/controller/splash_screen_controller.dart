@@ -25,7 +25,6 @@ class SplashScreenController extends GetxController {
         Get.offNamed(Routes.firstlandingScreen);
       }
     } catch (e) {
-      // Handle error (maybe retry or go to error screen)
       Get.offNamed(Routes.firstlandingScreen);
     } finally {
       isLoading(false);

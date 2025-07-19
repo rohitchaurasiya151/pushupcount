@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tzData;
 import 'package:flutter/material.dart';
@@ -33,6 +34,8 @@ class NotificationService {
     // Initialize timezones
     tzData.initializeTimeZones();
     debugPrint("-- -- -- -- --> Current timezone: ${tz.local.name}");
+    final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
+    tz.setLocalLocation(tz.getLocation(currentTimeZone));
 
     try {
       tz.setLocalLocation(
@@ -106,6 +109,60 @@ class NotificationService {
     } on PlatformException catch (e) {
       debugPrint("Failed to get timezone: '${e.message}'.");
       return 'UTC';
+    }
+  }
+
+  Future<void> setFutureNotification({
+    int id = 1,
+    required String title,
+    required String body,
+    required int hour,
+    required int minute,
+    String? payload,
+  }) async {
+    if (!_isInitialized) await initialize();
+
+    final now = tz.TZDateTime.now(tz.local);
+    var scheduledDate = tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day,
+      hour,
+      minute,
+    );
+
+    // If the time has already passed today, schedule for tomorrow
+    if (scheduledDate.isBefore(now)) {
+      scheduledDate = scheduledDate.add(const Duration(days: 1));
+    }
+
+    debugPrint("Scheduling notification for ${scheduledDate.toLocal()}");
+
+    // Notification details
+    const AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
+      'workout_reminder_channel',
+      'Workout Reminders',
+      importance: Importance.max,
+      priority: Priority.high,
+      playSound: true,
+    );
+
+    try {
+      await _notificationsPlugin.zonedSchedule(
+        id,
+        title,
+        body,
+        scheduledDate,
+        const NotificationDetails(android: androidDetails),
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        payload: payload,
+      );
+      debugPrint("✅ Notification scheduled successfully");
+    } catch (e) {
+      debugPrint("❌ Error scheduling notification: $e");
+      rethrow;
     }
   }
 
@@ -382,3 +439,181 @@ class NotificationService {
     }
   }
 }
+// import 'package:flutter/material.dart';
+// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+// import 'package:timezone/timezone.dart' as tz;
+// import 'package:timezone/data/latest.dart' as tz;
+
+// class NotificationService {
+//   final FlutterLocalNotificationsPlugin _notificationsPlugin =
+//       FlutterLocalNotificationsPlugin();
+
+//   NotificationService() {
+//     _initialize();
+//   }
+
+//   Future<void> _initialize() async {
+//     tz.initializeTimeZones();
+
+//     const AndroidInitializationSettings initializationSettingsAndroid =
+//         AndroidInitializationSettings('@mipmap/ic_launcher');
+
+//     final InitializationSettings initializationSettings =
+//         InitializationSettings(
+//       android: initializationSettingsAndroid,
+//     );
+
+//     await _notificationsPlugin.initialize(initializationSettings);
+//   }
+
+//   Future<void> scheduleDailyNotification({
+//     required int id,
+//     required String title,
+//     required String body,
+//     required TimeOfDay time,
+//     required List<int> days,
+//   }) async {
+//     final now = tz.TZDateTime.now(tz.local);
+
+//     for (final day in days) {
+//       final scheduledDate = _nextInstanceOfDayTime(day, time);
+
+//       await _notificationsPlugin.zonedSchedule(
+//         id + day, // Unique ID for each day
+//         title,
+//         body,
+//         scheduledDate,
+//         const NotificationDetails(
+//           android: AndroidNotificationDetails(
+//             'daily_notification_channel',
+//             'Daily Notifications',
+//             channelDescription: 'Daily reminder notifications',
+//             importance: Importance.high,
+//             priority: Priority.high,
+//           ),
+//         ),
+
+//         matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime, androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+//       );
+//     }
+//   }
+
+//   tz.TZDateTime _nextInstanceOfDayTime(int day, TimeOfDay time) {
+//     final now = tz.TZDateTime.now(tz.local);
+//     var scheduledDate = tz.TZDateTime(
+//       tz.local,
+//       now.year,
+//       now.month,
+//       now.day,
+//       time.hour,
+//       time.minute,
+//     );
+
+//     // Find the next occurrence of this day
+//     int daysToAdd = (day - now.weekday) % 7;
+//     if (daysToAdd <= 0) {
+//       daysToAdd += 7;
+//     }
+
+//     return scheduledDate.add(Duration(days: daysToAdd));
+//   }
+
+//   Future<void> cancelAllNotifications() async {
+//     await _notificationsPlugin.cancelAll();
+//   }
+// }
+
+// import 'package:flutter/material.dart';
+// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+// import 'package:timezone/timezone.dart' as tz;
+// import 'package:timezone/data/latest.dart' as tz;
+
+// class NotificationService {
+//   static final NotificationService _instance = NotificationService._internal();
+//   factory NotificationService() => _instance;
+//   NotificationService._internal();
+
+//   final FlutterLocalNotificationsPlugin _notificationsPlugin =
+//       FlutterLocalNotificationsPlugin();
+
+//   Future<void> initialize() async {
+//     tz.initializeTimeZones();
+
+//     const AndroidInitializationSettings initializationSettingsAndroid =
+//         AndroidInitializationSettings('@mipmap/ic_launcher');
+
+//     final InitializationSettings initializationSettings =
+//         InitializationSettings(
+//       android: initializationSettingsAndroid,
+//     );
+
+//     await _notificationsPlugin.initialize(initializationSettings);
+//   }
+
+//   Future<void> scheduleWeeklyNotifications({
+//     required Map<String, TimeOfDay> dayTimes,
+//     required bool enabled,
+//   }) async {
+//     await cancelAllNotifications();
+//     if (!enabled) return;
+
+//     final dayToWeekday = {
+//       'Monday': DateTime.monday,
+//       'Tuesday': DateTime.tuesday,
+//       'Wednesday': DateTime.wednesday,
+//       'Thursday': DateTime.thursday,
+//       'Friday': DateTime.friday,
+//       'Saturday': DateTime.saturday,
+//       'Sunday': DateTime.sunday,
+//     };
+
+//     for (final entry in dayTimes.entries) {
+//       final day = entry.key;
+//       final time = entry.value;
+//       final weekday = dayToWeekday[day];
+//       if (weekday == null) continue;
+
+//       final scheduledDate = _nextInstanceOfDayTime(weekday, time);
+
+//       await _notificationsPlugin.zonedSchedule(
+//         day.hashCode, // Unique ID per day
+//         'Workout Reminder',
+//         'Time for your workout!',
+//         scheduledDate,
+//         const NotificationDetails(
+//           android: AndroidNotificationDetails(
+//             'workout_reminder_channel',
+//             'Workout Reminders',
+//             channelDescription: 'Notifications for workout reminders',
+//             importance: Importance.high,
+//             priority: Priority.high,
+//           ),
+//         ),
+//         matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
+//         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+//       );
+//     }
+//   }
+
+//   tz.TZDateTime _nextInstanceOfDayTime(int weekday, TimeOfDay time) {
+//     final now = tz.TZDateTime.now(tz.local);
+//     var scheduledDate = tz.TZDateTime(
+//       tz.local,
+//       now.year,
+//       now.month,
+//       now.day,
+//       time.hour,
+//       time.minute,
+//     );
+
+//     int daysToAdd = (weekday - now.weekday) % 7;
+//     if (daysToAdd < 0) daysToAdd += 7;
+//     if (daysToAdd == 0 && scheduledDate.isBefore(now)) daysToAdd = 7;
+
+//     return scheduledDate.add(Duration(days: daysToAdd));
+//   }
+
+//   Future<void> cancelAllNotifications() async {
+//     await _notificationsPlugin.cancelAll();
+//   }
+// }

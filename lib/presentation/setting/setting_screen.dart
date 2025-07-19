@@ -2,8 +2,11 @@
 
 import 'package:flutter/material.dart';
 import 'package:parag_s_application/core/app_export.dart';
+import 'package:parag_s_application/core/utils/app_snackbar.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
+import 'package:parag_s_application/presentation/landing_screens/current_pushup_screen.dart';
+import 'package:parag_s_application/presentation/landing_screens/goal_screen.dart';
 import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
 import 'package:parag_s_application/presentation/setting/widget/settings_list_tile.dart';
 import 'package:parag_s_application/routes/pages.dart';
@@ -31,15 +34,41 @@ class _SettingsScreenState extends State<SettingsScreen> {
       semiSubTitle: AppStrings.this_will_permanently_erase,
       buttonOneText: AppStrings.yes_reset_everything,
       buttonTwoText: AppStrings.cancel,
-      customButtonOne: CustomMainButton(
-        onTap: () {
-          Get.back();
-        },
-        text: AppStrings.yes_reset_everything,
-        textColor: appTheme.white,
-        forceTap: true,
+      onPrimaryButtontap: () async {
+        Get.back();
+        await _showResetProgressAndNavigate(context);
+      },
+      // customButtonOne: CustomMainButton(
+      //   onTap: () async {
+      //     // Get.back();
+      //     await _showResetProgressAndNavigate(context);
+      //   },
+      //   text: AppStrings.yes_reset_everything,
+      //   textColor: appTheme.white,
+      //   forceTap: true,
+      // ),
+    );
+  }
+
+  Future<void> _showResetProgressAndNavigate(BuildContext context) async {
+    // Show loading indicator
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => Center(
+        child: CircularProgressIndicator(
+          color: appTheme.blue600,
+        ),
       ),
     );
+
+    try {
+      await controller.clearAllData();
+      Get.offAllNamed(Routes.firstlandingScreen);
+    } catch (e) {
+      Get.back(); // Close loading indicator
+      AppSnackbar().showError("Failed to reset progress: ${e.toString()}");
+    }
   }
 
   void showContactSupportDailog(BuildContext context) {
@@ -84,20 +113,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SizedBox(height: 9.h),
             Obx(
               () => settingSectionItems(
-                // onTap: () {
-                //   landingScreencontroller.isFromSettings.value = true;
-                //   Get.toNamed(Routes.currentPushUpScreen)?.then((_) {
-                //     landingScreencontroller.isFromSettings.value = false;
-                //   });
-                // },
                 onTap: () async {
                   landingScreencontroller.isFromSettings.value = true;
-                  final updated = await Get.toNamed(Routes.currentPushUpScreen);
+                  final updated = await Get.to(
+                    () => CurrentPushupScreen(),
+                    arguments: {
+                      'initialValue':
+                          landingScreencontroller.currentPushup.value
+                    },
+                  );
                   if (updated == true) {
                     landingScreencontroller.loadInitialValues();
                   }
                   landingScreencontroller.isFromSettings.value = false;
                 },
+                // onTap: () async {
+                //   landingScreencontroller.isFromSettings.value = true;
+                //   final updated = await Get.toNamed(Routes.currentPushUpScreen);
+                //   if (updated == true) {
+                //     landingScreencontroller.loadInitialValues();
+                //   }
+                //   landingScreencontroller.isFromSettings.value = false;
+                // },
                 title: AppStrings.current_pushup_max,
                 value:
                     "${landingScreencontroller.currentPushup.value} ${AppStrings.reps}",
@@ -109,20 +146,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SizedBox(height: 9.h),
             Obx(
               () => settingSectionItems(
-                // onTap: () {
-                //   landingScreencontroller.isFromSettings.value = true;
-                //   Get.toNamed(Routes.goalScreen)?.then((_) {
-                //     landingScreencontroller.isFromSettings.value = false;
-                //   });
-                // },
                 onTap: () async {
                   landingScreencontroller.isFromSettings.value = true;
-                  final updated = await Get.toNamed(Routes.goalScreen);
+                  final updated = await Get.to(
+                    () => GoalScreen(),
+                    arguments: {
+                      'initialValue': landingScreencontroller.goalPushup.value
+                    },
+                  );
                   if (updated == true) {
                     landingScreencontroller.loadInitialValues();
                   }
                   landingScreencontroller.isFromSettings.value = false;
                 },
+                // onTap: () async {
+                //   landingScreencontroller.isFromSettings.value = true;
+                //   final updated = await Get.toNamed(Routes.goalScreen);
+                //   if (updated == true) {
+                //     landingScreencontroller.loadInitialValues();
+                //   }
+                //   landingScreencontroller.isFromSettings.value = false;
+                // },
                 title: AppStrings.current_goal,
                 value:
                     "${landingScreencontroller.goalPushup.value} ${AppStrings.reps}",

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
+import 'package:parag_s_application/presentation/workout_screen/controller/workout_controller.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/widgets/custom_appBar.dart';
@@ -13,6 +14,7 @@ class ProgressScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(ProgressController());
     final landingScreenController = Get.put(LandingScreenController());
+    final WorkoutController workoutController = Get.put(WorkoutController());
 
     return Scaffold(
       backgroundColor: appTheme.colorF9FAFB,
@@ -80,10 +82,12 @@ class ProgressScreen extends StatelessWidget {
                       AppStrings.GOAL,
                       appTheme.blue600,
                     ),
-                    statisticCard(
-                      controller.weeksDone.value.toString(),
-                      AppStrings.weeksDone,
-                      appTheme.black,
+                    Obx(
+                      () => statisticCard(
+                        workoutController.completedWeeksStatus,
+                        AppStrings.weeksDone,
+                        appTheme.black,
+                      ),
                     ),
                   ],
                 ),

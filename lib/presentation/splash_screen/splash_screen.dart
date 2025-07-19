@@ -13,6 +13,7 @@ class SplashScreen extends GetView<SplashScreenController> {
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
               AppStrings.splashTitle,
@@ -22,13 +23,13 @@ class SplashScreen extends GetView<SplashScreenController> {
                 fontSize: 46.sp,
               ),
             ),
-            SizedBox(height: 30.h),
-            Obx(() => controller.isLoading.value
-                ? CircularProgressIndicator(
-                    color: appTheme.color2D4DCC,
-                    strokeWidth: 4.0,
-                  )
-                : const SizedBox.shrink()),
+            // SizedBox(height: 30.h),
+            // Obx(() => controller.isLoading.value
+            //     ? CircularProgressIndicator(
+            //         color: appTheme.color2D4DCC,
+            //         strokeWidth: 4.0,
+            //       )
+            //     : const SizedBox.shrink()),
           ],
         ),
       ),

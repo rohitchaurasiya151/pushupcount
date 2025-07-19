@@ -20,6 +20,7 @@ class AppStrings {
   static const String pushupValidationMessage = "Value Must Be Greater Than 0";
   static const String next = "Next";
   static const String back = "Back";
+  static const String save = "Save";
 
   // Bottom NavBar Lable
   static const String navWorkout = "Workout";

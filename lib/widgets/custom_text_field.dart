@@ -10,6 +10,7 @@ class CustomInputField extends StatelessWidget {
   final TextAlign textAlign;
   final Color textColor;
   final Color enterdTextColor;
+  final void Function(String)? onChange;
 
   const CustomInputField({
     super.key,
@@ -22,6 +23,7 @@ class CustomInputField extends StatelessWidget {
     this.textAlign = TextAlign.center,
     required this.textColor,
     this.enterdTextColor = const Color(0xff051859),
+    this.onChange,
   });
 
   @override
@@ -43,6 +45,7 @@ class CustomInputField extends StatelessWidget {
         ),
         border: InputBorder.none,
       ),
+      onChanged: onChange,
       validator: validator,
     );
   }

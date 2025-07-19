@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:parag_s_application/core/app_export.dart';
+import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
 import 'package:parag_s_application/presentation/workout_screen/controller/workout_controller.dart';
 
 class CustomWorkoutSetCard extends StatelessWidget {
@@ -26,6 +27,8 @@ class CustomWorkoutSetCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<WorkoutController>();
+    final landingScreenController = Get.put(LandingScreenController());
+
     // final isCompleted = controller.isCompleted(setNumber - 1);
     return Obx(
       () {
@@ -62,7 +65,7 @@ class CustomWorkoutSetCard extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '$reps Reps',
+                            '${landingScreenController.currentPushup.value.toString()} Reps',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
