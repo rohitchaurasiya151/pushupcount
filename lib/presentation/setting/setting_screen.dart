@@ -36,6 +36,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       buttonTwoText: AppStrings.cancel,
       onPrimaryButtontap: () async {
         Get.back();
+        // await Get.find<WorkoutController>().resetSelectedDaysToDefault();
+
         await _showResetProgressAndNavigate(context);
       },
       // customButtonOne: CustomMainButton(

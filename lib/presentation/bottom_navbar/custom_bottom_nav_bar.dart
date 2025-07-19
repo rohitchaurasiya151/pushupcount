@@ -13,31 +13,34 @@ class CustomBottomNavBar extends StatelessWidget {
     final controller = Get.find<BottomNavController>();
 
     return Obx(() {
-      return SizedBox(
-        height: 65.h,
-        child: BottomNavigationBar(
-          currentIndex: controller.selectedIndex.value,
-          onTap: controller.changeTab,
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          selectedItemColor: const Color(0xff2563EB),
-          unselectedItemColor: Colors.grey,
-          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
-          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal),
-          items: items.map((item) {
-            return BottomNavigationBarItem(
-              icon: CustomImageView(
+      return BottomNavigationBar(
+        currentIndex: controller.selectedIndex.value,
+        onTap: controller.changeTab,
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.white,
+        selectedItemColor: const Color(0xff2563EB),
+        unselectedItemColor: Colors.grey,
+        selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
+        unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal),
+        items: items.map((item) {
+          return BottomNavigationBarItem(
+            icon: Padding(
+              padding: EdgeInsets.only(top: 8.h),
+              child: CustomImageView(
                 imagePath: item.unselectedIconPath,
                 height: 24.h,
               ),
-              activeIcon: CustomImageView(
+            ),
+            activeIcon: Padding(
+              padding: EdgeInsets.only(top: 8.h),
+              child: CustomImageView(
                 imagePath: item.selectedIconPath,
                 height: 24.h,
               ),
-              label: item.label,
-            );
-          }).toList(),
-        ),
+            ),
+            label: item.label,
+          );
+        }).toList(),
       );
     });
   }

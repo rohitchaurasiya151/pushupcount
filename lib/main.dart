@@ -52,6 +52,18 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   final NotificationController notificationController =
       Get.put(NotificationController());
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(
+      LifecycleEventHandler(
+        resumeCallBack: () async {
+          // Reschedule notifications when app resumes in case timezone changed
+          if (notificationController.notificationEnabled) {}
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

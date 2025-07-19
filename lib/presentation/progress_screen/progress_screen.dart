@@ -84,7 +84,7 @@ class ProgressScreen extends StatelessWidget {
                     ),
                     Obx(
                       () => statisticCard(
-                        workoutController.completedWeeksStatus,
+                        "${workoutController.currentWeek.value - 1}",
                         AppStrings.weeksDone,
                         appTheme.black,
                       ),

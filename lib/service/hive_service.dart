@@ -5,6 +5,15 @@ class HiveService {
   static final HiveService instance = HiveService._internal();
   HiveService._internal();
 
+  // Helper method to open a Hive box asynchronously
+  Future<Box> _openBox(String boxName) async {
+    if (Hive.isBoxOpen(boxName)) {
+      return Hive.box(boxName);
+    } else {
+      return await Hive.openBox(boxName);
+    }
+  }
+
   static const String _boxName = 'pushupBox';
   static const String _currentPushupKey = 'currentPushup';
   static const String _goalPushupKey = 'goalPushup';
@@ -141,35 +150,57 @@ class HiveService {
     await saveCurrentWorkoutInWeek(1);
   }
 
+  // In HiveService class
   Future<void> clearAllDataAndResetStorage() async {
     try {
-      // Clear all data from the box
       await _box.clear();
 
-      // Reset all default values
-      await saveCurrentPushup(0);
-      await saveGoalPushup(0);
-      await setOnboardingCompleted(false);
-      await saveSelectedDays(['Mon', 'Wed', 'Fri']);
-      await saveReminderTimes({
-        'Monday': '8:00 AM',
-        'Wednesday': '8:00 AM',
-        'Friday': '8:00 AM',
-      });
-      await saveReminderTimesForNotification({
-        'Monday': TimeOfDay(hour: 8, minute: 0),
-        'Wednesday': TimeOfDay(hour: 8, minute: 0),
-        'Friday': TimeOfDay(hour: 8, minute: 0),
-      });
-      await setNotificationEnabled(false);
-      await saveCompletedWorkoutSets([false, false, false]);
-      await saveCurrentWeek(1);
-      await saveCurrentWorkoutInWeek(1);
-
-      debugPrint('All Hive data cleared and reset to defaults');
+      // Set all default values with FULL day names
+      await Future.wait([
+        saveCurrentPushup(0),
+        saveGoalPushup(0),
+        setOnboardingCompleted(false),
+        saveSelectedDays(['Monday', 'Wednesday', 'Friday']), // Full names
+        saveReminderTimes({
+          'Monday': '8:00 AM',
+          'Wednesday': '8:00 AM',
+          'Friday': '8:00 AM',
+        }),
+        saveReminderTimesForNotification({
+          'Monday': const TimeOfDay(hour: 8, minute: 0),
+          'Wednesday': const TimeOfDay(hour: 8, minute: 0),
+          'Friday': const TimeOfDay(hour: 8, minute: 0),
+        }),
+        setNotificationEnabled(false),
+        saveCompletedWorkoutSets([false, false, false]),
+        saveCurrentWeek(1),
+        saveCurrentWorkoutInWeek(1),
+      ]);
     } catch (e) {
-      debugPrint('Error clearing Hive data: $e');
-      throw Exception('Failed to clear Hive storage: $e');
+      debugPrint('Error resetting Hive storage: $e');
+      throw Exception('Failed to reset Hive storage: $e');
     }
+  }
+
+  // Add these methods to your HiveService class
+
+  Future<void> saveLastCompletedDay(String day) async {
+    final box = await _openBox(_boxName);
+    await box.put('last_completed_day', day);
+  }
+
+  Future<String?> getLastCompletedDay() async {
+    final box = await _openBox(_boxName);
+    return box.get('last_completed_day');
+  }
+
+  Future<void> saveCompletedWorkoutDays(List<bool> completedDays) async {
+    final box = await _openBox('workout_data');
+    await box.put('completed_days', completedDays);
+  }
+
+  Future<List<bool>> getCompletedWorkoutDays() async {
+    final box = await _openBox('workout_data');
+    return box.get('completed_days', defaultValue: <bool>[]);
   }
 }

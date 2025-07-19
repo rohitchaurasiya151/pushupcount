@@ -42,8 +42,8 @@ class AppStrings {
 
   // Workout Dialog Strings
   static String setCompleteTitle(int setNumber) => "Set $setNumber Complete!";
-  static const String setCompleteSubtitle =
-      "Great job on finishing 11 reps of push-ups! 💪";
+  static String setCompleteSubtitle(int reps) =>
+      "Great job on finishing $reps reps of push-ups! 💪";
   static const String setCompleteSemiSubtitle =
       "You've unlocked the first step toward building strength and discipline.";
   static String startNextSet(int nextSet) => "Start Set  ${nextSet + 1}";
