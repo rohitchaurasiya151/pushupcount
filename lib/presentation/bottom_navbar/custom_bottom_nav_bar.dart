@@ -17,9 +17,9 @@ class CustomBottomNavBar extends StatelessWidget {
         currentIndex: controller.selectedIndex.value,
         onTap: controller.changeTab,
         type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xff2563EB),
-        unselectedItemColor: Colors.grey,
+        backgroundColor: appTheme.white,
+        selectedItemColor: appTheme.blue600,
+        unselectedItemColor: appTheme.gray500,
         selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
         unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.normal),
         items: items.map((item) {

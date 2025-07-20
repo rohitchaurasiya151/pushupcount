@@ -5,7 +5,6 @@ class HiveService {
   static final HiveService instance = HiveService._internal();
   HiveService._internal();
 
-  // Helper method to open a Hive box asynchronously
   Future<Box> _openBox(String boxName) async {
     if (Hive.isBoxOpen(boxName)) {
       return Hive.box(boxName);
@@ -71,16 +70,20 @@ class HiveService {
         _box.get(_selectedDaysKey, defaultValue: ['Mon', 'Wed', 'Fri']));
   }
 
-  Future<void> saveReminderTimes(Map<String, String> times) async {
-    await _box.put(_reminderTimesKey, times);
+  Future<void> saveReminderTimes(Map<String, TimeOfDay> times) async {
+    final serialized = times.map((key, value) =>
+        MapEntry(key, {'hour': value.hour, 'minute': value.minute}));
+    await _box.put(_reminderTimesKey, serialized);
   }
 
-  Map<String, String> getReminderTimes() {
-    return Map<String, String>.from(_box.get(_reminderTimesKey, defaultValue: {
-      'Monday': '8:00 AM',
-      'Wednesday': '8:00 AM',
-      'Friday': '8:00 AM',
-    }));
+  Future<Map<String, TimeOfDay>> getReminderTimes() async {
+    final data = _box.get(_reminderTimesKey, defaultValue: {});
+
+    if (data is Map) {
+      return data.map((key, value) => MapEntry(
+          key, TimeOfDay(hour: value['hour'], minute: value['minute'])));
+    }
+    return {};
   }
 
   Future<void> resetOnboarding() async {
@@ -150,22 +153,15 @@ class HiveService {
     await saveCurrentWorkoutInWeek(1);
   }
 
-  // In HiveService class
   Future<void> clearAllDataAndResetStorage() async {
     try {
       await _box.clear();
 
-      // Set all default values with FULL day names
       await Future.wait([
         saveCurrentPushup(0),
         saveGoalPushup(0),
         setOnboardingCompleted(false),
-        saveSelectedDays(['Monday', 'Wednesday', 'Friday']), // Full names
-        saveReminderTimes({
-          'Monday': '8:00 AM',
-          'Wednesday': '8:00 AM',
-          'Friday': '8:00 AM',
-        }),
+        saveSelectedDays(['Monday', 'Wednesday', 'Friday']),
         saveReminderTimesForNotification({
           'Monday': const TimeOfDay(hour: 8, minute: 0),
           'Wednesday': const TimeOfDay(hour: 8, minute: 0),
@@ -181,8 +177,6 @@ class HiveService {
       throw Exception('Failed to reset Hive storage: $e');
     }
   }
-
-  // Add these methods to your HiveService class
 
   Future<void> saveLastCompletedDay(String day) async {
     final box = await _openBox(_boxName);
@@ -202,5 +196,43 @@ class HiveService {
   Future<List<bool>> getCompletedWorkoutDays() async {
     final box = await _openBox('workout_data');
     return box.get('completed_days', defaultValue: <bool>[]);
+  }
+  // Add to your existing HiveService class
+
+  Future<void> saveNotificationSettings(Map<String, dynamic> settings) async {
+    final box = await _openBox('notification_settings');
+    await box.put('settings', settings);
+  }
+
+  Future<Map<String, dynamic>> getNotificationSettings() async {
+    final box = await _openBox('notification_settings');
+    return Map<String, dynamic>.from(box.get('settings', defaultValue: {}));
+  }
+
+  Future<void> clearAndResetAllData() async {
+    try {
+      await _box.clear();
+
+      await _box.putAll({
+        _currentPushupKey: 0,
+        _goalPushupKey: 0,
+        _currentWeekKey: 1,
+        _currentWorkoutInWeekKey: 1,
+        _onboardingCompletedKey: false,
+        _notificationEnabledKey: false,
+        _selectedDaysKey: ['Monday', 'Wednesday', 'Friday'],
+        _reminderTimesKey: {
+          'Monday': {'hour': 8, 'minute': 0},
+          'Wednesday': {'hour': 8, 'minute': 0},
+          'Friday': {'hour': 8, 'minute': 0},
+        },
+        _completedWorkoutSetsKey: [false, false, false],
+      });
+
+      debugPrint('All Hive data cleared and reset to defaults');
+    } catch (e) {
+      debugPrint('Error resetting Hive data: $e');
+      throw Exception('Failed to reset Hive data: $e');
+    }
   }
 }

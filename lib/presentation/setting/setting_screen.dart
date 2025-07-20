@@ -36,24 +36,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
       buttonTwoText: AppStrings.cancel,
       onPrimaryButtontap: () async {
         Get.back();
-        // await Get.find<WorkoutController>().resetSelectedDaysToDefault();
 
         await _showResetProgressAndNavigate(context);
       },
-      // customButtonOne: CustomMainButton(
-      //   onTap: () async {
-      //     // Get.back();
-      //     await _showResetProgressAndNavigate(context);
-      //   },
-      //   text: AppStrings.yes_reset_everything,
-      //   textColor: appTheme.white,
-      //   forceTap: true,
-      // ),
     );
   }
 
   Future<void> _showResetProgressAndNavigate(BuildContext context) async {
-    // Show loading indicator
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -68,7 +57,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await controller.clearAllData();
       Get.offAllNamed(Routes.firstlandingScreen);
     } catch (e) {
-      Get.back(); // Close loading indicator
+      Get.back();
       AppSnackbar().showError("Failed to reset progress: ${e.toString()}");
     }
   }
@@ -100,6 +89,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       Get.find<LandingScreenController>();
 
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: appTheme.colorF9FAFB,
@@ -129,14 +123,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   }
                   landingScreencontroller.isFromSettings.value = false;
                 },
-                // onTap: () async {
-                //   landingScreencontroller.isFromSettings.value = true;
-                //   final updated = await Get.toNamed(Routes.currentPushUpScreen);
-                //   if (updated == true) {
-                //     landingScreencontroller.loadInitialValues();
-                //   }
-                //   landingScreencontroller.isFromSettings.value = false;
-                // },
                 title: AppStrings.current_pushup_max,
                 value:
                     "${landingScreencontroller.currentPushup.value} ${AppStrings.reps}",
@@ -161,14 +147,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   }
                   landingScreencontroller.isFromSettings.value = false;
                 },
-                // onTap: () async {
-                //   landingScreencontroller.isFromSettings.value = true;
-                //   final updated = await Get.toNamed(Routes.goalScreen);
-                //   if (updated == true) {
-                //     landingScreencontroller.loadInitialValues();
-                //   }
-                //   landingScreencontroller.isFromSettings.value = false;
-                // },
                 title: AppStrings.current_goal,
                 value:
                     "${landingScreencontroller.goalPushup.value} ${AppStrings.reps}",

@@ -9,7 +9,6 @@ import 'package:parag_s_application/presentation/setting/controller/setting_cont
 import 'package:parag_s_application/presentation/splash_screen/controller/splash_screen_controller.dart';
 import 'package:parag_s_application/routes/pages.dart';
 import 'package:parag_s_application/service/hive_service.dart';
-import 'package:parag_s_application/service/notification_service.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'core/app_export.dart';
@@ -19,22 +18,17 @@ void main() async {
   await Hive.initFlutter();
   await HiveService.instance.init();
 
-  final notificationService = NotificationService();
-  // await notificationService.initialize();
-
   final initialRoute = await AppHelperFunctions().getInitialRoute();
   tz.initializeTimeZones();
 
-  // await AppHelperFunctions().requestNotificationPermission();
   await requestNotificationPermission();
-  // await AppHelperFunctions().getNotificationPermissionStatus();
+
   await PrefUtils().init();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   Get.put(LandingScreenController());
   Get.put(SplashScreenController());
   Get.put(SettingsController());
-  Get.put(notificationService);
   Get.put(NotificationController());
 
   runApp(MyApp(initialRoute: initialRoute));
@@ -50,21 +44,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  final NotificationController notificationController =
-      Get.put(NotificationController());
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(
-      LifecycleEventHandler(
-        resumeCallBack: () async {
-          // Reschedule notifications when app resumes in case timezone changed
-          if (notificationController.notificationEnabled) {}
-        },
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -126,6 +105,24 @@ class LifecycleEventHandler extends WidgetsBindingObserver {
     }
   }
 }
+
+// IOS Notifiaction Permission
+// Future<void> main() async {
+//   WidgetsFlutterBinding.ensureInitialized();
+
+//   final notifService = NotificationServicesss();
+//   await notifService.init();
+
+//   // iOS only: ask user for permission (alerts, badge, sound).
+//   await notifService.requestIOSPermissions();
+
+//   // Optionally: auto-reschedule selected days after permission grant.
+//   // await notifService.configureIOS(); // does request + refresh (if enabled)
+
+//   runApp(MyApp());
+// }
+
+// Device Preview
 // import 'package:device_preview/device_preview.dart';
 // import 'package:flutter/material.dart';
 // import 'package:flutter/services.dart';

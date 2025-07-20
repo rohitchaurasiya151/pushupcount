@@ -1,3 +1,5 @@
+import 'package:parag_s_application/core/utils/app_snackbar.dart';
+
 import '../models/workout_tracker_model.dart';
 import '../models/set_item_model.dart';
 import '../../../core/app_export.dart';
@@ -38,14 +40,7 @@ class WorkoutTrackerController extends GetxController {
   }
 
   void markWorkoutComplete() {
-    Get.snackbar(
-      'Success',
-      'Workout marked as complete! Great job!',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: appTheme.colorFF10B9,
-      colorText: appTheme.whiteCustom,
-      duration: Duration(seconds: 2),
-    );
+    AppSnackbar().showSuccess("Workout marked as complete! Great job!");
   }
 
   void navigateToWorkout() {

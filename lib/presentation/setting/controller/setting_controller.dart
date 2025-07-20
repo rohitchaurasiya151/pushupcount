@@ -160,7 +160,9 @@ class SettingsController extends GetxController {
     try {
       isLoading.value = true;
       await _hiveService.clearAllDataAndResetStorage();
-      // Reset to default days after clear
+      await _hiveService.clearAndResetAllData();
+      await _hiveService.clearAllData();
+
       setDefaultDays();
       Get.offAllNamed(Routes.firstlandingScreen);
     } catch (e) {
