@@ -24,6 +24,7 @@ class HiveService {
   static const String _completedWorkoutSetsKey = 'completedWorkoutSets';
   static const String _currentWeekKey = 'currentWeek';
   static const String _currentWorkoutInWeekKey = 'currentWorkoutInWeek';
+  static const String _completedWorkoutsKeyPrefix = 'completed_workouts_week_';
 
   late Box _box;
   Box get box => _box;
@@ -207,6 +208,11 @@ class HiveService {
   Future<Map<String, dynamic>> getNotificationSettings() async {
     final box = await _openBox('notification_settings');
     return Map<String, dynamic>.from(box.get('settings', defaultValue: {}));
+  }
+
+  List<String> getCompletedWorkoutsForWeek(int week) {
+    return List<String>.from(_box
+        .get('$_completedWorkoutsKeyPrefix$week', defaultValue: <String>[]));
   }
 
   Future<void> clearAndResetAllData() async {

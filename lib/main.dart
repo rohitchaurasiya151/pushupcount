@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -7,9 +6,9 @@ import 'package:parag_s_application/presentation/landing_screens/controller/land
 import 'package:parag_s_application/presentation/notification/controller/notification_controller.dart';
 import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
 import 'package:parag_s_application/presentation/splash_screen/controller/splash_screen_controller.dart';
+import 'package:parag_s_application/presentation/subscription/controller/subscription_controller.dart';
 import 'package:parag_s_application/routes/pages.dart';
 import 'package:parag_s_application/service/hive_service.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'core/app_export.dart';
 
@@ -21,8 +20,6 @@ void main() async {
   final initialRoute = await AppHelperFunctions().getInitialRoute();
   tz.initializeTimeZones();
 
-  await requestNotificationPermission();
-
   await PrefUtils().init();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
@@ -30,6 +27,7 @@ void main() async {
   Get.put(SplashScreenController());
   Get.put(SettingsController());
   Get.put(NotificationController());
+  Get.put(SubscriptionController());
 
   runApp(MyApp(initialRoute: initialRoute));
 }
@@ -66,43 +64,6 @@ class _MyAppState extends State<MyApp> {
         );
       },
     );
-  }
-}
-
-Future<bool> requestNotificationPermission() async {
-  try {
-    final status = await Permission.notification.request();
-
-    if (status.isGranted) {
-      return true;
-    } else if (status.isPermanentlyDenied) {
-      await openAppSettings();
-    }
-    return false;
-  } catch (e) {
-    debugPrint('Notification permission error: $e');
-    return false;
-  }
-}
-
-class LifecycleEventHandler extends WidgetsBindingObserver {
-  final AsyncCallback? resumeCallBack;
-
-  LifecycleEventHandler({
-    this.resumeCallBack,
-  });
-
-  @override
-  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
-    switch (state) {
-      case AppLifecycleState.resumed:
-        if (resumeCallBack != null) {
-          await resumeCallBack!();
-        }
-        break;
-      default:
-        break;
-    }
   }
 }
 

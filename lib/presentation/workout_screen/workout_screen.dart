@@ -34,7 +34,7 @@ class WorkoutScreen extends StatelessWidget {
           children: [
             SizedBox(height: 10.h),
             Obx(() => Text(
-                  "Workout ${controller.selectedSetIndex.value + 1} of Week ${controller.currentWeek.value}",
+                  "${AppStrings.workout} ${controller.selectedSetIndex.value + 1} ${AppStrings.ofWeek} ${controller.currentWeek.value}",
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
@@ -57,14 +57,14 @@ class WorkoutScreen extends StatelessWidget {
                         onTap: () {
                           if (!controller.isTodayWorkoutDay) {
                             AppSnackbar().showError(
-                              "Today is not your workout day. Next workout is ${controller.nextWorkoutDay}",
+                              "${AppStrings.todayIsNotWorkoutDay} ${controller.nextWorkoutDay}",
                             );
                             return;
                           }
 
                           if (controller.isTodayWorkoutCompleted.value) {
                             AppSnackbar().showError(
-                              "Today's workout is already completed. Next workout is ${controller.nextWorkoutDay}",
+                              "${AppStrings.todaysWorkoutComplete} ${controller.nextWorkoutDay}",
                             );
                             return;
                           }
@@ -89,17 +89,16 @@ class WorkoutScreen extends StatelessWidget {
                                             .currentPushup.value)),
                                     semiSubTitle:
                                         AppStrings.setCompleteSemiSubtitle,
-                                    buttonOneText:
-                                        (index + 1) < controller.totalSets
-                                            ? 'Start Set ${(index + 1) + 1}'
-                                            : 'Finish Day',
+                                    buttonOneText: (index + 1) <
+                                            controller.totalSets
+                                        ? '${AppStrings.startSet} ${(index + 1) + 1}'
+                                        : '${AppStrings.finishWorkout}',
                                     buttonTwoText: AppStrings.cancel,
                                     onPrimaryButtontap: () {
                                       if ((index + 1) < controller.totalSets) {
                                         controller.selectSet((index + 1));
                                       } else {
                                         Get.back();
-                                        // controller.finishDay();
                                       }
                                       Get.back();
                                     },
@@ -127,23 +126,25 @@ class WorkoutScreen extends StatelessWidget {
                           !controller.isTodayWorkoutCompleted.value
                       ? appTheme.colorFF2563
                       : appTheme.colorFF2563.withOpacity(0.3),
-                  onTap: () {
+                  onTap: () async {
                     if (!controller.isTodayWorkoutDay) {
                       AppSnackbar().showError(
-                        "Today is not your workout day. Next workout is ${controller.nextWorkoutDay}",
+                        "${AppStrings.todayIsNotWorkoutDay} ${controller.nextWorkoutDay}day",
                       );
                       return;
                     }
 
                     if (controller.isTodayWorkoutCompleted.value) {
                       AppSnackbar().showError(
-                        "Today's workout is already completed. Next workout is ${controller.nextWorkoutDay}",
+                        "${AppStrings.todaysWorkoutComplete} ${controller.nextWorkoutDay}day",
                       );
                       return;
                     }
 
                     if (controller.isWorkoutComplete) {
-                      controller.finishDay();
+                      await controller.finishDay();
+                    } else {
+                      AppSnackbar().showError("${AppStrings.completeAllSet}");
                     }
                   },
                   isEnabled: controller.isWorkoutComplete &&

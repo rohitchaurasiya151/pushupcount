@@ -19,82 +19,94 @@ class ProgressScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: appTheme.colorF9FAFB,
       appBar: CustomAppBar(title: AppStrings.yourProgress),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-        child: Obx(() {
-          final percent = controller.progressPercent;
-          final percentLabel = controller.progressLabel;
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Obx(() {
+                final percent = controller.progressPercent;
+                final percentLabel = controller.progressLabel;
 
-          return Column(
-            children: [
-              CircularPercentIndicator(
-                radius: 120.0.w,
-                lineWidth: 25.0.w,
-                percent: percent,
-                center: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Text(
-                      percentLabel,
-                      style: TextStyle(
-                        fontSize: 46,
-                        fontWeight: FontWeight.w500,
-                        color: appTheme.color2D4DCC,
+                    CircularPercentIndicator(
+                      radius: 120.0.w,
+                      lineWidth: 25.0.w,
+                      percent: percent,
+                      center: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            percentLabel,
+                            style: TextStyle(
+                              fontSize: 46,
+                              fontWeight: FontWeight.w500,
+                              color: appTheme.color2D4DCC,
+                            ),
+                          ),
+                          Text(
+                            AppStrings.toGoal,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              color: appTheme.color7C7C7C,
+                            ),
+                          ),
+                        ],
                       ),
+                      circularStrokeCap: CircularStrokeCap.round,
+                      progressColor: appTheme.blue600,
+                      backgroundColor: appTheme.colorFFE5E7,
                     ),
-                    Text(
-                      AppStrings.toGoal,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                        color: appTheme.color7C7C7C,
-                      ),
+                    SizedBox(height: 32.h),
+                    GridView.count(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 16.h,
+                      crossAxisSpacing: 16.w,
+                      childAspectRatio: 1.45,
+                      padding: EdgeInsets.zero,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      children: [
+                        statisticCard(
+                          int.parse(landingScreenController.currentPushup.value
+                                  .toString())
+                              .toString(),
+                          AppStrings.startingMax,
+                          appTheme.black,
+                        ),
+                        statisticCard(
+                          int.parse(
+                            landingScreenController.currentPushup.value
+                                .toString(),
+                          ).toString(),
+                          AppStrings.currentMax,
+                          appTheme.black,
+                        ),
+                        statisticCard(
+                          int.parse(
+                            controller.goalMax.value.toString(),
+                          ).toString(),
+                          AppStrings.GOAL,
+                          appTheme.blue600,
+                        ),
+                        Obx(() => statisticCard(
+                              "${workoutController.currentWeek.value}",
+                              AppStrings.weeksDone,
+                              appTheme.black,
+                            )),
+                      ],
                     ),
                   ],
-                ),
-                circularStrokeCap: CircularStrokeCap.round,
-                progressColor: appTheme.blue600,
-                backgroundColor: appTheme.colorFFE5E7,
-              ),
-              SizedBox(height: 32.h),
-              Expanded(
-                child: GridView.count(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 16.h,
-                  crossAxisSpacing: 16.w,
-                  childAspectRatio: 1.45,
-                  padding: EdgeInsets.zero,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: [
-                    statisticCard(
-                      landingScreenController.currentPushup.value.toString(),
-                      AppStrings.startingMax,
-                      appTheme.black,
-                    ),
-                    statisticCard(
-                      landingScreenController.currentPushup.value.toString(),
-                      AppStrings.currentMax,
-                      appTheme.black,
-                    ),
-                    statisticCard(
-                      controller.goalMax.value.toString(),
-                      AppStrings.GOAL,
-                      appTheme.blue600,
-                    ),
-                    Obx(
-                      () => statisticCard(
-                        "${workoutController.currentWeek.value - 1}",
-                        AppStrings.weeksDone,
-                        appTheme.black,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+                );
+              }),
+            ),
           );
-        }),
+        },
       ),
     );
   }

@@ -39,6 +39,24 @@ class AppStrings {
   static const String workoutWeekProgress = "Workout 3 of Week 2";
   static const String markWorkoutComplete = "Mark Workout Complete";
   static const String restBetweenSets = "Rest 1-2 Mins Between Sets.";
+  static const String workout = "Workout";
+  static const String ofWeek = "of Week";
+  static const String week = "Week";
+  static const String startSet = "Start Set";
+  static const String invalidWorkoutDay = "Invalid workout day";
+  static const String completedStrtingWeek = "completed! Starting Week";
+  static const String failedToResetWorkoutSchedule =
+      "Failed to reset workout schedule";
+  static const String workourCompleteNextWorkoutOn =
+      "Workout completed! Your next workout is on";
+  static const String completeAllSet =
+      "Please complete all sets before finishing.";
+  static const String todayIsNotWorkoutDay =
+      "Today is not your workout day. Next workout is";
+  static const String todaysWorkoutComplete =
+      "Today's workout is already completed. Next workout is";
+  static const String previousSetMustBeComplete =
+      "The previous set must be completed before continuing.";
 
   // Workout Dialog Strings
   static String setCompleteTitle(int setNumber) => "Set $setNumber Complete!";
@@ -88,6 +106,7 @@ class AppStrings {
 
   // Workout Reminder Screen
   static const String workoutReminders = "Workout Reminders";
+
   static const String enableNotification = "Enable notification";
   static const String reminderSubText =
       "You'll be reminded on your selected training days & time.";

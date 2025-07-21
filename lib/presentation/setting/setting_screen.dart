@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:parag_s_application/core/app_export.dart';
+import 'package:parag_s_application/core/utils/app_helper_functions.dart';
 import 'package:parag_s_application/core/utils/app_snackbar.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
@@ -42,6 +43,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  var isNotificationEnabled = false.obs;
+
+  Future<void> handleNotificationToggle(bool value) async {
+    if (value) {
+      final granted =
+          await AppHelperFunctions().requestNotificationPermission();
+      if (granted) {
+        isNotificationEnabled.value = true;
+      } else {
+        isNotificationEnabled.value = false;
+      }
+    } else {
+      isNotificationEnabled.value = false;
+    }
+  }
+
   Future<void> _showResetProgressAndNavigate(BuildContext context) async {
     showDialog(
       context: context,
@@ -55,7 +72,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     try {
       await controller.clearAllData();
-      Get.offAllNamed(Routes.firstlandingScreen);
+      Get.offAllNamed(Routes.currentPushUpScreen);
     } catch (e) {
       Get.back();
       AppSnackbar().showError("Failed to reset progress: ${e.toString()}");
@@ -125,7 +142,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 },
                 title: AppStrings.current_pushup_max,
                 value:
-                    "${landingScreencontroller.currentPushup.value} ${AppStrings.reps}",
+                    "${int.parse(landingScreencontroller.currentPushup.value).toString()} ${AppStrings.reps}",
                 isButton: true,
               ),
             ),
@@ -149,7 +166,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 },
                 title: AppStrings.current_goal,
                 value:
-                    "${landingScreencontroller.goalPushup.value} ${AppStrings.reps}",
+                    "${int.parse(landingScreencontroller.goalPushup.value).toString()} ${AppStrings.reps}",
                 isButton: true,
               ),
             ),

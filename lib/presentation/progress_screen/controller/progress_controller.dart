@@ -16,7 +16,6 @@ class ProgressController extends GetxController {
     return (currentMax.value / g).clamp(0.0, 1.0);
   }
 
-  // String get progressLabel => "${(progressPercent * 100).round()}%";
   String get progressLabel => "${(progressPercent * 100).toStringAsFixed(0)}%";
 
   @override
@@ -32,6 +31,7 @@ class ProgressController extends GetxController {
     final hive = HiveService.instance;
     final start = hive.getCurrentPushup();
     final goal = hive.getGoalPushup();
+    weeksDone.value = hive.getCurrentWeek();
 
     print('ProgressController: _loadFromHive() start=$start goal=$goal');
 

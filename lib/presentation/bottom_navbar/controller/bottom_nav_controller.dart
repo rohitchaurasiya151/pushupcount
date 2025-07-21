@@ -6,6 +6,5 @@ class BottomNavController extends GetxController {
 
   void changeTab(int index) {
     selectedIndex.value = index;
-    // You can manage route navigation here if needed
   }
 }

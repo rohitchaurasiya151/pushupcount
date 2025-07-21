@@ -3,6 +3,7 @@ import 'dart:core';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:parag_s_application/core/utils/app_snackbar.dart';
+import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
 import 'package:parag_s_application/service/hive_service.dart';
 
@@ -14,42 +15,49 @@ class WorkoutController extends GetxController {
   RxInt currentWeek = 1.obs;
   final int totalSets = 3;
   final int reps = 11;
+
   final HiveService hiveService = HiveService.instance;
   final SettingsController settingsController = Get.find<SettingsController>();
+
   RxInt currentDayIndex = 0.obs;
   RxList<String> workoutDays = <String>[].obs;
   RxBool isTodayWorkoutCompleted = false.obs;
   RxString lastCompletedWorkoutDay = ''.obs;
-  RxList<bool> completedDays =
-      <bool>[].obs; // Track completed days in current week
+  RxList<bool> completedDays = <bool>[].obs;
 
   @override
   void onInit() {
     super.onInit();
-    getCurrentDay();
+
+    loadWorkoutDays();
     loadCompletedSets();
     currentWeek.value = hiveService.getCurrentWeek();
-    loadWorkoutDays();
-    loadLastCompletedDay();
+    debugPrint(
+        "[WorkoutController] onInit -> currentWeek=${currentWeek.value}");
+
     initializeCompletedDays();
+    loadLastCompletedDay();
+
+    _syncCurrentDayIndexWithToday();
+
+    checkWeekTransition();
   }
 
-  Future<void> checkWeekCompletion() async {
-    if (completedDays.every((day) => day)) {
-      // All days in week completed
-      currentWeek.value += 1;
-      await hiveService.saveCurrentWeek(currentWeek.value);
+  Future<void> checkWeekTransition() async {
+    final today = getCurrentDay();
+    final lastCompleted = await hiveService.getLastCompletedDay();
 
-      // Reset all tracking for new week
+    if (today == 'Monday' &&
+        (lastCompleted == null || !isSameWeek(lastCompleted, today))) {
       completedDays.value = List.filled(workoutDays.length, false);
       await saveCompletedDays();
-      currentDayIndex.value = 0;
-      completedSets.value = [false, false, false];
-      await saveCompletedSets();
-
-      AppSnackbar().showSuccess(
-          "Week ${currentWeek.value - 1} completed! Starting Week $currentWeek");
+      debugPrint(
+          '[WorkoutController] checkWeekTransition -> reset completedDays for new week');
     }
+  }
+
+  bool isSameWeek(String lastDay, String currentDay) {
+    return _dayToIndex(lastDay) <= _dayToIndex(currentDay);
   }
 
   void initializeCompletedDays() {
@@ -61,6 +69,10 @@ class WorkoutController extends GetxController {
     final loadedDays = await hiveService.getCompletedWorkoutDays();
     if (loadedDays.isNotEmpty && loadedDays.length == workoutDays.length) {
       completedDays.value = loadedDays;
+      debugPrint('[WorkoutController] loadCompletedDays -> $completedDays');
+    } else {
+      debugPrint(
+          '[WorkoutController] loadCompletedDays -> using fresh defaults');
     }
   }
 
@@ -73,6 +85,8 @@ class WorkoutController extends GetxController {
         await hiveService.getLastCompletedDay() ?? '';
     isTodayWorkoutCompleted.value =
         lastCompletedWorkoutDay.value == getCurrentDay();
+    debugPrint(
+        '[WorkoutController] loadLastCompletedDay -> last=${lastCompletedWorkoutDay.value}  todayDone=${isTodayWorkoutCompleted.value}');
   }
 
   String getCurrentDay() {
@@ -84,29 +98,30 @@ class WorkoutController extends GetxController {
     if (workoutDays.isEmpty) {
       workoutDays.value = ['Monday', 'Wednesday', 'Friday'];
       hiveService.saveSelectedDays(workoutDays);
+      debugPrint('[WorkoutController] loadWorkoutDays -> defaulted to M/W/F');
+    } else {
+      debugPrint(
+          '[WorkoutController] loadWorkoutDays -> from settings: $workoutDays');
     }
   }
 
   String get nextWorkoutDay {
-    final today = DateTime.now();
-    debugPrint("Today => $today");
     final currentDayName = getCurrentDay();
-    final currentDayIndex = _dayToIndex(currentDayName);
+    final currentDayIdx = _dayToIndex(currentDayName);
 
-    if (currentDayIndex == -1) {
+    if (currentDayIdx == -1) {
       return workoutDays.isNotEmpty ? workoutDays.first : 'No workout days';
     }
 
     final sortedDays = workoutDays.toSet().toList()
       ..sort((a, b) => _dayToIndex(a).compareTo(_dayToIndex(b)));
 
-    for (var day in sortedDays) {
-      final dayIndex = _dayToIndex(day);
-      if (dayIndex > currentDayIndex) {
+    for (final day in sortedDays) {
+      final idx = _dayToIndex(day);
+      if (idx > currentDayIdx) {
         return day;
       }
     }
-
     return sortedDays.isNotEmpty ? sortedDays.first : 'No workout days';
   }
 
@@ -148,7 +163,7 @@ class WorkoutController extends GetxController {
       'sunday': 6,
       'Sunday': 6,
       'Sun': 6,
-      'sun': 6
+      'sun': 6,
     };
     return dayMap[dayName] ?? -1;
   }
@@ -156,50 +171,86 @@ class WorkoutController extends GetxController {
   bool get isLastDay => currentDayIndex.value == workoutDays.length - 1;
   bool get isLastSet => selectedSetIndex.value == totalSets - 1;
   bool get isDayComplete => completedSets.every((element) => element);
-  String get currentDayName => workoutDays[currentDayIndex.value];
+  String get currentDayName => workoutDays.isEmpty
+      ? ''
+      : workoutDays[currentDayIndex.value.clamp(0, workoutDays.length - 1)];
 
   Future<void> finishDay() async {
     if (!isTodayWorkoutDay) {
       AppSnackbar().showError(
-          "Today is not your workout day. Next workout is $nextWorkoutDay");
+        "${AppStrings.todayIsNotWorkoutDay} $nextWorkoutDay",
+      );
       return;
     }
 
-    if (isDayComplete) {
-      completedDays[currentDayIndex.value] = true;
-      await saveCompletedDays();
-
-      lastCompletedWorkoutDay.value = getCurrentDay();
-      isTodayWorkoutCompleted.value = true;
-      await hiveService.saveLastCompletedDay(lastCompletedWorkoutDay.value);
-
-      completedSets.value = [false, false, false];
-      await saveCompletedSets();
-
-      if (completedDays.every((day) => day)) {
-        currentWeek.value += 1;
-        await hiveService.saveCurrentWeek(currentWeek.value);
-
-        completedDays.value = List.filled(workoutDays.length, false);
-        await saveCompletedDays();
-
-        currentDayIndex.value = 0;
-        AppSnackbar()
-            .showSuccess("Week $currentWeek completed! Starting new week");
-      } else {
-        currentDayIndex.value =
-            (currentDayIndex.value + 1) % workoutDays.length;
-        AppSnackbar().showSuccess("Your workout is Done!");
-      }
-
-      selectSet(0);
-    } else {
-      AppSnackbar().showError("Please complete all sets before finishing.");
+    if (!isDayComplete) {
+      AppSnackbar().showError("${AppStrings.completeAllSet}");
+      return;
     }
+
+    final currentDay = getCurrentDay();
+    final dayIndex = workoutDays.indexWhere(
+      (day) => _dayToIndex(day) == _dayToIndex(currentDay),
+    );
+
+    if (dayIndex == -1) {
+      AppSnackbar().showError("${AppStrings.invalidWorkoutDay}");
+      return;
+    }
+
+    completedDays[dayIndex] = true;
+    await saveCompletedDays();
+
+    lastCompletedWorkoutDay.value = currentDay;
+    isTodayWorkoutCompleted.value = true;
+    await hiveService.saveLastCompletedDay(currentDay);
+
+    completedSets.value = [false, false, false];
+    await saveCompletedSets();
+
+    bool allDaysCompleted = true;
+    for (int i = 0; i < workoutDays.length; i++) {
+      if (!completedDays[i]) {
+        allDaysCompleted = false;
+        break;
+      }
+    }
+
+    if (allDaysCompleted) {
+      await _startNewWeek();
+    } else {
+      final nextDayIndex = (dayIndex + 1) % workoutDays.length;
+      currentDayIndex.value = nextDayIndex;
+      AppSnackbar().showSuccess(
+          "${AppStrings.workourCompleteNextWorkoutOn} ${workoutDays[nextDayIndex]}");
+    }
+
+    selectSet(0);
+    update();
+  }
+
+  Future<void> _startNewWeek() async {
+    currentWeek.value += 1;
+    await hiveService.saveCurrentWeek(currentWeek.value);
+
+    completedDays.value = List.filled(workoutDays.length, false);
+    await saveCompletedDays();
+
+    currentDayIndex.value = 0;
+    completedSets.value = [false, false, false];
+    await saveCompletedSets();
+
+    AppSnackbar().showSuccess(
+      "${AppStrings.week} ${currentWeek.value - 1} ${AppStrings.completedStrtingWeek} ${currentWeek.value}",
+    );
   }
 
   void loadCompletedSets() {
     completedSets.value = hiveService.getCompletedWorkoutSets();
+    if (completedSets.length != totalSets) {
+      completedSets.value = List<bool>.filled(totalSets, false);
+    }
+    debugPrint('[WorkoutController] loadCompletedSets -> $completedSets');
   }
 
   Future<void> saveCompletedSets() async {
@@ -218,19 +269,22 @@ class WorkoutController extends GetxController {
   Future<void> completeSet(int index) async {
     if (!isTodayWorkoutDay) {
       AppSnackbar().showError(
-          "Today is not your workout day. Next workout is $nextWorkoutDay");
+        "${AppStrings.todayIsNotWorkoutDay} $nextWorkoutDay",
+      );
       return;
     }
 
     if (isTodayWorkoutCompleted.value) {
       AppSnackbar().showError(
-          "Today's workout is already completed. Next workout is $nextWorkoutDay");
+        "${AppStrings.todaysWorkoutComplete} $nextWorkoutDay",
+      );
       return;
     }
 
     if (index > 0 && !completedSets[index - 1]) {
-      AppSnackbar()
-          .showError("The previous set must be completed before continuing.");
+      AppSnackbar().showError(
+        "${AppStrings.previousSetMustBeComplete}",
+      );
       return;
     }
 
@@ -248,7 +302,7 @@ class WorkoutController extends GetxController {
       debugPrint(
           "[WorkoutController] Today is not workout day, next is $nextDay");
       AppSnackbar().showError(
-        "Today is not your workout day. Next workout is $nextDay",
+        "${AppStrings.todayIsNotWorkoutDay} $nextDay",
       );
       return false;
     }
@@ -266,16 +320,10 @@ class WorkoutController extends GetxController {
   Future<void> finishWorkout() async {
     debugPrint("[WorkoutController] finishWorkout() called");
     if (isWorkoutComplete) {
-      debugPrint("[WorkoutController] Workout complete, resetting...");
-      completedSets.value = [false, false, false];
-      await saveCompletedSets();
-
-      currentWeek.value += 1;
-      await hiveService.saveCurrentWeek(currentWeek.value);
-
-      selectSet(0);
       debugPrint(
-          "[WorkoutController] Workout finished, moved to week ${currentWeek.value}");
+          "[WorkoutController] Workout complete, resetting -> advancing week");
+      await _startNewWeek();
+      selectSet(0);
     } else {
       debugPrint(
           "[WorkoutController] Cannot finish workout - not all sets completed");
@@ -291,7 +339,7 @@ class WorkoutController extends GetxController {
 
   String get checkWeekProgress {
     final progress = "${currentWeek.value}";
-    debugPrint("[WorkoutController] workoutWeekProgress: $progress");
+    debugPrint("[WorkoutController] checkWeekProgress: $progress");
     return progress;
   }
 
@@ -309,30 +357,51 @@ class WorkoutController extends GetxController {
 
   Future<void> resetSelectedDaysToDefault() async {
     debugPrint(
-        "[WorkoutController] Resetting selected days to default (Monday, Wednesday, Friday)...");
+        '[WorkoutController] Resetting selected days to default (Monday, Wednesday, Friday)...');
 
     try {
-      workoutDays.value = ['Monday', 'Wednesday', 'Friday'];
+      workoutDays.value = [
+        'Monday',
+        "Tuesday",
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday'
+      ];
       debugPrint(
-          "[WorkoutController] Local workout days reset to: $workoutDays");
+          '[WorkoutController] Local workout days reset to: $workoutDays');
 
       await hiveService.saveSelectedDays(workoutDays);
-      debugPrint("[WorkoutController] Saved to Hive storage");
+      debugPrint('[WorkoutController] Saved to Hive storage');
 
       settingsController.selectedDays.value = workoutDays;
-      debugPrint("[WorkoutController] Updated settings controller");
+      debugPrint('[WorkoutController] Updated settings controller');
 
       currentDayIndex.value = 0;
       completedSets.value = [false, false, false];
       await saveCompletedSets();
-      debugPrint("[WorkoutController] Reset workout progress tracking");
-
-      AppSnackbar()
-          .showSuccess("Workout schedule reset to: Monday, Wednesday, Friday");
+      debugPrint('[WorkoutController] Reset workout progress tracking');
     } catch (e) {
-      debugPrint("[WorkoutController] Error resetting days: $e");
-      AppSnackbar().showError("Failed to reset workout schedule");
+      debugPrint('[WorkoutController] Error resetting days: $e');
+      AppSnackbar().showError("${AppStrings.failedToResetWorkoutSchedule}");
       rethrow;
+    }
+  }
+
+  void _syncCurrentDayIndexWithToday() {
+    if (workoutDays.isEmpty) {
+      currentDayIndex.value = 0;
+      return;
+    }
+    final today = getCurrentDay();
+    final idx =
+        workoutDays.indexWhere((d) => _dayToIndex(d) == _dayToIndex(today));
+    if (idx != -1) {
+      currentDayIndex.value = idx;
+    } else {
+      currentDayIndex.value =
+          currentDayIndex.value.clamp(0, workoutDays.length - 1);
     }
   }
 }

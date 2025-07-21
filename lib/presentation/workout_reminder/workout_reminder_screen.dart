@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:parag_s_application/core/utils/app_snackbar.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
 import 'package:parag_s_application/presentation/notification/controller/notification_controller.dart';
@@ -19,6 +23,50 @@ class WorkoutReminderScreen extends StatelessWidget {
     final now = DateTime.now();
     final dt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
     return TimeOfDay.fromDateTime(dt).format(Get.context!);
+  }
+
+  Future<bool> _checkAndRequestNotificationPermission() async {
+    try {
+      if (GetPlatform.isIOS) {
+        final status = await Permission.notification.request();
+        if (status.isGranted) {
+          return true;
+        } else if (status.isPermanentlyDenied) {
+          await openAppSettings();
+        }
+        return false;
+      } else if (GetPlatform.isAndroid) {
+        final status = await Permission.notification.status;
+        if (status.isGranted) {
+          return true;
+        } else if (status.isDenied) {
+          final requestStatus = await Permission.notification.request();
+          return requestStatus.isGranted;
+        } else if (status.isPermanentlyDenied) {
+          await openAppSettings();
+          return false;
+        }
+      }
+      return true;
+    } catch (e) {
+      debugPrint('Permission error: $e');
+      return false;
+    }
+  }
+
+  Future<void> _handleToggleChange(bool value) async {
+    if (value) {
+      if (Platform.isAndroid) {
+        final hasPermission = await _checkAndRequestNotificationPermission();
+        if (!hasPermission) {
+          AppSnackbar()
+              .showError("Please enable notification permissions in settings");
+
+          return;
+        }
+      }
+    }
+    await notificationController.toggleNotifications(value);
   }
 
   @override
@@ -57,10 +105,7 @@ class WorkoutReminderScreen extends StatelessWidget {
                             value: notificationController
                                 .notificationsEnabled.value,
                             activeTrackColor: appTheme.colorFF2563,
-                            onChanged: (value) async {
-                              await notificationController
-                                  .toggleNotifications(value);
-                            },
+                            onChanged: _handleToggleChange,
                           )),
                     ],
                   ),

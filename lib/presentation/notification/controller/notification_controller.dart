@@ -73,7 +73,6 @@ class NotificationController extends GetxController {
     }
   }
 
-  /// Turn notifications ON/OFF globally.
   Future<void> toggleNotifications(bool value) async {
     notificationsEnabled.value = value;
     await _hiveService.setNotificationEnabled(value);
@@ -101,7 +100,6 @@ class NotificationController extends GetxController {
     'Sunday'
   ];
 
-  /// Map full name -> weekday int (Mon=1…Sun=7).
   int _weekdayFromFullName(String day) {
     switch (day) {
       case 'Monday':
@@ -133,11 +131,9 @@ class NotificationController extends GetxController {
       time.minute,
     );
 
-    // Adjust to desired weekday.
     int daysToAdd = (weekday - now.weekday) % 7;
     scheduled = scheduled.add(Duration(days: daysToAdd));
 
-    // If it's *today* but the target time already passed, push to next week.
     if (daysToAdd == 0 && scheduled.isBefore(now)) {
       scheduled = scheduled.add(const Duration(days: 7));
     }

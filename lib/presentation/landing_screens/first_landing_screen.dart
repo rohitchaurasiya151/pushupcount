@@ -26,10 +26,10 @@ class FirstLandingScreen extends StatelessWidget {
                   children: [
                     SizedBox(height: MediaQuery.of(context).size.height / 7.5),
                     Padding(
-                      padding:   EdgeInsets.symmetric(horizontal: 8.w),
-                      child:
-                      CustomImageView(imagePath: ImageConstant.imgpushUpCartoon,),
-                       
+                      padding: EdgeInsets.symmetric(horizontal: 8.w),
+                      child: CustomImageView(
+                        imagePath: ImageConstant.imgpushUpCartoon,
+                      ),
                     ),
                     SizedBox(height: 20.h),
                     Text(

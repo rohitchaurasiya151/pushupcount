@@ -21,9 +21,13 @@ class _GoalScreenState extends State<GoalScreen> {
   void initState() {
     super.initState();
     final arguments = Get.arguments;
-    _goalController = TextEditingController(
-      text: arguments != null ? arguments['initialValue'] : '',
-    );
+
+    String rawValue = arguments != null ? arguments['initialValue'] ?? '' : '';
+
+    String cleaned =
+        rawValue.isNotEmpty ? int.tryParse(rawValue)?.toString() ?? '' : '';
+
+    _goalController = TextEditingController(text: cleaned);
   }
 
   @override
