@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:parag_s_application/core/app_export.dart';
@@ -80,7 +82,8 @@ class CustomWorkoutSetCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '${landingScreenController.currentPushup.value.toString()} Reps',
+                          '${landingScreenController.calculateSetReps(setNumber).toString()} Reps',
+                          // '${landingScreenController.currentPushup.value.toString()} Reps',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,

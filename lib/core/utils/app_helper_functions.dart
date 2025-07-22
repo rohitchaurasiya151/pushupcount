@@ -59,3 +59,11 @@ class AppHelperFunctions {
     }
   }
 }
+
+class NoGlowScrollBehavior extends ScrollBehavior {
+  @override
+  Widget buildOverscrollIndicator(
+      BuildContext context, Widget child, ScrollableDetails details) {
+    return child; // No glow effect
+  }
+}

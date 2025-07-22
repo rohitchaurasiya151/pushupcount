@@ -86,7 +86,8 @@ class WorkoutScreen extends StatelessWidget {
                                         AppStrings.setCompleteTitle(index + 1),
                                     subTitle: AppStrings.setCompleteSubtitle(
                                         int.parse(landingScreenController
-                                            .currentPushup.value)),
+                                            .calculateSetReps(index + 1)
+                                            .toString())),
                                     semiSubTitle:
                                         AppStrings.setCompleteSemiSubtitle,
                                     buttonOneText: (index + 1) <

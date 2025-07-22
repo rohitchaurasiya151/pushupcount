@@ -66,4 +66,20 @@ class LandingScreenController extends GetxController {
       Get.find<ProgressController>().reloadFromHive();
     }
   }
+
+  int calculateSetReps(int setNumber) {
+    final maxPushups = int.tryParse(currentPushup.value) ?? 0;
+    if (maxPushups <= 0) return 0;
+
+    switch (setNumber) {
+      case 1:
+        return (maxPushups * 0.65).round();
+      case 2:
+        return (maxPushups * 0.75).round();
+      case 3:
+        return (maxPushups * 0.85).round();
+      default:
+        return maxPushups;
+    }
+  }
 }
