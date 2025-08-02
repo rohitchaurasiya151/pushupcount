@@ -2,10 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:parag_s_application/core/utils/app_helper_functions.dart';
-import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
-import 'package:parag_s_application/presentation/notification/controller/notification_controller.dart';
-import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
-import 'package:parag_s_application/presentation/splash_screen/controller/splash_screen_controller.dart';
 import 'package:parag_s_application/routes/pages.dart';
 import 'package:parag_s_application/service/hive_service.dart';
 import 'package:timezone/data/latest.dart' as tz;
@@ -15,25 +11,15 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await HiveService.instance.init();
-
-  final initialRoute = await AppHelperFunctions().getInitialRoute();
   tz.initializeTimeZones();
-
   await PrefUtils().init();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-
-  Get.put(LandingScreenController());
-  Get.put(SplashScreenController());
-  Get.put(SettingsController());
-  Get.put(NotificationController());
-
-  runApp(MyApp(initialRoute: initialRoute));
+  await AppHelperFunctions().getInitialRoute();
+  runApp(MyApp());
 }
 
 class MyApp extends StatefulWidget {
-  final String initialRoute;
-
-  const MyApp({super.key, required this.initialRoute});
+  const MyApp({super.key});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -51,12 +37,12 @@ class _MyAppState extends State<MyApp> {
           locale: const Locale('en', ''),
           fallbackLocale: const Locale('en', ''),
           title: 'Push-Up Pal',
-          initialRoute: widget.initialRoute,
-          getPages: AppPages().pages,
+          getPages: AppPages.routes,
           builder: (context, child) {
             return MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(1.0)),
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(1.0),
+              ),
               child: child!,
             );
           },

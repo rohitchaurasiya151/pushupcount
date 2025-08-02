@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:parag_s_application/core/app_export.dart';
 import 'package:parag_s_application/core/utils/app_string.dart';
-import 'controller/splash_screen_controller.dart';
+import 'package:parag_s_application/presentation/splash_screen/controller/splash_screen_controller.dart';
 
-class SplashScreen extends GetView<SplashScreenController> {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  final SplashScreenController splashController =
+      Get.put<SplashScreenController>(SplashScreenController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -13,7 +20,6 @@ class SplashScreen extends GetView<SplashScreenController> {
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
               AppStrings.splashTitle,
@@ -23,13 +29,6 @@ class SplashScreen extends GetView<SplashScreenController> {
                 fontSize: 46.sp,
               ),
             ),
-            // SizedBox(height: 30.h),
-            // Obx(() => controller.isLoading.value
-            //     ? CircularProgressIndicator(
-            //         color: appTheme.color2D4DCC,
-            //         strokeWidth: 4.0,
-            //       )
-            //     : const SizedBox.shrink()),
           ],
         ),
       ),

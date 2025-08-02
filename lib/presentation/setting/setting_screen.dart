@@ -101,7 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  final SettingsController controller = Get.put(SettingsController());
+  final SettingsController controller = Get.find<SettingsController>();
   final LandingScreenController landingScreencontroller =
       Get.find<LandingScreenController>();
 

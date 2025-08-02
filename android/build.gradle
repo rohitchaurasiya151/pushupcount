@@ -3,6 +3,16 @@ allprojects {
         google()
         mavenCentral()
     }
+
+    configurations.all {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'org.bouncycastle') {
+                details.useVersion '1.77'
+                details.because('Avoid Java 21 compiled version which breaks Jetifier')
+            }
+        }
+    }
+
 }
 
 rootProject.buildDir = '../build'

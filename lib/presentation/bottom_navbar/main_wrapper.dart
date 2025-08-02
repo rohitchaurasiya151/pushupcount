@@ -9,10 +9,6 @@ import 'package:parag_s_application/presentation/setting/setting_screen.dart';
 import 'package:parag_s_application/presentation/workout_screen/workout_screen.dart';
 
 class MainWrapper extends StatelessWidget {
-  MainWrapper({super.key}) {
-    Get.put(BottomNavController());
-  }
-
   final List<Widget> pages = [
     WorkoutScreen(),
     ProgressScreen(),
