@@ -1,10 +1,10 @@
 import 'dart:core';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:parag_s_application/core/utils/app_snackbar.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
-import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
-import 'package:parag_s_application/service/hive_service.dart';
+import 'package:pushcount/core/utils/app_snackbar.dart';
+import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/presentation/setting/controller/setting_controller.dart';
+import 'package:pushcount/service/hive_service.dart';
 import '../../../core/app_export.dart';
 
 class WorkoutController extends GetxController {
@@ -412,10 +412,10 @@ class WorkoutController extends GetxController {
 
 // import 'package:flutter/material.dart';
 // import 'package:intl/intl.dart';
-// import 'package:parag_s_application/core/utils/app_snackbar.dart';
-// import 'package:parag_s_application/core/utils/app_string.dart';
-// import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
-// import 'package:parag_s_application/service/hive_service.dart';
+// import 'package:pushcount/core/utils/app_snackbar.dart';
+// import 'package:pushcount/core/utils/app_string.dart';
+// import 'package:pushcount/presentation/setting/controller/setting_controller.dart';
+// import 'package:pushcount/service/hive_service.dart';
 
 // import '../../../core/app_export.dart';
 

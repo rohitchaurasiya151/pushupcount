@@ -1,15 +1,15 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
-import 'package:parag_s_application/core/app_export.dart';
-import 'package:parag_s_application/core/utils/app_snackbar.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
-import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
-import 'package:parag_s_application/presentation/workout_screen/controller/workout_controller.dart';
-import 'package:parag_s_application/presentation/workout_screen/widgets/custom_workout_set_card.dart';
-import 'package:parag_s_application/widgets/custom_appBar.dart';
-import 'package:parag_s_application/widgets/custom_dailog.dart';
-import 'package:parag_s_application/widgets/custom_main_button.dart';
+import 'package:pushcount/core/app_export.dart';
+import 'package:pushcount/core/utils/app_snackbar.dart';
+import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/presentation/landing_screens/controller/landing_screen_controller.dart';
+import 'package:pushcount/presentation/workout_screen/controller/workout_controller.dart';
+import 'package:pushcount/presentation/workout_screen/widgets/custom_workout_set_card.dart';
+import 'package:pushcount/widgets/custom_appBar.dart';
+import 'package:pushcount/widgets/custom_dailog.dart';
+import 'package:pushcount/widgets/custom_main_button.dart';
 
 class WorkoutScreen extends StatelessWidget {
   final WorkoutController controller = Get.put(WorkoutController());

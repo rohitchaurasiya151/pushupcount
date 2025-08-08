@@ -1,4 +1,4 @@
-package com.paragsapplication.app
+package com.pushuppal.app
 
 import android.content.ContentResolver
 import android.content.Context

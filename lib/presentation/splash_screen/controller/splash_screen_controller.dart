@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:parag_s_application/service/hive_service.dart';
-import 'package:parag_s_application/routes/pages.dart';
+import 'package:pushcount/service/hive_service.dart';
+import 'package:pushcount/routes/pages.dart';
 
 class SplashScreenController extends GetxController {
   final isLoading = true.obs;

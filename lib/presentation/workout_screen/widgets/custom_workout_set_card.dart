@@ -2,10 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:parag_s_application/core/app_export.dart';
-import 'package:parag_s_application/core/utils/app_snackbar.dart';
-import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
-import 'package:parag_s_application/presentation/workout_screen/controller/workout_controller.dart';
+import 'package:pushcount/core/app_export.dart';
+import 'package:pushcount/core/utils/app_snackbar.dart';
+import 'package:pushcount/presentation/landing_screens/controller/landing_screen_controller.dart';
+import 'package:pushcount/presentation/workout_screen/controller/workout_controller.dart';
 
 class CustomWorkoutSetCard extends StatelessWidget {
   final int setNumber;

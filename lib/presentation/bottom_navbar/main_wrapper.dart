@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
-import 'package:parag_s_application/core/utils/image_constant.dart';
-import 'package:parag_s_application/presentation/bottom_navbar/controller/bottom_nav_controller.dart';
-import 'package:parag_s_application/presentation/bottom_navbar/custom_bottom_nav_bar.dart';
-import 'package:parag_s_application/presentation/progress_screen/progress_screen.dart';
-import 'package:parag_s_application/presentation/setting/setting_screen.dart';
-import 'package:parag_s_application/presentation/workout_screen/workout_screen.dart';
+import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/core/utils/image_constant.dart';
+import 'package:pushcount/presentation/bottom_navbar/controller/bottom_nav_controller.dart';
+import 'package:pushcount/presentation/bottom_navbar/custom_bottom_nav_bar.dart';
+import 'package:pushcount/presentation/progress_screen/progress_screen.dart';
+import 'package:pushcount/presentation/setting/setting_screen.dart';
+import 'package:pushcount/presentation/workout_screen/workout_screen.dart';
 
 class MainWrapper extends StatelessWidget {
   final List<Widget> pages = [

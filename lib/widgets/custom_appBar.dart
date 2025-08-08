@@ -1,8 +1,8 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
-import 'package:parag_s_application/core/app_export.dart';
-import 'package:parag_s_application/widgets/custom_image_view.dart';
+import 'package:pushcount/core/app_export.dart';
+import 'package:pushcount/widgets/custom_image_view.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;

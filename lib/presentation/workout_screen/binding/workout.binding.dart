@@ -1,4 +1,4 @@
-import 'package:parag_s_application/presentation/workout_screen/controller/workout_controller.dart';
+import 'package:pushcount/presentation/workout_screen/controller/workout_controller.dart';
 
 import '../../../core/app_export.dart';
 

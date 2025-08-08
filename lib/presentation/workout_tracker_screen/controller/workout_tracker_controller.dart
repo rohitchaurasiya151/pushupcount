@@ -1,4 +1,4 @@
-import 'package:parag_s_application/core/utils/app_snackbar.dart';
+import 'package:pushcount/core/utils/app_snackbar.dart';
 
 import '../models/workout_tracker_model.dart';
 import '../models/set_item_model.dart';

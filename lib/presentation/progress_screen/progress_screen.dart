@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
-import 'package:parag_s_application/presentation/workout_screen/controller/workout_controller.dart';
+import 'package:pushcount/presentation/landing_screens/controller/landing_screen_controller.dart';
+import 'package:pushcount/presentation/workout_screen/controller/workout_controller.dart';
 import 'package:percent_indicator/percent_indicator.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
-import 'package:parag_s_application/widgets/custom_appBar.dart';
-import 'package:parag_s_application/core/app_export.dart';
+import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/widgets/custom_appBar.dart';
+import 'package:pushcount/core/app_export.dart';
 import 'controller/progress_controller.dart';
 
 class ProgressScreen extends StatelessWidget {

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
-import 'package:parag_s_application/routes/pages.dart';
-import 'package:parag_s_application/widgets/custom_image_view.dart';
-import 'package:parag_s_application/widgets/custom_main_button.dart';
-import 'package:parag_s_application/widgets/custom_text_field.dart';
+import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/routes/pages.dart';
+import 'package:pushcount/widgets/custom_image_view.dart';
+import 'package:pushcount/widgets/custom_main_button.dart';
+import 'package:pushcount/widgets/custom_text_field.dart';
 import '../../core/app_export.dart';
 import 'controller/landing_screen_controller.dart';
 

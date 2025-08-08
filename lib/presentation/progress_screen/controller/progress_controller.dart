@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:parag_s_application/service/hive_service.dart';
+import 'package:pushcount/service/hive_service.dart';
 
 class ProgressController extends GetxController {
   final startingMax = 0.obs;

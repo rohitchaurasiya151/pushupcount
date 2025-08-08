@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
-import 'package:parag_s_application/widgets/custom_main_button.dart';
+import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/widgets/custom_main_button.dart';
 import '../core/app_export.dart';
 
 class CustomDialog extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:parag_s_application/core/app_export.dart';
-import 'package:parag_s_application/presentation/bottom_navbar/controller/bottom_nav_controller.dart';
-import 'package:parag_s_application/widgets/custom_image_view.dart';
+import 'package:pushcount/core/app_export.dart';
+import 'package:pushcount/presentation/bottom_navbar/controller/bottom_nav_controller.dart';
+import 'package:pushcount/widgets/custom_image_view.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final List<BottomNavItem> items;

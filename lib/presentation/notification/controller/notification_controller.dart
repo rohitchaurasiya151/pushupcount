@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:intl/intl.dart';
-import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
-import 'package:parag_s_application/service/hive_service.dart';
-import 'package:parag_s_application/service/notification_service.dart';
+import 'package:pushcount/presentation/setting/controller/setting_controller.dart';
+import 'package:pushcount/service/hive_service.dart';
+import 'package:pushcount/service/notification_service.dart';
 
 import '../../../core/app_export.dart';
 

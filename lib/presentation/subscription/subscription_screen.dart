@@ -1,9 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
-import 'package:parag_s_application/core/app_export.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
-import 'package:parag_s_application/widgets/custom_image_view.dart';
+import 'package:pushcount/core/app_export.dart';
+import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/widgets/custom_image_view.dart';
 
 class SubscriptionScreen extends StatelessWidget {
   const SubscriptionScreen({super.key});
@@ -206,8 +206,8 @@ class SubscriptionScreen extends StatelessWidget {
 
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
-// import 'package:parag_s_application/presentation/setting/setting_screen.dart';
-// import 'package:parag_s_application/presentation/subscription/controller/subscription_controller.dart';
+// import 'package:pushcount/presentation/setting/setting_screen.dart';
+// import 'package:pushcount/presentation/subscription/controller/subscription_controller.dart';
 
 // class SubscriptionScreen extends StatelessWidget {
 //   final SubscriptionController controller = Get.find<SubscriptionController>();

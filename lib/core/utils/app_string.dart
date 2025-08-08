@@ -1,8 +1,8 @@
 class AppStrings {
   // Splash Screen
-  static const String splashTitle = "PushUp Pal";
+  static const String splashTitle = "PushCount";
   // First Landing Screen
-  static const String welcomeToPushUpPal = "Welcome to\nPushUp Pal!";
+  static const String welcomeToPushUpPal = "Welcome to\nPushCount!";
   static const String buildStrengthAndTrack =
       "Build strength and track your progress,\none push-up at a time.";
   static const String getStarted = "Get Started";
@@ -129,7 +129,7 @@ class AppStrings {
   static const String progressTrackingDesc =
       "See how far you've come and where\nyou're headed next.";
   static const String startSubscriptionButton =
-      "\$4.00/month\nStart Subscription";
+      "\$2.99/month\nStart Subscription";
   static const String freeTrialNote = "7-day free trial starts automatically.";
   static const String restorePurchase = "Restore Purchase";
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:parag_s_application/routes/pages.dart';
-import 'package:parag_s_application/service/hive_service.dart';
+import 'package:pushcount/routes/pages.dart';
+import 'package:pushcount/service/hive_service.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class AppHelperFunctions {

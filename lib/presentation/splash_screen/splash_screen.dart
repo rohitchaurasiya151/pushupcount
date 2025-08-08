@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:parag_s_application/core/app_export.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
-import 'package:parag_s_application/presentation/splash_screen/controller/splash_screen_controller.dart';
+import 'package:pushcount/core/app_export.dart';
+import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/presentation/splash_screen/controller/splash_screen_controller.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

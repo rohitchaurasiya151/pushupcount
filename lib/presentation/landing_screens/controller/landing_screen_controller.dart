@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:parag_s_application/core/utils/app_snackbar.dart';
-import 'package:parag_s_application/presentation/progress_screen/controller/progress_controller.dart';
-import 'package:parag_s_application/service/hive_service.dart';
+import 'package:pushcount/core/utils/app_snackbar.dart';
+import 'package:pushcount/presentation/progress_screen/controller/progress_controller.dart';
+import 'package:pushcount/service/hive_service.dart';
 
 class LandingScreenController extends GetxController {
   var currentPushup = ''.obs;

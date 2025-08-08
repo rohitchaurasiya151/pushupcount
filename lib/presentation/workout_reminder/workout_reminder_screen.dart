@@ -2,15 +2,15 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:parag_s_application/core/utils/app_snackbar.dart';
+import 'package:pushcount/core/utils/app_snackbar.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:parag_s_application/core/app_export.dart';
-import 'package:parag_s_application/core/utils/app_string.dart';
-import 'package:parag_s_application/presentation/notification/controller/notification_controller.dart';
-import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
-import 'package:parag_s_application/widgets/custom_appBar.dart';
-import 'package:parag_s_application/widgets/custom_image_view.dart';
-import 'package:parag_s_application/widgets/custom_main_button.dart';
+import 'package:pushcount/core/app_export.dart';
+import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/presentation/notification/controller/notification_controller.dart';
+import 'package:pushcount/presentation/setting/controller/setting_controller.dart';
+import 'package:pushcount/widgets/custom_appBar.dart';
+import 'package:pushcount/widgets/custom_image_view.dart';
+import 'package:pushcount/widgets/custom_main_button.dart';
 
 class WorkoutReminderScreen extends StatelessWidget {
   WorkoutReminderScreen({super.key});

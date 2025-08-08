@@ -1,4 +1,4 @@
-import 'package:parag_s_application/presentation/bottom_navbar/controller/bottom_nav_controller.dart';
+import 'package:pushcount/presentation/bottom_navbar/controller/bottom_nav_controller.dart';
 import '../../../core/app_export.dart';
 
 class BottomNavBinding extends Bindings {

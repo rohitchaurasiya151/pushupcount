@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:parag_s_application/core/utils/app_snackbar.dart';
-import 'package:parag_s_application/routes/pages.dart';
-import 'package:parag_s_application/service/hive_service.dart';
+import 'package:pushcount/core/utils/app_snackbar.dart';
+import 'package:pushcount/routes/pages.dart';
+import 'package:pushcount/service/hive_service.dart';
 import '../../../core/app_export.dart';
 
 class SettingsController extends GetxController {

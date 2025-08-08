@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:parag_s_application/core/utils/app_helper_functions.dart';
-import 'package:parag_s_application/routes/pages.dart';
-import 'package:parag_s_application/service/hive_service.dart';
+import 'package:pushcount/core/utils/app_helper_functions.dart';
+import 'package:pushcount/routes/pages.dart';
+import 'package:pushcount/service/hive_service.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'core/app_export.dart';
 
@@ -36,7 +36,7 @@ class _MyAppState extends State<MyApp> {
           theme: theme,
           locale: const Locale('en', ''),
           fallbackLocale: const Locale('en', ''),
-          title: 'Push-Up Pal',
+          title: 'PushCount',
           getPages: AppPages.routes,
           builder: (context, child) {
             return MediaQuery(
@@ -73,14 +73,14 @@ class _MyAppState extends State<MyApp> {
 // import 'package:flutter/material.dart';
 // import 'package:flutter/services.dart';
 // import 'package:hive_flutter/hive_flutter.dart';
-// import 'package:parag_s_application/core/app_export.dart';
-// import 'package:parag_s_application/core/utils/app_helper_functions.dart';
-// import 'package:parag_s_application/presentation/landing_screens/controller/landing_screen_controller.dart';
-// import 'package:parag_s_application/presentation/notification/controller/notification_controller.dart';
-// import 'package:parag_s_application/presentation/setting/controller/setting_controller.dart';
-// import 'package:parag_s_application/presentation/splash_screen/controller/splash_screen_controller.dart';
-// import 'package:parag_s_application/routes/pages.dart';
-// import 'package:parag_s_application/service/hive_service.dart';
+// import 'package:pushcount/core/app_export.dart';
+// import 'package:pushcount/core/utils/app_helper_functions.dart';
+// import 'package:pushcount/presentation/landing_screens/controller/landing_screen_controller.dart';
+// import 'package:pushcount/presentation/notification/controller/notification_controller.dart';
+// import 'package:pushcount/presentation/setting/controller/setting_controller.dart';
+// import 'package:pushcount/presentation/splash_screen/controller/splash_screen_controller.dart';
+// import 'package:pushcount/routes/pages.dart';
+// import 'package:pushcount/service/hive_service.dart';
 // import 'package:permission_handler/permission_handler.dart';
 // import 'package:timezone/data/latest.dart' as tz;
 
