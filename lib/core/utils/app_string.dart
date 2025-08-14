@@ -49,12 +49,14 @@ class AppStrings {
       "Failed to reset workout schedule";
   static const String workourCompleteNextWorkoutOn =
       "Workout completed! Your next workout is on";
+  static const String workoutCompletedSeeYouOn =
+      "Workout completed! See you on ";
   static const String completeAllSet =
       "Please complete all sets before finishing.";
   static const String todayIsNotWorkoutDay =
       "Today is not your workout day. Next workout is";
   static const String todaysWorkoutComplete =
-      "Today's workout is already completed. Next workout is";
+      "Today's workout is already completed. Next workout is on";
   static const String previousSetMustBeComplete =
       "The previous set must be completed before continuing.";
 

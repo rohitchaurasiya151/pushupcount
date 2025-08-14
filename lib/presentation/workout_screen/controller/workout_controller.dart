@@ -176,7 +176,7 @@ class WorkoutController extends GetxController {
   Future<void> finishDay() async {
     if (!isTodayWorkoutDay) {
       AppSnackbar().showError(
-        "${AppStrings.todayIsNotWorkoutDay} $nextWorkoutDay",
+        "${AppStrings.todayIsNotWorkoutDay} ${getFullDayName(nextWorkoutDay)}",
       );
       return;
     }
@@ -219,8 +219,10 @@ class WorkoutController extends GetxController {
       } else {
         final nextDayIndex = (dayIndex + 1) % workoutDays.length;
         currentDayIndex.value = nextDayIndex;
+        final nextDay = workoutDays[nextDayIndex];
+        final fullDayName = getFullDayName(nextDay);
         AppSnackbar().showSuccess(
-            "${AppStrings.workourCompleteNextWorkoutOn} ${workoutDays[nextDayIndex]}");
+            "${AppStrings.workoutCompletedSeeYouOn}${fullDayName}!");
       }
 
       selectSet(0);
@@ -272,14 +274,14 @@ class WorkoutController extends GetxController {
   Future<void> completeSet(int index) async {
     if (!isTodayWorkoutDay) {
       AppSnackbar().showError(
-        "${AppStrings.todayIsNotWorkoutDay} $nextWorkoutDay",
+        "${AppStrings.todayIsNotWorkoutDay} ${getFullDayName(nextWorkoutDay)}",
       );
       return;
     }
 
     if (isTodayWorkoutCompleted.value) {
       AppSnackbar().showError(
-        "${AppStrings.todaysWorkoutComplete} $nextWorkoutDay",
+        "${AppStrings.todaysWorkoutComplete} ${getFullDayName(nextWorkoutDay)}",
       );
       return;
     }
@@ -305,7 +307,7 @@ class WorkoutController extends GetxController {
       debugPrint(
           "[WorkoutController] Today is not workout day, next is $nextDay");
       AppSnackbar().showError(
-        "${AppStrings.todayIsNotWorkoutDay} $nextDay",
+        "${AppStrings.todayIsNotWorkoutDay} ${getFullDayName(nextDay)}",
       );
       return false;
     }
@@ -406,6 +408,40 @@ class WorkoutController extends GetxController {
       currentDayIndex.value =
           currentDayIndex.value.clamp(0, workoutDays.length - 1);
     }
+  }
+
+  String getFullDayName(String day) {
+    const fullDayNames = {
+      'Mon': 'Monday',
+      'mon': 'Monday',
+      'Monday': 'Monday',
+      'monday': 'Monday',
+      'Tue': 'Tuesday',
+      'tue': 'Tuesday',
+      'Tuesday': 'Tuesday',
+      'tuesday': 'Tuesday',
+      'Wed': 'Wednesday',
+      'wed': 'Wednesday',
+      'Wednesday': 'Wednesday',
+      'wednesday': 'Wednesday',
+      'Thu': 'Thursday',
+      'thu': 'Thursday',
+      'Thursday': 'Thursday',
+      'thursday': 'Thursday',
+      'Fri': 'Friday',
+      'fri': 'Friday',
+      'Friday': 'Friday',
+      'friday': 'Friday',
+      'Sat': 'Saturday',
+      'sat': 'Saturday',
+      'Saturday': 'Saturday',
+      'saturday': 'Saturday',
+      'Sun': 'Sunday',
+      'sun': 'Sunday',
+      'Sunday': 'Sunday',
+      'sunday': 'Sunday',
+    };
+    return fullDayNames[day] ?? day;
   }
 }
 // import 'dart:core';

@@ -8,7 +8,6 @@ import 'package:pushcount/presentation/landing_screens/controller/landing_screen
 import 'package:pushcount/presentation/workout_screen/controller/workout_controller.dart';
 import 'package:pushcount/presentation/workout_screen/widgets/custom_workout_set_card.dart';
 import 'package:pushcount/widgets/custom_appBar.dart';
-import 'package:pushcount/widgets/custom_dailog.dart';
 import 'package:pushcount/widgets/custom_main_button.dart';
 
 class WorkoutScreen extends StatelessWidget {
@@ -49,70 +48,31 @@ class WorkoutScreen extends StatelessWidget {
                 shrinkWrap: true,
                 separatorBuilder: (context, index) => SizedBox(height: 6.h),
                 itemBuilder: (context, index) {
-                  return Obx(() => CustomWorkoutSetCard(
-                        setNumber: index + 1,
-                        reps: controller.reps,
-                        isExpanded: controller.isExpanded(index),
-                        isSelected: controller.isSelected(index),
-                        onTap: () {
-                          if (!controller.isTodayWorkoutDay) {
-                            AppSnackbar().showError(
-                              "${AppStrings.todayIsNotWorkoutDay} ${controller.nextWorkoutDay}",
-                            );
-                            return;
-                          }
+                  return Obx(
+                    () => CustomWorkoutSetCard(
+                      setNumber: index + 1,
+                      reps: controller.reps,
+                      isExpanded: controller.isExpanded(index),
+                      isSelected: controller.isSelected(index),
+                      onTap: () {
+                        if (!controller.isTodayWorkoutDay) {
+                          AppSnackbar().showError(
+                            "${AppStrings.todayIsNotWorkoutDay} ${controller.getFullDayName(controller.nextWorkoutDay)}",
+                          );
+                          return;
+                        }
 
-                          if (controller.isTodayWorkoutCompleted.value) {
-                            AppSnackbar().showError(
-                              "${AppStrings.todaysWorkoutComplete} ${controller.nextWorkoutDay}",
-                            );
-                            return;
-                          }
-
-                          controller.selectSet(index);
-                        },
-                        onRadioTap: () {
-                          if (!controller.isCompleted(index)) {
-                            controller.completeSet(index).then((_) {
-                              if (controller.isCompleted(index)) {
-                                if (controller.isTodayWorkoutDay &&
-                                    !controller.isTodayWorkoutCompleted.value) {
-                                  CustomDialog.show(
-                                    isExtraText: false,
-                                    btn1textColor: appTheme.white,
-                                    btn1Color: appTheme.blue600,
-                                    context: context,
-                                    title:
-                                        AppStrings.setCompleteTitle(index + 1),
-                                    subTitle: AppStrings.setCompleteSubtitle(
-                                        int.parse(landingScreenController
-                                            .calculateSetReps(index + 1)
-                                            .toString())),
-                                    semiSubTitle:
-                                        AppStrings.setCompleteSemiSubtitle,
-                                    buttonOneText: (index + 1) <
-                                            controller.totalSets
-                                        ? '${AppStrings.startSet} ${(index + 1) + 1}'
-                                        : '${AppStrings.finishWorkout}',
-                                    buttonTwoText: AppStrings.cancel,
-                                    onPrimaryButtontap: () {
-                                      if ((index + 1) < controller.totalSets) {
-                                        controller.selectSet((index + 1));
-                                      } else {
-                                        Get.back();
-                                      }
-                                      Get.back();
-                                    },
-                                    onSecondaryButtonTap: () {
-                                      Get.back();
-                                    },
-                                  );
-                                }
-                              }
-                            });
-                          }
-                        },
-                      ));
+                        if (controller.isTodayWorkoutCompleted.value) {
+                          AppSnackbar().showError(
+                            "${AppStrings.todaysWorkoutComplete} ${controller.getFullDayName(controller.nextWorkoutDay)}",
+                          );
+                          return;
+                        }
+                        controller.selectSet(index);
+                      },
+                      onRadioTap: () {},
+                    ),
+                  );
                 },
               ),
             ),
@@ -130,14 +90,14 @@ class WorkoutScreen extends StatelessWidget {
                   onTap: () async {
                     if (!controller.isTodayWorkoutDay) {
                       AppSnackbar().showError(
-                        "${AppStrings.todayIsNotWorkoutDay} ${controller.nextWorkoutDay}day",
+                        "${AppStrings.todayIsNotWorkoutDay} ${controller.getFullDayName(controller.nextWorkoutDay)}",
                       );
                       return;
                     }
 
                     if (controller.isTodayWorkoutCompleted.value) {
                       AppSnackbar().showError(
-                        "${AppStrings.todaysWorkoutComplete} ${controller.nextWorkoutDay}day",
+                        "${AppStrings.todaysWorkoutComplete} ${controller.getFullDayName(controller.nextWorkoutDay)}",
                       );
                       return;
                     }
@@ -152,17 +112,6 @@ class WorkoutScreen extends StatelessWidget {
                       controller.isTodayWorkoutDay &&
                       !controller.isTodayWorkoutCompleted.value,
                 )),
-            SizedBox(height: 14.h),
-            Center(
-              child: Text(
-                AppStrings.restBetweenSets,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: appTheme.color7C7C7C,
-                ),
-              ),
-            ),
           ],
         ),
       ),
