@@ -38,6 +38,7 @@ class AppStrings {
   static const String todaysWorkout = "Today’s Workout";
   static const String workoutWeekProgress = "Workout 3 of Week 2";
   static const String markWorkoutComplete = "Mark Workout Complete";
+  static const String workoutCompleted = "Workout Completed";
   static const String restBetweenSets = "Rest 1-2 Mins Between Sets.";
   static const String workout = "Workout";
   static const String ofWeek = "of Week";
@@ -56,7 +57,7 @@ class AppStrings {
   static const String todayIsNotWorkoutDay =
       "Today is not your workout day. Next workout is";
   static const String todaysWorkoutComplete =
-      "Today's workout is already completed. Next workout is on";
+      "You already crushed your workout 💪 — next one is on";
   static const String previousSetMustBeComplete =
       "The previous set must be completed before continuing.";
 

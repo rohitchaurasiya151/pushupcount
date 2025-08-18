@@ -98,6 +98,8 @@ class LightCodeColors {
   Color get colorD3160F => Color(0xFFD3160F);
   Color get colorDC262D => Color(0xFFDC262D);
   Color get color16A34A => Color(0xFF16A34A);
+  Color get amberColor => Colors.amber;
+
   Color get color6B7280 => Color(0xFF6B7280); // divider
 
   // Color Shades - Each shade has its own dedicated constant

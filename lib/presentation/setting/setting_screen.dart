@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:pushcount/core/app_export.dart';
 import 'package:pushcount/core/utils/app_helper_functions.dart';
 import 'package:pushcount/core/utils/app_snackbar.dart';
@@ -90,9 +91,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       semiSubTitle: AppStrings.if_you_are_facing_any_issues,
       buttonOneText: AppStrings.support_email,
       buttonTwoText: AppStrings.cancel,
+      onPrimaryButtontap: () async {
+        debugPrint("Support Email Tapped");
+        await Clipboard.setData(ClipboardData(text: AppStrings.support_email));
+        Get.back();
+        await Future.delayed(const Duration(milliseconds: 300));
+        AppSnackbar().showSuccess(
+          "Email copied successfully — you can reach our support team through email.",
+        );
+      },
       customButtonOne: CustomMainButton(
-        onTap: () {
+        onTap: () async {
+          debugPrint("Support Email Tapped");
+          await Clipboard.setData(
+              ClipboardData(text: AppStrings.support_email));
           Get.back();
+          await Future.delayed(const Duration(milliseconds: 300));
+          AppSnackbar().showSuccess(
+            "Email copied successfully — you can reach our support team through email.",
+          );
         },
         text: AppStrings.support_email,
         textColor: appTheme.white,

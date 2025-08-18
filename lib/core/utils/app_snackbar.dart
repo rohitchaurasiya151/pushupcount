@@ -8,7 +8,7 @@ class AppSnackbar {
     final isError = type == SnackbarType.error;
     final icon = Icon(
       isError ? Icons.error : Icons.check_circle,
-      color: isError ? appTheme.colorDC262D : appTheme.color16A34A,
+      color: isError ? appTheme.amberColor : appTheme.color16A34A,
       size: 24,
     );
 
@@ -30,7 +30,7 @@ class AppSnackbar {
                 message,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: isError ? appTheme.colorDC262D : appTheme.color16A34A,
+                  color: isError ? appTheme.amberColor : appTheme.color16A34A,
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),

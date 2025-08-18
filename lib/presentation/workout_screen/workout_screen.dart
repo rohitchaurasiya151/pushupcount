@@ -61,7 +61,6 @@ class WorkoutScreen extends StatelessWidget {
                           );
                           return;
                         }
-
                         if (controller.isTodayWorkoutCompleted.value) {
                           AppSnackbar().showError(
                             "${AppStrings.todaysWorkoutComplete} ${controller.getFullDayName(controller.nextWorkoutDay)}",
@@ -80,7 +79,7 @@ class WorkoutScreen extends StatelessWidget {
             Obx(() => CustomMainButton(
                   height: 55.h,
                   textSize: 18,
-                  text: AppStrings.markWorkoutComplete,
+                  text: AppStrings.workoutCompleted,
                   textColor: appTheme.white,
                   buttonColor: controller.isWorkoutComplete &&
                           controller.isTodayWorkoutDay &&
