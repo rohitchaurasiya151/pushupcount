@@ -1,13 +1,13 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:pushcount/core/app_export.dart';
 import 'package:pushcount/core/utils/app_string.dart';
+import 'package:pushcount/presentation/subscription/controller/subscription_controller.dart';
 import 'package:pushcount/widgets/custom_image_view.dart';
 
 class SubscriptionScreen extends StatelessWidget {
-  const SubscriptionScreen({super.key});
-
+  SubscriptionScreen({super.key});
+  final SubscriptionController subscriptionController =
+      Get.put<SubscriptionController>(SubscriptionController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -177,7 +177,11 @@ class SubscriptionScreen extends StatelessWidget {
 
   Widget subscribeButton() {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        subscriptionController.buyProduct(
+          productId: "30_days_sub",
+        );
+      },
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.symmetric(vertical: 16.h),
@@ -201,60 +205,3 @@ class SubscriptionScreen extends StatelessWidget {
     );
   }
 }
-
-// lib/screens/subscription_screen.dart
-
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-// import 'package:pushcount/presentation/setting/setting_screen.dart';
-// import 'package:pushcount/presentation/subscription/controller/subscription_controller.dart';
-
-// class SubscriptionScreen extends StatelessWidget {
-//   final SubscriptionController controller = Get.find<SubscriptionController>();
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(title: Text("Choose a Plan")),
-//       body: Obx(() {
-//         if (!controller.isAvailable.value) {
-//           return Center(child: Text("Store unavailable"));
-//         }
-
-//         if (controller.products.isEmpty) {
-//           return Center(child: CircularProgressIndicator());
-//         }
-
-//         return ListView.builder(
-//           itemCount: controller.products.length,
-//           itemBuilder: (context, index) {
-//             final product = controller.products[index];
-//             return Card(
-//               child: ListTile(
-//                 title: Text(product.title),
-//                 subtitle: Text(product.description),
-//                 trailing: Text(product.price),
-//                 onTap: () {
-//                   controller.buyProduct(product);
-//                 },
-//               ),
-//             );
-//           },
-//         );
-//       }),
-//       bottomNavigationBar: Obx(() {
-//         return controller.isSubscribed.value
-//             ? Padding(
-//                 padding: const EdgeInsets.all(8.0),
-//                 child: ElevatedButton(
-//                   child: Text("Continue"),
-//                   onPressed: () {
-//                     Get.to(() => SettingsScreen());
-//                   },
-//                 ),
-//               )
-//             : SizedBox();
-//       }),
-//     );
-//   }
-// }

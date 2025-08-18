@@ -71,7 +71,7 @@ class AppPages {
     ),
     GetPage(
       name: Routes.subscriptionScreen,
-      page: () => const SubscriptionScreen(),
+      page: () => SubscriptionScreen(),
     ),
   ];
 }
