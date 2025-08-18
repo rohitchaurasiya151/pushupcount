@@ -117,14 +117,14 @@ class CustomWorkoutSetCard extends StatelessWidget {
                       onTap: () {
                         if (!isTodayWorkoutDay) {
                           AppSnackbar().showError(
-                            "Today is not your workout day. Next workout is ${controller.getFullDayName(controller.nextWorkoutDay)}",
+                            "Today is not your workout day. Next workout is on ${controller.getFullDayName(controller.nextWorkoutDay)}",
                           );
                           return;
                         }
 
                         if (isTodayCompleted) {
                           AppSnackbar().showError(
-                            "You already crushed your workout 💪 — next one is ${controller.getFullDayName(controller.nextWorkoutDay)}",
+                            "You already crushed your workout 💪 — next one is on ${controller.getFullDayName(controller.nextWorkoutDay)}",
                           );
                           return;
                         }
