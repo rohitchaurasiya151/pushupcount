@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:pushcount/presentation/subscription/model/purchase_model.dart';
 
 class HiveService {
   static final HiveService instance = HiveService._internal();
   HiveService._internal();
 
-  Future<Box> _openBox(String boxName) async {
+  Future<Box<E>> _openBox<E>(String boxName) async {
     if (Hive.isBoxOpen(boxName)) {
-      return Hive.box(boxName);
+      return Hive.box<E>(boxName);
     } else {
       return await Hive.openBox(boxName);
     }
   }
 
+  static const String _purchaseBoxName = "purchases";
   static const String _boxName = 'pushupBox';
   static const String _currentPushupKey = 'currentPushup';
   static const String _goalPushupKey = 'goalPushup';
@@ -27,12 +29,21 @@ class HiveService {
   static const String _completedWorkoutsKeyPrefix = 'completed_workouts_week_';
   static const String _lastActiveSetKey = 'lastActiveSetIndex';
 
+  static const String _userAccessName = "userAccessBox";
+  static const String _trialStartKey = "trialStart";
+  static const String _isPurchasedKey = "isPurchased";
+
   late Box _box;
+  late Box<PurchaseModel> _purchaseBox;
   Box get box => _box;
+  Box<PurchaseModel> get purchaseBox => _purchaseBox;
 
   Future<void> init() async {
     await Hive.initFlutter();
+    Hive.registerAdapter(PurchaseModelAdapter()); // Register model
     _box = await Hive.openBox(_boxName);
+
+    _purchaseBox = await Hive.openBox<PurchaseModel>(_purchaseBoxName); // Open box (like DB table)
   }
 
   Future<void> saveCurrentPushup(int value) async {
@@ -68,13 +79,12 @@ class HiveService {
   }
 
   List<String> getSelectedDays() {
-    return List<String>.from(
-        _box.get(_selectedDaysKey, defaultValue: ['Mon', 'Wed', 'Fri']));
+    return List<String>.from(_box.get(_selectedDaysKey, defaultValue: ['Mon', 'Wed', 'Fri']));
   }
 
   Future<void> saveReminderTimes(Map<String, TimeOfDay> times) async {
-    final serialized = times.map((key, value) =>
-        MapEntry(key, {'hour': value.hour, 'minute': value.minute}));
+    final serialized =
+        times.map((key, value) => MapEntry(key, {'hour': value.hour, 'minute': value.minute}));
     await _box.put(_reminderTimesKey, serialized);
   }
 
@@ -82,8 +92,8 @@ class HiveService {
     final data = _box.get(_reminderTimesKey, defaultValue: {});
 
     if (data is Map) {
-      return data.map((key, value) => MapEntry(
-          key, TimeOfDay(hour: value['hour'], minute: value['minute'])));
+      return data.map(
+          (key, value) => MapEntry(key, TimeOfDay(hour: value['hour'], minute: value['minute'])));
     }
     return {};
   }
@@ -108,18 +118,17 @@ class HiveService {
     return _box.get(_notificationEnabledKey, defaultValue: false);
   }
 
-  Future<void> saveReminderTimesForNotification(
-      Map<String, TimeOfDay> times) async {
-    final serialized = times.map((key, value) =>
-        MapEntry(key, {'hour': value.hour, 'minute': value.minute}));
+  Future<void> saveReminderTimesForNotification(Map<String, TimeOfDay> times) async {
+    final serialized =
+        times.map((key, value) => MapEntry(key, {'hour': value.hour, 'minute': value.minute}));
     await _box.put(_reminderTimesKeyForNotification, serialized);
   }
 
   Map<String, TimeOfDay> getReminderTimesForNotification() {
     final data = _box.get(_reminderTimesKeyForNotification, defaultValue: {});
     if (data is Map) {
-      return data.map((key, value) => MapEntry(
-          key, TimeOfDay(hour: value['hour'], minute: value['minute'])));
+      return data.map(
+          (key, value) => MapEntry(key, TimeOfDay(hour: value['hour'], minute: value['minute'])));
     }
     return {};
   }
@@ -129,8 +138,7 @@ class HiveService {
   }
 
   List<bool> getCompletedWorkoutSets() {
-    return List<bool>.from(_box
-        .get(_completedWorkoutSetsKey, defaultValue: [false, false, false]));
+    return List<bool>.from(_box.get(_completedWorkoutSetsKey, defaultValue: [false, false, false]));
   }
 
   Future<void> saveCurrentWeek(int week) async {
@@ -211,8 +219,8 @@ class HiveService {
   }
 
   List<String> getCompletedWorkoutsForWeek(int week) {
-    return List<String>.from(_box
-        .get('$_completedWorkoutsKeyPrefix$week', defaultValue: <String>[]));
+    return List<String>.from(
+        _box.get('$_completedWorkoutsKeyPrefix$week', defaultValue: <String>[]));
   }
 
   Future<void> saveLastActiveSetIndex(int index) async {
@@ -249,5 +257,62 @@ class HiveService {
       debugPrint('Error resetting Hive data: $e');
       throw Exception('Failed to reset Hive data: $e');
     }
+  }
+
+  /// Save a purchase
+  Future<void> savePurchase(PurchaseModel purchase) async {
+    await _purchaseBox.put(purchase.productId, purchase);
+  }
+
+  /// Get a purchase by productId
+  PurchaseModel? getPurchase(String productId) {
+    return _purchaseBox.get(productId);
+  }
+
+  /// Check if purchased
+  bool isPurchased() {
+    final box = _purchaseBox;
+    final purchase = box.get("30_days_sub");
+    return purchase?.isPurchased ?? false;
+  }
+
+  /// Get all purchases
+  List<PurchaseModel> getAllPurchases() {
+    return _purchaseBox.values.toList();
+  }
+
+  /// Clear all purchases (use carefully)
+  Future<void> clearPurchases() async {
+    await _purchaseBox.clear();
+  }
+
+  /// ---- TRIAL METHODS ----
+  Future<void> startTrial() async {
+    if (!_box.containsKey(_trialStartKey)) {
+      await _box.put(_trialStartKey, DateTime.now().toIso8601String());
+    }
+  }
+
+  DateTime? getTrialStart() {
+    final dateString = _box.get(_trialStartKey);
+    if (dateString == null) return null;
+    return DateTime.tryParse(dateString);
+  }
+
+  bool isTrialActive() {
+    final start = getTrialStart();
+    if (start == null) return false;
+    return DateTime.now().difference(start).inDays < 7;
+  }
+
+  int getRemainingTrialDays() {
+    final start = getTrialStart();
+    if (start == null) return 0;
+    final remaining = 7 - DateTime.now().difference(start).inDays;
+    return remaining > 0 ? remaining : 0;
+  }
+
+  bool hasAccess() {
+    return isPurchased() || isTrialActive();
   }
 }

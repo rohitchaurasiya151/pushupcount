@@ -85,7 +85,7 @@ class SettingsController extends GetxController {
       await _hiveService.clearAllData();
 
       setDefaultDays();
-      Get.offAllNamed(Routes.firstlandingScreen);
+      Get.offAllNamed(Routes.firstLandingScreen);
     } catch (e) {
       isLoading.value = false;
       rethrow;

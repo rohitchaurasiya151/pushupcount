@@ -181,6 +181,8 @@ class SubscriptionScreen extends StatelessWidget {
         subscriptionController.buyProduct(
           productId: "30_days_sub",
         );
+
+        // subscriptionController.restorePurchases();
       },
       child: Container(
         width: double.infinity,

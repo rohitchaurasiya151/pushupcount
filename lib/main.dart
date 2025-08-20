@@ -9,8 +9,13 @@ import 'core/app_export.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Hive.initFlutter();
+  // await Hive.initFlutter();
   await HiveService.instance.init();
+
+   // Start trial only if not purchased
+  if (!HiveService.instance.isPurchased() && HiveService.instance.getTrialStart() == null) {
+    await HiveService.instance.startTrial();
+  }
   tz.initializeTimeZones();
   await PrefUtils().init();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);

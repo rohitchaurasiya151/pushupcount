@@ -26,7 +26,7 @@ class AppPages {
       page: () => const SplashScreen(),
     ),
     GetPage(
-      name: Routes.firstlandingScreen,
+      name: Routes.firstLandingScreen,
       page: () => FirstLandingScreen(),
     ),
     GetPage(
@@ -40,7 +40,7 @@ class AppPages {
       binding: LandingScreenBinding(),
     ),
     GetPage(
-      name: Routes.complateSetup,
+      name: Routes.completeSetup,
       page: () => ComplateSetupScreen(),
       binding: LandingScreenBinding(),
     ),

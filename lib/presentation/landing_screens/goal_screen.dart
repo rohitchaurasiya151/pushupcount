@@ -24,8 +24,7 @@ class _GoalScreenState extends State<GoalScreen> {
 
     String rawValue = arguments != null ? arguments['initialValue'] ?? '' : '';
 
-    String cleaned =
-        rawValue.isNotEmpty ? int.tryParse(rawValue)?.toString() ?? '' : '';
+    String cleaned = rawValue.isNotEmpty ? int.tryParse(rawValue)?.toString() ?? '' : '';
 
     _goalController = TextEditingController(text: cleaned);
   }
@@ -56,8 +55,7 @@ class _GoalScreenState extends State<GoalScreen> {
                         child: Column(
                           children: [
                             Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 24.h, vertical: 0.h),
+                              padding: EdgeInsets.symmetric(horizontal: 24.h, vertical: 0.h),
                               child: Column(
                                 children: [
                                   SizedBox(height: 30.h),
@@ -65,9 +63,7 @@ class _GoalScreenState extends State<GoalScreen> {
                                   SizedBox(height: 40.h),
                                   Text(
                                     AppStrings.whatsYourGoal,
-                                    style: TextStyleHelper
-                                        .instance.headline24SemiBold
-                                        .copyWith(
+                                    style: TextStyleHelper.instance.headline24SemiBold.copyWith(
                                       fontWeight: FontWeight.w800,
                                       color: appTheme.color051859,
                                       fontSize: 28,
@@ -79,13 +75,11 @@ class _GoalScreenState extends State<GoalScreen> {
                                     children: [
                                       CustomInputField(
                                         fontSize: 30.sp,
-                                        textColor: appTheme.color09092F
-                                            .withOpacity(0.1),
+                                        textColor: appTheme.color09092F.withOpacity(0.1),
                                         controller: _goalController,
                                         hintText: AppStrings.yourGoalHint,
                                         keyboardType: TextInputType.number,
-                                        validator: (val) =>
-                                            controller.validateGoal(val!),
+                                        validator: (val) => controller.validateGoal(val!),
                                         onChange: (value) {
                                           if (controller.isFromSettings.value) {
                                             controller.goalPushup.value = value;
@@ -96,10 +90,8 @@ class _GoalScreenState extends State<GoalScreen> {
                                       SizedBox(height: 8.h),
                                       Text(
                                         AppStrings.goalValidationMessage,
-                                        style: TextStyleHelper
-                                            .instance.body14Medium
-                                            .copyWith(
-                                                color: appTheme.color7C7C7C),
+                                        style: TextStyleHelper.instance.body14Medium
+                                            .copyWith(color: appTheme.color7C7C7C),
                                       ),
                                     ],
                                   ),
@@ -108,8 +100,7 @@ class _GoalScreenState extends State<GoalScreen> {
                             ),
                             Spacer(),
                             Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 16.h, vertical: 16.h),
+                              padding: EdgeInsets.symmetric(horizontal: 16.h, vertical: 16.h),
                               child: Row(
                                 children: [
                                   controller.isFromSettings.value
@@ -117,8 +108,7 @@ class _GoalScreenState extends State<GoalScreen> {
                                       : GestureDetector(
                                           onTap: () => Get.back(),
                                           child: CustomImageView(
-                                            imagePath:
-                                                ImageConstant.roundedBackArrow,
+                                            imagePath: ImageConstant.roundedBackArrow,
                                             height: 55.h,
                                             width: 53.w,
                                           ),
@@ -135,22 +125,17 @@ class _GoalScreenState extends State<GoalScreen> {
                                           : AppStrings.continueText,
                                       height: 55.h,
                                       showTrailingArrows:
-                                          controller.isFromSettings.value
-                                              ? false
-                                              : true,
+                                          controller.isFromSettings.value ? false : true,
                                       onTap: () async {
-                                        final input =
-                                            _goalController.text.trim();
-                                        final error =
-                                            controller.validateGoal(input);
+                                        final input = _goalController.text.trim();
+                                        final error = controller.validateGoal(input);
                                         if (error == null) {
-                                          await controller
-                                              .saveGoalPushup(input);
+                                          await controller.saveGoalPushup(input);
 
                                           if (controller.isFromSettings.value) {
                                             Get.back(result: true);
                                           } else {
-                                            Get.toNamed(Routes.complateSetup);
+                                            Get.toNamed(Routes.completeSetup);
                                           }
                                         }
                                       },

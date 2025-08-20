@@ -2,9 +2,13 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
+import 'package:pushcount/presentation/subscription/model/purchase_model.dart';
+import 'package:pushcount/routes/pages.dart';
+import 'package:pushcount/service/hive_service.dart';
 
 class SubscriptionController extends GetxController {
   final InAppPurchase _inAppPurchase = InAppPurchase.instance;
@@ -13,9 +17,6 @@ class SubscriptionController extends GetxController {
   final bool _kAutoConsume = Platform.isIOS || true;
 
   static const String _kConsumableId = '30_days_sub';
-  // static const String _kUpgradeId = 'upgrade';
-  // static const String _kSilverSubscriptionId = 'subscription_silver';
-  // static const String _kGoldSubscriptionId = 'subscription_gold';
   List<String> productIds = <String>[
     _kConsumableId,
   ];
@@ -33,16 +34,23 @@ class SubscriptionController extends GetxController {
 
   Future<void> _initialize() async {
     // Listen for purchase updates
-    final Stream<List<PurchaseDetails>> purchaseUpdated =
-        _inAppPurchase.purchaseStream;
-    _subscription =
-        purchaseUpdated.listen((List<PurchaseDetails> purchaseDetailsList) {
+    final Stream<List<PurchaseDetails>> purchaseUpdated = _inAppPurchase.purchaseStream;
+    _subscription = purchaseUpdated.listen((List<PurchaseDetails> purchaseDetailsList) {
       _onPurchaseUpdated(purchaseDetailsList);
     }, onDone: () {
       _subscription.cancel();
     }, onError: (error) {
       if (kDebugMode) print('Purchase Stream Error: $error');
     });
+  }
+
+  Future<void> restorePurchases() async {
+       print("restorePurchases called");
+    try {
+      await _inAppPurchase.restorePurchases();
+    } catch (e) {
+      print("Exception while restoring purchases: $e");
+    }
   }
 
   Future<void> loadProducts({List<String>? productId}) async {
@@ -55,8 +63,7 @@ class SubscriptionController extends GetxController {
 
     if (Platform.isIOS) {
       final InAppPurchaseStoreKitPlatformAddition iosPlatformAddition =
-          _inAppPurchase
-              .getPlatformAddition<InAppPurchaseStoreKitPlatformAddition>();
+          _inAppPurchase.getPlatformAddition<InAppPurchaseStoreKitPlatformAddition>();
       await iosPlatformAddition.setDelegate(ExamplePaymentQueueDelegate());
     }
     if (productId != null) {
@@ -80,8 +87,7 @@ class SubscriptionController extends GetxController {
       var product = products.singleWhere(
         (element) => element.id == productId,
       );
-      final PurchaseParam purchaseParam =
-          PurchaseParam(productDetails: product);
+      final PurchaseParam purchaseParam = PurchaseParam(productDetails: product);
       // if(product.subScr)
       // await _inAppPurchase.buyConsumable(
       //     purchaseParam: purchaseParam, autoConsume: true);
@@ -102,6 +108,17 @@ class SubscriptionController extends GetxController {
         if (kDebugMode) {
           print("Purchase completed: ${purchaseDetails.productID}");
         }
+        HiveService.instance
+            .savePurchase(
+          PurchaseModel(
+            productId: purchaseDetails.productID,
+            isPurchased: true,
+            purchaseDate: DateTime.now(),
+          ),
+        )
+            .then((_) {
+          Get.offNamed(Routes.mainWrapper);
+        });
       }
       if (purchaseDetails.status == PurchaseStatus.error) {
         if (kDebugMode) print("Purchase Error: ${purchaseDetails.error}");

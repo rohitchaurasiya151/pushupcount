@@ -13,6 +13,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   final SplashScreenController splashController =
       Get.put<SplashScreenController>(SplashScreenController());
+      
   @override
   Widget build(BuildContext context) {
     return Scaffold(
